@@ -9,12 +9,13 @@ local:
 # Cloudflare R2 (S3-compatible)
 cloudflare_r2:
   service: S3
-  access_key_id: <%= Rails.application.credentials.dig(:cloudflare_r2, :access_key_id) %>
-  secret_access_key: <%= Rails.application.credentials.dig(:cloudflare_r2, :secret_access_key) %>
+  endpoint: https://<%= Rails.application.credentials.dig(:cloudflare, :account_id) %>.r2.cloudflarestorage.com
+  access_key_id: <%= Rails.application.credentials.dig(:cloudflare, :access_key_id) %>
+  secret_access_key: <%= Rails.application.credentials.dig(:cloudflare, :secret_access_key) %>
   region: auto
-  bucket: <%= Rails.application.credentials.dig(:cloudflare_r2, :bucket) %>
-  endpoint: <%= Rails.application.credentials.dig(:cloudflare_r2, :endpoint) %>
-  force_path_style: true
+  bucket: <%= Rails.application.credentials.dig(:cloudflare, :bucket) %>
+  request_checksum_calculation: "when_required"
+  response_checksum_validation: "when_required"
 
 # Remember not to checkin your GCS keyfile to a repository
 # google:
