@@ -12,7 +12,7 @@ servers:
 # Enable SSL auto certification via Let's Encrypt
 # SSL is handled by Cloudflare
 proxy:
-  ssl: false
+  ssl: true
   host: <%= ENV['HOST_DOMAIN'] %>
 
 # Credentials for your image host.
