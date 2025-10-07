@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+super_admin:
+  name: Super Admin
+  email: super@admin.com
+  encrypted_password: <%= Devise::Encryptor.digest(AdminUser, 'password123') %>
+  role: super_admin
+  active: true
+  confirmed_at: <%= Time.current %>
+
+admin:
+  name: Admin User
+  email: admin@admin.com
+  encrypted_password: <%= Devise::Encryptor.digest(AdminUser, 'password123') %>
+  role: admin
+  active: true
+  confirmed_at: <%= Time.current %>
+
+manager:
+  name: Manager User
+  email: manager@admin.com
+  encrypted_password: <%= Devise::Encryptor.digest(AdminUser, 'password123') %>
+  role: manager
+  active: true
+  confirmed_at: <%= Time.current %>
+
+inactive_admin:
+  name: Inactive Admin
+  email: inactive@admin.com
+  encrypted_password: <%= Devise::Encryptor.digest(AdminUser, 'password123') %>
+  role: admin
+  active: false
+  confirmed_at: <%= Time.current %>

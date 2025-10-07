@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+john:
+  name: John Doe
+  email: john@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  phone: "+6281234567890"
+  preferred_language: en
+  confirmed_at: <%= Time.current %>
+
+jane:
+  name: Jane Smith
+  email: jane@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  phone: "+6281234567891"
+  preferred_language: id
+  confirmed_at: <%= Time.current %>
+
+tourist:
+  name: Tourist User
+  email: tourist@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  phone: "+1-555-123-4567"
+  preferred_language: en
+  confirmed_at: <%= Time.current %>
+
+family_user:
+  name: Family Parent
+  email: family@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  phone: "+6281234567892"
+  preferred_language: id
+  confirmed_at: <%= Time.current %>

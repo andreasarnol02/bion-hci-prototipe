@@ -1,0 +1,49 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+john_padang_review:
+  user: john
+  restaurant: warung_padang
+  rating: 5
+  title: "Authentic and Delicious!"
+  content: "The rendang here is absolutely amazing! Authentic taste that reminds me of my grandmother's cooking. The sambal is perfectly spicy and the service is friendly. Highly recommended for anyone wanting to try real Padang cuisine."
+  visit_date: <%= Date.current - 1.week %>
+
+jane_sushi_review:
+  user: jane
+  restaurant: sushi_zen
+  rating: 4
+  title: "Great sushi, but pricey"
+  content: "The quality of sushi here is exceptional. Fresh fish, perfect rice, and beautiful presentation. The omakase experience was memorable. However, it's quite expensive, so it's more for special occasions."
+  visit_date: <%= Date.current - 2.weeks %>
+
+tourist_pizza_review:
+  user: tourist
+  restaurant: pizza_corner
+  rating: 4
+  title: "Family-friendly with great pizza"
+  content: "Perfect place for families! The kids loved the margherita pizza and the staff was very accommodating with high chairs and kid-friendly options. The wood-fired pizza has great flavor."
+  visit_date: <%= Date.current - 3.days %>
+
+family_vegan_review:
+  user: family_user
+  restaurant: vegan_delight
+  rating: 5
+  title: "Surprisingly delicious vegan food"
+  content: "I was skeptical about vegan food, but this place changed my mind! The jackfruit rendang was incredible and my kids actually enjoyed the vegan nuggets. Healthy and tasty!"
+  visit_date: <%= Date.current - 1.month %>
+
+john_pizza_review:
+  user: john
+  restaurant: pizza_corner
+  rating: 3
+  title: "Good but not exceptional"
+  content: "Decent pizza and pasta. The atmosphere is nice and it's good for casual dining. Service could be faster during peak hours. The tiramisu was the highlight of our meal."
+  visit_date: <%= Date.current - 2.months %>
+
+positive_review:
+  user: jane
+  restaurant: warung_padang
+  rating: 5
+  title: "Excellent food and service"
+  content: "Outstanding experience! The food was delicious and the service was top-notch. Will definitely come back again."
+  visit_date: <%= Date.current - 1.week %>

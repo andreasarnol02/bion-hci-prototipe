@@ -1,0 +1,28 @@
+<div id="favorite-<%= restaurant.id %>" 
+     data-controller="favorite" 
+     data-favorite-restaurant-id-value="<%= restaurant.id %>"
+     data-favorite-favorited-value="<%= current_user.favorite_restaurants.include?(restaurant) %>">
+  <% is_favorited = current_user.favorite_restaurants.include?(restaurant) %>
+  <%= form_with url: is_favorited ? unfavorite_restaurant_path(restaurant) : favorite_restaurant_path(restaurant),
+                method: is_favorited ? :delete : :post,
+                local: false,
+                data: { 
+                  turbo_method: is_favorited ? :delete : :post,
+                  action: "turbo:submit-end->favorite#turbo:submit-end"
+                } do |form| %>
+    <button type="submit"
+            data-action="click->favorite#toggle"
+            class="p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
+            title="<%= is_favorited ? 'Remove from favorites' : 'Add to favorites' %>"
+            aria-label="<%= is_favorited ? 'Remove from favorites' : 'Add to favorites' %>">
+      <svg class="w-5 h-5 <%= is_favorited ? 'text-red-500' : 'text-gray-400' %>" 
+           fill="<%= is_favorited ? 'currentColor' : 'none' %>" 
+           stroke="currentColor" 
+           viewBox="0 0 24 24"
+           aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+    </button>
+  <% end %>
+</div>

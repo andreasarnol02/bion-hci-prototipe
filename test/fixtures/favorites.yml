@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+john_loves_padang:
+  user: john
+  restaurant: warung_padang
+
+john_loves_sushi:
+  user: john
+  restaurant: sushi_zen
+
+jane_loves_vegan:
+  user: jane
+  restaurant: vegan_delight
+
+tourist_loves_pizza:
+  user: tourist
+  restaurant: pizza_corner
+
+family_loves_vegan:
+  user: family_user
+  restaurant: vegan_delight

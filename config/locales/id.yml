@@ -1,0 +1,107 @@
+id:
+  language:
+    changed: "Bahasa berhasil diubah"
+    english: "Bahasa Inggris"
+    indonesian: "Bahasa Indonesia"
+  
+  navigation:
+    home: "Beranda"
+    restaurants: "Restoran"
+    search: "Cari"
+    login: "Masuk"
+    signup: "Daftar"
+    logout: "Keluar"
+    profile: "Profil"
+    reservations: "Reservasi Saya"
+    favorites: "Favorit"
+  
+  authentication:
+    login_required: "Silakan masuk untuk melanjutkan"
+    
+  sessions:
+    welcome_back: "Selamat datang kembali, %{name}!"
+    invalid_credentials: "Email atau kata sandi tidak valid"
+    logged_out: "Anda telah berhasil keluar"
+    
+  users:
+    welcome: "Selamat datang, %{name}!"
+    updated_successfully: "Profil berhasil diperbarui"
+    access_denied: "Akses ditolak"
+    
+  restaurants:
+    search_placeholder: "Cari restoran, masakan, atau lokasi..."
+    filters: "Filter"
+    sort_by: "Urutkan berdasarkan"
+    price_range: "Kisaran Harga"
+    cuisine_type: "Jenis Masakan"
+    rating: "Rating"
+    facilities: "Fasilitas"
+    dietary: "Pilihan Diet"
+    open_now: "Buka Sekarang"
+    wifi: "Wi-Fi"
+    kid_friendly: "Ramah Anak"
+    wheelchair_accessible: "Akses Kursi Roda"
+    prayer_room: "Mushola"
+    halal: "Halal"
+    vegan: "Pilihan Vegan"
+    vegetarian: "Pilihan Vegetarian"
+    gluten_free: "Bebas Gluten"
+    dairy_free: "Bebas Susu"
+    nut_free: "Bebas Kacang"
+    capacity: "Kapasitas Minimum"
+    minimum_order: "Minimum Pemesanan"
+    deposit_required: "Perlu Uang Muka"
+    hours: "Jam Buka"
+    contact: "Kontak"
+    menu: "Menu"
+    reviews: "Ulasan"
+    make_reservation: "Buat Reservasi"
+    add_to_favorites: "Tambah ke Favorit"
+    remove_from_favorites: "Hapus dari Favorit"
+    
+  reservations:
+    created_successfully: "Reservasi berhasil dibuat! Kode konfirmasi Anda adalah %{confirmation_code}"
+    cancelled_successfully: "Reservasi berhasil dibatalkan"
+    cannot_cancel: "Reservasi ini tidak dapat dibatalkan"
+    upcoming: "Reservasi Mendatang"
+    past: "Reservasi Sebelumnya"
+    party_size: "Jumlah Orang"
+    date: "Tanggal"
+    time: "Waktu"
+    special_requests: "Permintaan Khusus"
+    confirmation_code: "Kode Konfirmasi"
+    status: "Status"
+    
+  reviews:
+    created_successfully: "Ulasan berhasil dikirim"
+    deleted_successfully: "Ulasan berhasil dihapus"
+    access_denied: "Anda hanya dapat menghapus ulasan Anda sendiri"
+    write_review: "Tulis Ulasan"
+    rating: "Rating"
+    title: "Judul"
+    content: "Ulasan"
+    visit_date: "Tanggal Kunjungan"
+    
+  home:
+    hero_title: "Temukan Restoran Menakjubkan"
+    hero_subtitle: "Cari dan pesan pengalaman bersantap yang sempurna"
+    featured: "Restoran Unggulan"
+    popular: "Populer Minggu Ini"
+    recent: "Restoran Baru"
+    
+  common:
+    submit: "Kirim"
+    cancel: "Batal"
+    save: "Simpan"
+    edit: "Edit"
+    delete: "Hapus"
+    back: "Kembali"
+    next: "Selanjutnya"
+    previous: "Sebelumnya"
+    loading: "Memuat..."
+    no_results: "Tidak ada hasil ditemukan"
+    search: "Cari"
+    filter: "Filter"
+    clear_filters: "Hapus Filter"
+    show_more: "Tampilkan Lebih Banyak"
+    show_less: "Tampilkan Lebih Sedikit"

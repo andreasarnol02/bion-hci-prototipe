@@ -1,0 +1,107 @@
+en:
+  language:
+    changed: "Language changed successfully"
+    english: "English"
+    indonesian: "Indonesian"
+  
+  navigation:
+    home: "Home"
+    restaurants: "Restaurants"
+    search: "Search"
+    login: "Login"
+    signup: "Sign Up"
+    logout: "Logout"
+    profile: "Profile"
+    reservations: "My Reservations"
+    favorites: "Favorites"
+  
+  authentication:
+    login_required: "Please log in to continue"
+    
+  sessions:
+    welcome_back: "Welcome back, %{name}!"
+    invalid_credentials: "Invalid email or password"
+    logged_out: "You have been logged out successfully"
+    
+  users:
+    welcome: "Welcome, %{name}!"
+    updated_successfully: "Profile updated successfully"
+    access_denied: "Access denied"
+    
+  restaurants:
+    search_placeholder: "Search restaurants, cuisine, or location..."
+    filters: "Filters"
+    sort_by: "Sort by"
+    price_range: "Price Range"
+    cuisine_type: "Cuisine Type"
+    rating: "Rating"
+    facilities: "Facilities"
+    dietary: "Dietary Options"
+    open_now: "Open Now"
+    wifi: "Wi-Fi"
+    kid_friendly: "Kid Friendly"
+    wheelchair_accessible: "Wheelchair Accessible"
+    prayer_room: "Prayer Room"
+    halal: "Halal"
+    vegan: "Vegan Options"
+    vegetarian: "Vegetarian Options"
+    gluten_free: "Gluten Free"
+    dairy_free: "Dairy Free"
+    nut_free: "Nut Free"
+    capacity: "Minimum Capacity"
+    minimum_order: "Minimum Order"
+    deposit_required: "Deposit Required"
+    hours: "Hours"
+    contact: "Contact"
+    menu: "Menu"
+    reviews: "Reviews"
+    make_reservation: "Make Reservation"
+    add_to_favorites: "Add to Favorites"
+    remove_from_favorites: "Remove from Favorites"
+    
+  reservations:
+    created_successfully: "Reservation created successfully! Your confirmation code is %{confirmation_code}"
+    cancelled_successfully: "Reservation cancelled successfully"
+    cannot_cancel: "This reservation cannot be cancelled"
+    upcoming: "Upcoming Reservations"
+    past: "Past Reservations"
+    party_size: "Party Size"
+    date: "Date"
+    time: "Time"
+    special_requests: "Special Requests"
+    confirmation_code: "Confirmation Code"
+    status: "Status"
+    
+  reviews:
+    created_successfully: "Review submitted successfully"
+    deleted_successfully: "Review deleted successfully"
+    access_denied: "You can only delete your own reviews"
+    write_review: "Write a Review"
+    rating: "Rating"
+    title: "Title"
+    content: "Review"
+    visit_date: "Visit Date"
+    
+  home:
+    hero_title: "Discover Amazing Restaurants"
+    hero_subtitle: "Find and book the perfect dining experience"
+    featured: "Featured Restaurants"
+    popular: "Popular This Week"
+    recent: "New Restaurants"
+    
+  common:
+    submit: "Submit"
+    cancel: "Cancel"
+    save: "Save"
+    edit: "Edit"
+    delete: "Delete"
+    back: "Back"
+    next: "Next"
+    previous: "Previous"
+    loading: "Loading..."
+    no_results: "No results found"
+    search: "Search"
+    filter: "Filter"
+    clear_filters: "Clear Filters"
+    show_more: "Show More"
+    show_less: "Show Less"

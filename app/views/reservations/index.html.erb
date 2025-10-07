@@ -1,0 +1,307 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900"><%= t('reservations.my_reservations') %></h1>
+      <p class="mt-2 text-gray-600"><%= t('reservations.manage_reservations') %></p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-8">
+      <div class="border-b border-gray-200">
+        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm reservation-tab active" data-tab="upcoming">
+            <%= t('reservations.upcoming') %>
+            <% if @upcoming_reservations.total_count > 0 %>
+              <%= ui_badge(variant: :primary, size: :sm, class: "ml-2") { @upcoming_reservations.total_count } %>
+            <% end %>
+          </button>
+          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm reservation-tab" data-tab="past">
+            <%= t('reservations.past') %>
+            <% if @past_reservations.total_count > 0 %>
+              <%= ui_badge(variant: :secondary, size: :sm, class: "ml-2") { @past_reservations.total_count } %>
+            <% end %>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Upcoming Reservations -->
+    <div id="upcoming-tab" class="reservation-content">
+      <% if @upcoming_reservations.any? %>
+        <div class="space-y-6">
+          <% @upcoming_reservations.each do |reservation| %>
+            <%= ui_card(padding: :lg, class: "border-l-4 border-blue-500") do %>
+              <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex-1">
+                  <div class="flex items-start space-x-4">
+                    <!-- Restaurant Image -->
+                    <div class="flex-shrink-0">
+                      <% if reservation.restaurant.images.attached? %>
+                        <%= image_tag reservation.restaurant.images.first, 
+                            alt: reservation.restaurant.name,
+                            class: "w-16 h-16 rounded-lg object-cover" %>
+                      <% else %>
+                        <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
+                          <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+                          </svg>
+                        </div>
+                      <% end %>
+                    </div>
+
+                    <!-- Reservation Details -->
+                    <div class="flex-1 min-w-0">
+                      <h3 class="text-lg font-semibold text-gray-900">
+                        <%= link_to reservation.restaurant.name, restaurant_path(reservation.restaurant), 
+                            class: "hover:text-blue-600 transition-colors" %>
+                      </h3>
+                      <p class="text-sm text-gray-600 mb-2"><%= reservation.restaurant.cuisine_type %></p>
+                      
+                      <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                          </svg>
+                          <%= l(reservation.reservation_date, format: :long) %>
+                        </div>
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                          </svg>
+                          <%= reservation.reservation_time.strftime('%I:%M %p') %>
+                        </div>
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM5 8a2 2 0 11-4 0 2 2 0 014 0zM19 8a2 2 0 11-4 0 2 2 0 014 0zM7 19a2 2 0 01-2-2v-3a2 2 0 012-2h6a2 2 0 012 2v3a2 2 0 01-2 2H7z"></path>
+                          </svg>
+                          <%= pluralize(reservation.party_size, 'person', 'people') %>
+                        </div>
+                      </div>
+
+                      <% if reservation.special_requests.present? %>
+                        <div class="mt-2">
+                          <p class="text-sm text-gray-600">
+                            <span class="font-medium"><%= t('reservations.special_requests') %>:</span>
+                            <%= reservation.special_requests %>
+                          </p>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Status and Actions -->
+                <div class="mt-4 lg:mt-0 lg:ml-6 flex flex-col items-end space-y-3">
+                  <!-- Status Badge -->
+                  <% status_variant = case reservation.status
+                                     when 'confirmed' then :success
+                                     when 'pending' then :warning
+                                     when 'cancelled' then :danger
+                                     else :secondary
+                                     end %>
+                  <%= ui_badge(variant: status_variant) do %>
+                    <%= t("reservations.status.#{reservation.status}") %>
+                  <% end %>
+
+                  <!-- Confirmation Code -->
+                  <div class="text-right">
+                    <p class="text-xs text-gray-500"><%= t('reservations.confirmation_code') %></p>
+                    <p class="font-mono text-sm font-medium text-gray-900"><%= reservation.confirmation_code %></p>
+                  </div>
+
+                  <!-- Actions -->
+                  <div class="flex space-x-2">
+                    <%= ui_button(
+                      href: reservation_path(reservation),
+                      variant: :secondary,
+                      size: :sm
+                    ) do %>
+                      <%= t('common.view') %>
+                    <% end %>
+
+                    <% if reservation.status.in?(['pending', 'confirmed']) %>
+                      <%= ui_button(
+                        href: cancel_reservation_path(reservation),
+                        method: :patch,
+                        variant: :danger,
+                        size: :sm,
+                        confirm: t('reservations.cancel_confirm')
+                      ) do %>
+                        <%= t('common.cancel') %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-8 flex justify-center">
+          <%= paginate @upcoming_reservations, param_name: :upcoming_page %>
+        </div>
+      <% else %>
+        <!-- No Upcoming Reservations -->
+        <div class="text-center py-12">
+          <%= ui_card(padding: :lg) do %>
+            <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6-4h6" />
+            </svg>
+            <h3 class="text-lg font-medium text-gray-900 mb-2"><%= t('reservations.no_upcoming') %></h3>
+            <p class="text-gray-600 mb-6"><%= t('reservations.no_upcoming_description') %></p>
+            <%= ui_button(
+              href: restaurants_path,
+              variant: :primary
+            ) do %>
+              <%= t('reservations.browse_restaurants') %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Past Reservations -->
+    <div id="past-tab" class="reservation-content hidden">
+      <% if @past_reservations.any? %>
+        <div class="space-y-6">
+          <% @past_reservations.each do |reservation| %>
+            <%= ui_card(padding: :lg, class: "border-l-4 border-gray-300") do %>
+              <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex-1">
+                  <div class="flex items-start space-x-4">
+                    <!-- Restaurant Image -->
+                    <div class="flex-shrink-0">
+                      <% if reservation.restaurant.images.attached? %>
+                        <%= image_tag reservation.restaurant.images.first, 
+                            alt: reservation.restaurant.name,
+                            class: "w-16 h-16 rounded-lg object-cover" %>
+                      <% else %>
+                        <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
+                          <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+                          </svg>
+                        </div>
+                      <% end %>
+                    </div>
+
+                    <!-- Reservation Details -->
+                    <div class="flex-1 min-w-0">
+                      <h3 class="text-lg font-semibold text-gray-900">
+                        <%= link_to reservation.restaurant.name, restaurant_path(reservation.restaurant), 
+                            class: "hover:text-blue-600 transition-colors" %>
+                      </h3>
+                      <p class="text-sm text-gray-600 mb-2"><%= reservation.restaurant.cuisine_type %></p>
+                      
+                      <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                          </svg>
+                          <%= l(reservation.reservation_date, format: :long) %>
+                        </div>
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                          </svg>
+                          <%= reservation.reservation_time.strftime('%I:%M %p') %>
+                        </div>
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM5 8a2 2 0 11-4 0 2 2 0 014 0zM19 8a2 2 0 11-4 0 2 2 0 014 0zM7 19a2 2 0 01-2-2v-3a2 2 0 012-2h6a2 2 0 012 2v3a2 2 0 01-2 2H7z"></path>
+                          </svg>
+                          <%= pluralize(reservation.party_size, 'person', 'people') %>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Status and Actions -->
+                <div class="mt-4 lg:mt-0 lg:ml-6 flex flex-col items-end space-y-3">
+                  <!-- Status Badge -->
+                  <% status_variant = case reservation.status
+                                     when 'completed' then :success
+                                     when 'cancelled' then :danger
+                                     else :secondary
+                                     end %>
+                  <%= ui_badge(variant: status_variant) do %>
+                    <%= t("reservations.status.#{reservation.status}") %>
+                  <% end %>
+
+                  <!-- Actions -->
+                  <div class="flex space-x-2">
+                    <%= ui_button(
+                      href: reservation_path(reservation),
+                      variant: :secondary,
+                      size: :sm
+                    ) do %>
+                      <%= t('common.view') %>
+                    <% end %>
+
+                    <% if reservation.status == 'completed' %>
+                      <%= ui_button(
+                        href: new_restaurant_review_path(reservation.restaurant),
+                        variant: :primary,
+                        size: :sm
+                      ) do %>
+                        <%= t('reviews.write_review') %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-8 flex justify-center">
+          <%= paginate @past_reservations, param_name: :past_page %>
+        </div>
+      <% else %>
+        <!-- No Past Reservations -->
+        <div class="text-center py-12">
+          <%= ui_card(padding: :lg) do %>
+            <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="text-lg font-medium text-gray-900 mb-2"><%= t('reservations.no_past') %></h3>
+            <p class="text-gray-600"><%= t('reservations.no_past_description') %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript for tabs -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabButtons = document.querySelectorAll('.reservation-tab');
+  const tabContents = document.querySelectorAll('.reservation-content');
+
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const tabName = button.dataset.tab;
+      
+      // Remove active class from all buttons
+      tabButtons.forEach(btn => {
+        btn.classList.remove('active', 'border-blue-500', 'text-blue-600');
+        btn.classList.add('border-transparent', 'text-gray-500');
+      });
+      
+      // Add active class to clicked button
+      button.classList.add('active', 'border-blue-500', 'text-blue-600');
+      button.classList.remove('border-transparent', 'text-gray-500');
+      
+      // Hide all tab contents
+      tabContents.forEach(content => content.classList.add('hidden'));
+      
+      // Show selected tab content
+      document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+    });
+  });
+});
+</script>

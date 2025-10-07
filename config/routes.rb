@@ -1,0 +1,84 @@
+Rails.application.routes.draw do
+  # Admin authentication
+  devise_for :admin_users, path: "admin", controllers: {
+    sessions: "admin/sessions",
+    passwords: "admin/passwords",
+    confirmations: "admin/confirmations"
+  }
+
+  # Admin routes
+  namespace :admin do
+    root "dashboard#index"
+    get "dashboard", to: "dashboard#index"
+
+    resources :restaurants do
+      resources :menu_items, except: [ :show ]
+    end
+
+    resources :users, only: [ :index, :show, :edit, :update, :destroy ] do
+      member do
+        patch :toggle_status
+      end
+    end
+
+    resources :admin_users, except: [ :show ] do
+      member do
+        patch :toggle_status
+      end
+    end
+
+    resources :reservations, only: [ :index, :show, :update ] do
+      member do
+        patch :confirm
+        patch :cancel
+      end
+    end
+
+    resources :reviews, only: [ :index, :show, :destroy ]
+  end
+
+  # User authentication
+  devise_for :users
+  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  # Root route
+  root "home#index"
+
+  # User routes
+  resources :users, only: [ :show, :edit, :update ] do
+    member do
+      get :favorites
+    end
+  end
+
+  # Restaurant routes
+  resources :restaurants, only: [ :index, :show ] do
+    resources :reservations, except: [ :edit, :update, :destroy ]
+    resources :reviews, except: [ :edit, :update, :destroy ]
+    member do
+      post :favorite
+      delete :unfavorite
+    end
+  end
+
+  # Reservation management
+  resources :reservations, only: [ :show, :index ] do
+    member do
+      patch :cancel
+    end
+  end
+
+  # Search and filter routes
+  get "search", to: "restaurants#index"
+
+  # Language switching
+  get "set_language/:locale", to: "application#set_language", as: :set_language
+
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+end

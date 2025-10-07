@@ -1,0 +1,71 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+john_padang_dinner:
+  user: john
+  restaurant: warung_padang
+  reservation_date: <%= Date.tomorrow %>
+  reservation_time: <%= Time.parse("19:00") %>
+  party_size: 4
+  special_requests: "Please prepare a table near the window. We're celebrating an anniversary."
+  status: confirmed
+  confirmation_code: "ABC12345"
+
+jane_sushi_date:
+  user: jane
+  restaurant: sushi_zen
+  reservation_date: <%= Date.current + 2.days %>
+  reservation_time: <%= Time.parse("20:00") %>
+  party_size: 2
+  special_requests: "Omakase for two, please inform chef about shellfish allergy."
+  status: pending
+  confirmation_code: "DEF67890"
+
+tourist_pizza_lunch:
+  user: tourist
+  restaurant: pizza_corner
+  reservation_date: <%= Date.current + 3.days %>
+  reservation_time: <%= Time.parse("12:30") %>
+  party_size: 6
+  special_requests: "Family with children, need high chairs for 2 kids."
+  status: confirmed
+  confirmation_code: "GHI11111"
+
+family_vegan_dinner:
+  user: family_user
+  restaurant: vegan_delight
+  reservation_date: <%= Date.current + 1.days %>
+  reservation_time: <%= Time.parse("18:00") %>
+  party_size: 3
+  special_requests: "One child is very picky eater, please suggest mild dishes."
+  status: pending
+  confirmation_code: "JKL22222"
+
+past_reservation:
+  user: john
+  restaurant: pizza_corner
+  reservation_date: <%= Date.current - 1.week %>
+  reservation_time: <%= Time.parse("19:30") %>
+  party_size: 2
+  special_requests: ""
+  status: completed
+  confirmation_code: "MNO33333"
+
+upcoming_reservation:
+  user: john
+  restaurant: warung_padang
+  reservation_date: <%= Date.tomorrow %>
+  reservation_time: <%= Time.parse("18:00") %>
+  party_size: 3
+  special_requests: "Birthday celebration"
+  status: confirmed
+  confirmation_code: "UPC44444"
+
+upcoming_reservation:
+  user: john
+  restaurant: warung_padang
+  reservation_date: <%= Date.tomorrow %>
+  reservation_time: <%= Time.parse("18:00") %>
+  party_size: 3
+  special_requests: "Birthday celebration"
+  status: confirmed
+  confirmation_code: "UPC44444"
