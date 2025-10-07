@@ -58,6 +58,7 @@ Rails.application.routes.draw do
     member do
       post :favorite
       delete :unfavorite
+      get :available_times
     end
   end
 

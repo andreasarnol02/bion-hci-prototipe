@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_restaurant, only: [ :new, :create ]
+  before_action :set_restaurant, only: [ :new, :create, :available_times ]
   before_action :set_reservation, only: [ :show, :cancel ]
 
   def index
@@ -29,6 +29,14 @@ class ReservationsController < ApplicationController
     )
     @available_dates = generate_available_dates
     @available_times = generate_available_times
+
+    respond_to do |format|
+      format.html # Regular page view
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.update("reservation-form-container",
+                                                 partial: "reservations/modal_form")
+      end
+    end
   end
 
   def create
@@ -36,17 +44,51 @@ class ReservationsController < ApplicationController
     @reservation.user = current_user
     @reservation.status = "pending"
 
-    if @reservation.save
-      # Send confirmation email (would be implemented with Action Mailer)
-      flash[:success] = t("reservations.created_successfully",
-                         confirmation_code: @reservation.confirmation_code)
-      redirect_to reservation_path(@reservation)
-    else
-      @available_dates = generate_available_dates
-      @available_times = generate_available_times
-      flash.now[:error] = t("reservations.creation_failed")
-      render :new, status: :unprocessable_entity
+    respond_to do |format|
+      if @reservation.save
+        format.html do
+          flash[:success] = t("reservations.created_successfully",
+                             confirmation_code: @reservation.confirmation_code)
+          redirect_to reservation_path(@reservation)
+        end
+
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.update("reservation-modal", ""),
+            turbo_stream.prepend("flash-messages",
+                                partial: "shared/flash_message",
+                                locals: {
+                                  type: :success,
+                                  message: t("reservations.created_successfully",
+                                           confirmation_code: @reservation.confirmation_code)
+                                }),
+            turbo_stream.append("body",
+                               content: "<script>document.querySelector('[data-controller=\"modal\"]').dispatchEvent(new CustomEvent('modal:success'))</script>")
+          ]
+        end
+      else
+        @available_dates = generate_available_dates
+        @available_times = generate_available_times
+
+        format.html do
+          flash.now[:error] = t("reservations.creation_failed")
+          render :new, status: :unprocessable_entity
+        end
+
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update("reservation-form-container",
+                                                   partial: "reservations/modal_form"),
+                 status: :unprocessable_entity
+        end
+      end
     end
+  end
+
+  def available_times
+    date = Date.parse(params[:date]) rescue Date.current
+    @available_times = generate_available_times_for_date(date)
+
+    render partial: "reservations/time_slots"
   end
 
   def cancel
@@ -83,6 +125,12 @@ class ReservationsController < ApplicationController
       end
     end
     times
+  end
+
+  def generate_available_times_for_date(date)
+    # This would typically check existing reservations for the date
+    # and return only available time slots
+    generate_available_times
   end
 
   def generate_available_dates

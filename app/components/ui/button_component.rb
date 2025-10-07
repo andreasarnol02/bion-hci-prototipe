@@ -2,13 +2,13 @@
 
 class Ui::ButtonComponent < ApplicationComponent
   VARIANTS = {
-    primary: "bg-blue-600 hover:bg-blue-700 text-white border-transparent",
-    secondary: "bg-white hover:bg-gray-50 text-gray-900 border-gray-300",
-    success: "bg-green-600 hover:bg-green-700 text-white border-transparent",
-    danger: "bg-red-600 hover:bg-red-700 text-white border-transparent",
-    warning: "bg-yellow-600 hover:bg-yellow-700 text-white border-transparent",
-    ghost: "bg-transparent hover:bg-gray-100 text-gray-700 border-transparent",
-    link: "bg-transparent hover:underline text-blue-600 border-transparent p-0 h-auto"
+    primary: "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white border-transparent shadow-lg hover:shadow-xl hover:scale-105 active:scale-95",
+    secondary: "bg-white hover:bg-gray-50 text-gray-900 border-gray-300 shadow-sm hover:shadow-md hover:border-gray-400",
+    success: "bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white border-transparent shadow-lg hover:shadow-xl hover:scale-105 active:scale-95",
+    danger: "bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white border-transparent shadow-lg hover:shadow-xl hover:scale-105 active:scale-95",
+    warning: "bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-900 border-transparent shadow-lg hover:shadow-xl hover:scale-105 active:scale-95",
+    ghost: "bg-transparent hover:bg-gray-100 text-gray-700 border-transparent hover:shadow-sm",
+    link: "bg-transparent hover:underline text-blue-600 border-transparent p-0 h-auto hover:text-blue-700"
   }.freeze
 
   SIZES = {
@@ -49,10 +49,10 @@ class Ui::ButtonComponent < ApplicationComponent
 
   def base_classes
     classes = [
-      "inline-flex items-center justify-center font-medium rounded-md",
-      "border transition-colors duration-200 ease-in-out",
+      "inline-flex items-center justify-center font-medium rounded-lg",
+      "border transition-all duration-200 ease-in-out",
       "focus:outline-none focus:ring-2 focus:ring-offset-2",
-      "disabled:opacity-50 disabled:cursor-not-allowed"
+      "disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
     ]
 
     classes << "w-full" if full_width

@@ -127,6 +127,13 @@ en:
     bring_confirmation: "Bring your confirmation code when you arrive"
     my_reservations: "My Reservations"
     manage_reservations: "Manage your upcoming and past reservations"
+    select_date: "Select Date"
+    select_time: "Select Time"
+    booking_summary: "Booking Summary"
+    instant_confirmation: "Instant Confirmation"
+    free_cancellation: "Free Cancellation"
+    secure_booking: "Secure Booking"
+    important_info: "Important Info"
     status:
       pending: "Pending"
       confirmed: "Confirmed"
@@ -167,6 +174,9 @@ en:
     filter: "Filter"
     clear_filters: "Clear Filters"
     show_more: "Show More"
+    optional: "Optional"
+    person: "Person"
+    people: "People"
     show_less: "Show Less"
     
   date:

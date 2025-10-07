@@ -127,6 +127,13 @@ id:
     bring_confirmation: "Bawa kode konfirmasi Anda saat datang"
     my_reservations: "Reservasi Saya"
     manage_reservations: "Kelola reservasi mendatang dan sebelumnya"
+    select_date: "Pilih Tanggal"
+    select_time: "Pilih Waktu"
+    booking_summary: "Ringkasan Pemesanan"
+    instant_confirmation: "Konfirmasi Instan"
+    free_cancellation: "Pembatalan Gratis"
+    secure_booking: "Pemesanan Aman"
+    important_info: "Info Penting"
     status:
       pending: "Menunggu"
       confirmed: "Dikonfirmasi"
@@ -167,6 +174,9 @@ id:
     filter: "Filter"
     clear_filters: "Hapus Filter"
     show_more: "Tampilkan Lebih Banyak"
+    optional: "Opsional"
+    person: "Orang"
+    people: "Orang"
     show_less: "Tampilkan Lebih Sedikit"
     
   date:

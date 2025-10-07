@@ -39,10 +39,11 @@ class Ui::InputComponent < ApplicationComponent
 
   def input_classes
     base_classes = [
-      "block w-full rounded-md border-gray-300 shadow-sm",
-      "focus:border-blue-500 focus:ring-blue-500",
+      "block w-full rounded-xl border-gray-300 shadow-sm",
+      "focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-offset-2",
       "disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed",
-      "placeholder-gray-400"
+      "placeholder-gray-400 transition-all duration-200 ease-in-out",
+      "hover:border-gray-400 focus:shadow-lg"
     ]
 
     base_classes << case size

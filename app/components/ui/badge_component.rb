@@ -37,12 +37,13 @@ class Ui::BadgeComponent < ApplicationComponent
 
   def badge_classes
     base_classes = [
-      "inline-flex items-center font-medium",
+      "inline-flex items-center font-semibold transition-all duration-200 ease-in-out",
+      "hover:scale-105 hover:shadow-sm",
       VARIANTS[variant],
       SIZES[size]
     ]
 
-    base_classes << (rounded ? "rounded-full" : "rounded")
+    base_classes << (rounded ? "rounded-full" : "rounded-lg")
 
     merge_classes(base_classes.join(" "), custom_class)
   end

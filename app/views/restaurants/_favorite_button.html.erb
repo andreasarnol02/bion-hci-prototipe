@@ -1,28 +1,32 @@
-<div id="favorite-<%= restaurant.id %>" 
-     data-controller="favorite" 
-     data-favorite-restaurant-id-value="<%= restaurant.id %>"
-     data-favorite-favorited-value="<%= current_user.favorite_restaurants.include?(restaurant) %>">
-  <% is_favorited = current_user.favorite_restaurants.include?(restaurant) %>
-  <%= form_with url: is_favorited ? unfavorite_restaurant_path(restaurant) : favorite_restaurant_path(restaurant),
-                method: is_favorited ? :delete : :post,
-                local: false,
-                data: { 
-                  turbo_method: is_favorited ? :delete : :post,
-                  action: "turbo:submit-end->favorite#turbo:submit-end"
-                } do |form| %>
-    <button type="submit"
-            data-action="click->favorite#toggle"
-            class="p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
-            title="<%= is_favorited ? 'Remove from favorites' : 'Add to favorites' %>"
-            aria-label="<%= is_favorited ? 'Remove from favorites' : 'Add to favorites' %>">
-      <svg class="w-5 h-5 <%= is_favorited ? 'text-red-500' : 'text-gray-400' %>" 
+<% is_favorited = current_user&.favorites&.exists?(restaurant: restaurant) %>
+
+<div id="favorite-<%= restaurant.id %>">
+  <% if user_signed_in? %>
+    <%= button_to(
+      is_favorited ? unfavorite_restaurant_path(restaurant) : favorite_restaurant_path(restaurant),
+      method: is_favorited ? :delete : :post,
+      remote: true,
+      data: { 
+        turbo_stream: true,
+        turbo_method: is_favorited ? :delete : :post
+      },
+      class: "inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors #{is_favorited ? 'text-red-600 border-red-300 hover:bg-red-50' : ''}"
+    ) do %>
+      <svg class="w-4 h-4 mr-2 transition-colors" 
            fill="<%= is_favorited ? 'currentColor' : 'none' %>" 
            stroke="currentColor" 
-           viewBox="0 0 24 24"
-           aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+           viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
       </svg>
-    </button>
+      <%= is_favorited ? t('restaurants.remove_favorite') : t('restaurants.add_favorite') %>
+    <% end %>
+  <% else %>
+    <%= link_to new_user_session_path, 
+        class: "inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors" do %>
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+      <%= t('restaurants.add_favorite') %>
+    <% end %>
   <% end %>
 </div>

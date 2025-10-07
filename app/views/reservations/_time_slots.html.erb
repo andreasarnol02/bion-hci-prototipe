@@ -1,0 +1,12 @@
+<% @available_times.each do |time| %>
+  <label class="relative group cursor-pointer">
+    <%= radio_button_tag "reservation[reservation_time]", time, false,
+        class: "sr-only peer",
+        data: { action: "change->reservation#updateSubmitButton" } %>
+    <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-blue-300 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all duration-200 group-hover:shadow-md">
+      <div class="text-sm font-semibold text-gray-900 peer-checked:text-blue-700">
+        <%= Time.parse(time).strftime('%I:%M %p') %>
+      </div>
+    </div>
+  </label>
+<% end %>

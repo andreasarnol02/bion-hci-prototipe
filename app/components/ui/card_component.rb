@@ -20,16 +20,18 @@ class Ui::CardComponent < ApplicationComponent
   attr_reader :variant, :padding, :hover, :custom_class, :options
 
   def card_classes
-    base_classes = [ "bg-white rounded-lg border" ]
+    base_classes = [ "bg-white rounded-2xl border border-gray-100" ]
 
     # Variant styles
     case variant
     when :elevated
-      base_classes << "shadow-lg"
+      base_classes << "shadow-xl"
     when :outlined
-      base_classes << "border-gray-200"
+      base_classes << "border-gray-200 shadow-sm"
+    when :interactive
+      base_classes << "shadow-md hover:shadow-2xl hover:scale-105 cursor-pointer transition-all duration-300 ease-in-out"
     else
-      base_classes << "shadow-sm border-gray-200"
+      base_classes << "shadow-md"
     end
 
     # Padding styles
@@ -45,8 +47,8 @@ class Ui::CardComponent < ApplicationComponent
     end
 
     # Hover effects
-    if hover
-      base_classes << "transition-shadow duration-200 hover:shadow-lg"
+    if hover && variant != :interactive
+      base_classes << "transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-105"
     end
 
     merge_classes(base_classes.join(" "), custom_class)

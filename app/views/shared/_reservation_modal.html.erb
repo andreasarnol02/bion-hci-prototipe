@@ -1,0 +1,89 @@
+<!-- Reservation Modal -->
+<div id="reservation-modal" 
+     class="fixed inset-0 z-50 hidden"
+     data-controller="modal"
+     data-modal-target="modal"
+     data-modal-allow-backdrop-close-value="false">
+  
+  <!-- Backdrop -->
+  <div class="fixed inset-0 bg-black bg-opacity-10 transition-opacity duration-200 opacity-0"
+       data-modal-target="backdrop"
+       data-action="click->modal#backdropClick">
+  </div>
+
+  <!-- Modal Content -->
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+      <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all duration-200 opacity-0 scale-95 translate-y-4 w-full max-w-4xl"
+           data-modal-target="content">
+        
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="flex-shrink-0">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-white">
+                  <%= t('reservations.make_reservation') %>
+                </h3>
+                <p class="text-blue-100 text-sm" id="restaurant-name">
+                  <!-- Restaurant name will be inserted here -->
+                </p>
+              </div>
+            </div>
+            <button type="button" 
+                    class="rounded-full bg-white bg-opacity-20 p-2 text-white hover:bg-opacity-30 transition-colors"
+                    data-action="click->modal#close">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-6 max-h-[70vh] overflow-y-auto">
+          <div id="reservation-form-container">
+            <!-- Form will be loaded here via Turbo -->
+            <div class="flex items-center justify-center py-12">
+              <div class="text-center">
+                <svg class="animate-spin h-8 w-8 text-blue-600 mx-auto mb-4" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-gray-600"><%= t('common.loading') %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+          <div class="flex items-center justify-between text-sm text-gray-600">
+            <div class="flex items-center space-x-4">
+              <span class="flex items-center">
+                <svg class="w-4 h-4 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <%= t('reservations.instant_confirmation') %>
+              </span>
+              <span class="flex items-center">
+                <svg class="w-4 h-4 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                <%= t('reservations.free_cancellation') %>
+              </span>
+            </div>
+            <div class="text-xs text-gray-500">
+              <%= t('reservations.secure_booking') %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

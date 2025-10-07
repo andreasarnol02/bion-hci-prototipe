@@ -1,5 +1,5 @@
 class RestaurantsController < ApplicationController
-  before_action :set_restaurant, only: [ :show, :favorite, :unfavorite ]
+  before_action :set_restaurant, only: [ :show, :favorite, :unfavorite, :available_times ]
 
   def index
     @restaurants = Restaurant.includes(:reviews, images_attachments: :blob)
@@ -98,6 +98,13 @@ class RestaurantsController < ApplicationController
     end
   end
 
+  def available_times
+    date = Date.parse(params[:date]) rescue Date.current
+    @available_times = generate_available_times_for_date(date)
+
+    render partial: "reservations/time_slots"
+  end
+
   private
 
   def set_restaurant
@@ -147,5 +154,18 @@ class RestaurantsController < ApplicationController
       }
     end
     dates
+  end
+
+  def generate_available_times_for_date(date)
+    # This would typically check existing reservations for the date
+    # and return only available time slots
+    times = []
+    (10..22).each do |hour|
+      [ 0, 30 ].each do |minute|
+        time_str = sprintf("%02d:%02d", hour, minute)
+        times << time_str
+      end
+    end
+    times
   end
 end
