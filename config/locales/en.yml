@@ -3,8 +3,10 @@ en:
     changed: "Language changed successfully"
     english: "English"
     indonesian: "Indonesian"
+    language: "Language"
   
   navigation:
+    main: "Main Navigation"
     home: "Home"
     restaurants: "Restaurants"
     search: "Search"
@@ -14,20 +16,29 @@ en:
     profile: "Profile"
     reservations: "My Reservations"
     favorites: "Favorites"
+    toggle_menu: "Toggle menu"
+    open_user_menu: "Open user menu"
   
   authentication:
     login_required: "Please log in to continue"
+    login_to_reserve: "Please log in to make a reservation"
     
   sessions:
     welcome_back: "Welcome back, %{name}!"
     invalid_credentials: "Invalid email or password"
     logged_out: "You have been logged out successfully"
     
-  users:
-    welcome: "Welcome, %{name}!"
-    updated_successfully: "Profile updated successfully"
-    access_denied: "Access denied"
-    
+    users:
+      welcome: "Welcome, %{name}!"
+      updated_successfully: "Profile updated successfully"
+      profile_updated: "Profile updated successfully"
+      profile_update_failed: "Failed to update profile"
+      access_denied: "Access denied"
+      favorites:
+        subtitle: "Your favorite restaurants"
+        no_favorites: "No favorite restaurants yet"
+        no_favorites_description: "Start exploring and add restaurants to your favorites!"
+  
   restaurants:
     search_placeholder: "Search restaurants, cuisine, or location..."
     filters: "Filters"
@@ -58,11 +69,45 @@ en:
     make_reservation: "Make Reservation"
     add_to_favorites: "Add to Favorites"
     remove_from_favorites: "Remove from Favorites"
-    
+    add_favorite: "Add to Favorites"
+    remove_favorite: "Remove from Favorites"
+    closed_now: "Closed Now"
+    people: "people"
+    about: "About"
+    opening_hours: "Opening Hours"
+    closed: "Closed"
+    no_menu_available: "No menu items available"
+    facilities_amenities: "Facilities & Amenities"
+    dietary_options: "Dietary Options"
+    amenities: "Amenities"
+    accessibility: "Accessibility"
+    services: "Services"
+    view_restaurant: "View Restaurant"
+    location_directions: "Location & Directions"
+    get_directions: "Get Directions"
+    view_on_maps: "View on Google Maps"
+    copy_address: "Copy Address"
+    location: "Location"
+    copied: "Copied!"
+    map_placeholder: "Interactive map will load here"
+    location_tips: "Location Tips"
+    location_tip_1: "Click 'Get Directions' for turn-by-turn navigation"
+    location_tip_2: "Use 'View on Google Maps' to see nearby landmarks"
+    location_tip_3: "Copy the address to share with friends"
+    view_mode: "View:"
+    list_view: "List"
+    map_view: "Map"
+    near_me: "Near Me"
+    map_loading: "Map view coming soon"
+    map_results: "Restaurants on Map"
+    no_results_description: "Try adjusting your search or filters to find more restaurants."
+
   reservations:
     created_successfully: "Reservation created successfully! Your confirmation code is %{confirmation_code}"
     cancelled_successfully: "Reservation cancelled successfully"
     cannot_cancel: "This reservation cannot be cancelled"
+    creation_failed: "Failed to create reservation"
+    cancellation_failed: "Failed to cancel reservation"
     upcoming: "Upcoming Reservations"
     past: "Past Reservations"
     party_size: "Party Size"
@@ -71,11 +116,29 @@ en:
     special_requests: "Special Requests"
     confirmation_code: "Confirmation Code"
     status: "Status"
+    make_reservation: "Make Reservation"
+    reservation_details: "Reservation Details"
+    reservation_information: "Reservation Information"
+    cancel_reservation: "Cancel Reservation"
+    cancel_confirmation: "Are you sure you want to cancel this reservation?"
+    important_information: "Important Information"
+    arrive_on_time: "Please arrive on time for your reservation"
+    contact_restaurant: "Contact the restaurant directly for any changes"
+    bring_confirmation: "Bring your confirmation code when you arrive"
+    my_reservations: "My Reservations"
+    manage_reservations: "Manage your upcoming and past reservations"
+    status:
+      pending: "Pending"
+      confirmed: "Confirmed"
+      cancelled: "Cancelled"
+      completed: "Completed"
     
   reviews:
     created_successfully: "Review submitted successfully"
     deleted_successfully: "Review deleted successfully"
     access_denied: "You can only delete your own reviews"
+    creation_failed: "Failed to create review"
+    deletion_failed: "Failed to delete review"
     write_review: "Write a Review"
     rating: "Rating"
     title: "Title"
@@ -105,3 +168,287 @@ en:
     clear_filters: "Clear Filters"
     show_more: "Show More"
     show_less: "Show Less"
+    
+  date:
+    day_names: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    
+  footer:
+    description: "Discover and book amazing restaurants with our comprehensive platform. Find the perfect dining experience with detailed reviews, menus, and real-time reservations."
+    quick_links: "Quick Links"
+    support: "Support"
+    about: "About Us"
+    contact: "Contact"
+    help: "Help Center"
+    privacy: "Privacy Policy"
+    terms: "Terms of Service"
+    rights: "All rights reserved."
+    
+  authorization:
+    not_authorized: "You are not authorized to access this page."
+    
+  pages:
+    about:
+      title: "About Us"
+      subtitle: "Learn more about our mission to connect food lovers with amazing restaurants"
+      mission:
+        title: "Our Mission"
+        description: "We believe that great food brings people together. Our platform connects food enthusiasts with exceptional restaurants, making it easy to discover, book, and enjoy memorable dining experiences."
+      features:
+        discover:
+          title: "Discover"
+          description: "Find restaurants that match your taste, dietary preferences, and budget with our advanced search and filtering system."
+        reserve:
+          title: "Reserve"
+          description: "Book tables instantly with real-time availability and receive instant confirmation for your reservations."
+        review:
+          title: "Review"
+          description: "Share your experiences and help others discover great restaurants through authentic reviews and ratings."
+      team:
+        title: "Meet Our Team"
+        ceo: "CEO & Founder"
+        cto: "CTO & Co-Founder"
+        head_of_product: "Head of Product"
+        head_of_marketing: "Head of Marketing"
+      cta:
+        title: "Ready to Discover Amazing Restaurants?"
+        description: "Join thousands of food lovers who use our platform to find and book their perfect dining experiences."
+        button: "Explore Restaurants"
+    
+    contact:
+      title: "Contact Us"
+      subtitle: "We'd love to hear from you. Get in touch with our team."
+      form:
+        title: "Send us a message"
+        first_name: "First Name"
+        last_name: "Last Name"
+        email: "Email Address"
+        subject: "Subject"
+        select_subject: "Select a subject"
+        subjects:
+          general: "General Inquiry"
+          restaurant_partnership: "Restaurant Partnership"
+          technical_support: "Technical Support"
+          feedback: "Feedback"
+          other: "Other"
+        message: "Message"
+        message_placeholder: "Tell us how we can help you..."
+        send_message: "Send Message"
+      info:
+        office:
+          title: "Our Office"
+          address: "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110, Indonesia"
+        phone:
+          title: "Phone"
+          number: "+62 21 1234 5678"
+          hours: "Monday - Friday, 9:00 AM - 6:00 PM WIB"
+        email:
+          title: "Email"
+          response_time: "We typically respond within 24 hours"
+        social:
+          title: "Follow Us"
+    
+    privacy:
+      title: "Privacy Policy"
+      last_updated: "Last updated"
+      sections:
+        introduction:
+          title: "Introduction"
+          content: "This Privacy Policy describes how FoodieFinder collects, uses, and protects your personal information when you use our restaurant discovery and reservation platform."
+        information_collected:
+          title: "Information We Collect"
+          personal_info:
+            title: "Personal Information"
+            name: "Name and contact information"
+            email: "Email address"
+            phone: "Phone number"
+            preferences: "Dining preferences and dietary restrictions"
+          usage_data:
+            title: "Usage Data"
+            ip_address: "IP address and device information"
+            browser_info: "Browser type and version"
+            pages_visited: "Pages visited and time spent"
+            search_queries: "Search queries and filters used"
+        how_we_use:
+          title: "How We Use Your Information"
+          provide_services: "To provide and maintain our services"
+          process_reservations: "To process restaurant reservations"
+          send_notifications: "To send booking confirmations and updates"
+          improve_services: "To improve our platform and user experience"
+          customer_support: "To provide customer support"
+          legal_compliance: "To comply with legal obligations"
+        information_sharing:
+          title: "Information Sharing"
+          intro: "We do not sell your personal information. We may share your information in the following circumstances:"
+          restaurants: "With restaurants when you make a reservation"
+          service_providers: "With trusted service providers who help us operate our platform"
+          legal_requirements: "When required by law or to protect our rights"
+          business_transfers: "In connection with business transfers or acquisitions"
+        data_security:
+          title: "Data Security"
+          content: "We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction."
+        your_rights:
+          title: "Your Rights"
+          access: "Access your personal information"
+          correction: "Correct inaccurate information"
+          deletion: "Request deletion of your information"
+          portability: "Request data portability"
+          opt_out: "Opt out of marketing communications"
+        cookies:
+          title: "Cookies and Tracking"
+          content: "We use cookies and similar technologies to enhance your experience, analyze usage, and provide personalized content."
+        changes:
+          title: "Changes to This Policy"
+          content: "We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on this page."
+        contact:
+          title: "Contact Us"
+          content: "If you have any questions about this Privacy Policy, please contact us:"
+          address: "Address"
+    
+    terms:
+      title: "Terms of Service"
+      last_updated: "Last updated"
+      sections:
+        introduction:
+          title: "Introduction"
+          content: "These Terms of Service govern your use of the FoodieFinder platform. By using our services, you agree to these terms."
+        acceptance:
+          title: "Acceptance of Terms"
+          content: "By accessing or using our platform, you agree to be bound by these Terms of Service and our Privacy Policy."
+        use_of_service:
+          title: "Use of Service"
+          permitted_uses:
+            title: "Permitted Uses"
+            search_restaurants: "Search for restaurants and view information"
+            make_reservations: "Make restaurant reservations"
+            write_reviews: "Write and read restaurant reviews"
+            create_account: "Create and manage your user account"
+          prohibited_uses:
+            title: "Prohibited Uses"
+            illegal_activities: "Use the service for illegal activities"
+            false_information: "Provide false or misleading information"
+            spam: "Send spam or unsolicited communications"
+            harmful_content: "Post harmful, offensive, or inappropriate content"
+            system_interference: "Interfere with the platform's operation"
+        user_accounts:
+          title: "User Accounts"
+          responsibility: "You are responsible for:"
+          accurate_info: "Providing accurate account information"
+          secure_password: "Maintaining a secure password"
+          notify_unauthorized: "Notifying us of unauthorized access"
+          liable_for_activities: "All activities under your account"
+        reservations:
+          title: "Reservations"
+          booking_confirmation: "Reservations are subject to restaurant availability and confirmation"
+          restaurant_policies: "You must comply with restaurant policies and terms"
+          cancellation: "Cancellation policies vary by restaurant"
+          no_show: "No-show fees may apply as per restaurant policy"
+          modifications: "Modifications are subject to availability"
+        reviews:
+          title: "Reviews and Content"
+          guidelines: "When posting reviews, you must:"
+          honest_opinions: "Provide honest and accurate opinions"
+          no_offensive_content: "Avoid offensive or inappropriate language"
+          no_personal_info: "Not include personal information of others"
+          no_spam: "Not post spam or promotional content"
+          moderation_rights: "We reserve the right to moderate or remove content"
+        intellectual_property:
+          title: "Intellectual Property"
+          ownership: "All platform content and trademarks are owned by FoodieFinder or our licensors."
+          user_content: "You retain ownership of content you post but grant us a license to use it on our platform."
+        disclaimers:
+          title: "Disclaimers"
+          service_availability: "We do not guarantee uninterrupted service availability"
+          restaurant_responsibility: "Restaurants are responsible for their own services and policies"
+          third_party_content: "We are not responsible for third-party content or services"
+          no_warranties: "The service is provided 'as is' without warranties"
+        liability:
+          title: "Limitation of Liability"
+          content: "Our liability is limited to the maximum extent permitted by law. We are not liable for indirect, incidental, or consequential damages."
+        termination:
+          title: "Termination"
+          content: "We may terminate or suspend your account at our discretion. You may close your account at any time."
+        changes:
+          title: "Changes to Terms"
+          content: "We may modify these terms at any time. Continued use of the service constitutes acceptance of modified terms."
+        governing_law:
+          title: "Governing Law"
+          content: "These terms are governed by the laws of Indonesia and subject to the jurisdiction of Indonesian courts."
+        contact:
+          title: "Contact Information"
+          content: "For questions about these Terms of Service, contact us:"
+          address: "Address"
+    
+    help:
+      title: "Help Center"
+      subtitle: "Find answers to frequently asked questions and get the help you need"
+      categories:
+        title: "Categories"
+        getting_started: "Getting Started"
+        reservations: "Reservations"
+        account: "Account Management"
+        reviews: "Reviews & Ratings"
+        technical: "Technical Support"
+      contact_support:
+        title: "Still Need Help?"
+        description: "Can't find what you're looking for? Our support team is here to help."
+        button: "Contact Support"
+      faq:
+        getting_started:
+          how_to_search:
+            question: "How do I search for restaurants?"
+            answer: "Use the search bar on the homepage or restaurants page. You can search by restaurant name, cuisine type, or location. Use our filters to narrow down results by price range, rating, dietary options, and more."
+          filters:
+            question: "What filters are available?"
+            answer: "You can filter restaurants by cuisine type, price range, rating, dietary options (halal, vegan, vegetarian, gluten-free), facilities (WiFi, wheelchair accessible, kid-friendly), and more."
+          account_required:
+            question: "Do I need an account to browse restaurants?"
+            answer: "No, you can browse restaurants and view information without an account. However, you'll need to create an account to make reservations, write reviews, or save favorites."
+        reservations:
+          how_to_book:
+            question: "How do I make a reservation?"
+            answer: "Find the restaurant you want to visit, click 'Make Reservation', select your preferred date and time, enter party size and any special requests, then confirm your booking."
+          cancellation:
+            question: "Can I cancel my reservation?"
+            answer: "Yes, you can cancel reservations from your account dashboard. Cancellation policies vary by restaurant, so please check the specific terms when booking."
+          modification:
+            question: "Can I modify my reservation?"
+            answer: "Modifications depend on restaurant availability. Contact the restaurant directly or try canceling and rebooking if the change is significant."
+          confirmation:
+            question: "How will I receive confirmation?"
+            answer: "You'll receive a confirmation email with your reservation details and confirmation code. You can also view all reservations in your account dashboard."
+        account:
+          create_account:
+            question: "How do I create an account?"
+            answer: "Click 'Sign Up' in the top navigation, enter your email, name, and password, then verify your email address to activate your account."
+          forgot_password:
+            question: "I forgot my password. What should I do?"
+            answer: "Click 'Forgot Password' on the login page, enter your email address, and we'll send you instructions to reset your password."
+          update_profile:
+            question: "How do I update my profile information?"
+            answer: "Go to your profile page from the user menu, click 'Edit Profile', make your changes, and save. You can update your name, phone number, and preferences."
+          delete_account:
+            question: "How do I delete my account?"
+            answer: "Contact our support team to request account deletion. Please note that this action cannot be undone and will remove all your data."
+        reviews:
+          write_review:
+            question: "How do I write a review?"
+            answer: "Visit the restaurant's page and scroll to the reviews section. Click 'Write a Review', rate your experience, and share your thoughts about the food, service, and atmosphere."
+          edit_review:
+            question: "Can I edit or delete my review?"
+            answer: "Yes, you can edit or delete your own reviews from your profile page or the restaurant's review section. Look for the edit/delete options next to your review."
+          guidelines:
+            question: "What are the review guidelines?"
+            answer: "Please keep reviews honest, respectful, and relevant. Avoid personal attacks, inappropriate language, or spam. Focus on your dining experience and be constructive."
+        technical:
+          supported_browsers:
+            question: "Which browsers are supported?"
+            answer: "Our platform works best on modern browsers including Chrome, Firefox, Safari, and Edge. Make sure your browser is up to date for the best experience."
+          mobile_app:
+            question: "Is there a mobile app?"
+            answer: "Currently, we offer a mobile-optimized website. A dedicated mobile app is in development and will be available soon."
+          cookies:
+            question: "How do you use cookies?"
+            answer: "We use cookies to enhance your experience, remember your preferences, and analyze usage. You can manage cookie settings in your browser."
+          notifications:
+            question: "How do I manage email notifications?"
+            answer: "Go to your profile settings to customize which email notifications you receive. You can opt out of marketing emails while keeping important reservation updates."

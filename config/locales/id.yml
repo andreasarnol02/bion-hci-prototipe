@@ -3,8 +3,10 @@ id:
     changed: "Bahasa berhasil diubah"
     english: "Bahasa Inggris"
     indonesian: "Bahasa Indonesia"
+    language: "Bahasa"
   
   navigation:
+    main: "Navigasi Utama"
     home: "Beranda"
     restaurants: "Restoran"
     search: "Cari"
@@ -14,19 +16,28 @@ id:
     profile: "Profil"
     reservations: "Reservasi Saya"
     favorites: "Favorit"
+    toggle_menu: "Buka/tutup menu"
+    open_user_menu: "Buka menu pengguna"
   
   authentication:
     login_required: "Silakan masuk untuk melanjutkan"
+    login_to_reserve: "Silakan masuk untuk membuat reservasi"
     
   sessions:
     welcome_back: "Selamat datang kembali, %{name}!"
     invalid_credentials: "Email atau kata sandi tidak valid"
     logged_out: "Anda telah berhasil keluar"
     
-  users:
-    welcome: "Selamat datang, %{name}!"
-    updated_successfully: "Profil berhasil diperbarui"
-    access_denied: "Akses ditolak"
+    users:
+      welcome: "Selamat datang, %{name}!"
+      updated_successfully: "Profil berhasil diperbarui"
+      profile_updated: "Profil berhasil diperbarui"
+      profile_update_failed: "Gagal memperbarui profil"
+      access_denied: "Akses ditolak"
+      favorites:
+        subtitle: "Restoran favorit Anda"
+        no_favorites: "Belum ada restoran favorit"
+        no_favorites_description: "Mulai jelajahi dan tambahkan restoran ke favorit Anda!"
     
   restaurants:
     search_placeholder: "Cari restoran, masakan, atau lokasi..."
@@ -58,11 +69,45 @@ id:
     make_reservation: "Buat Reservasi"
     add_to_favorites: "Tambah ke Favorit"
     remove_from_favorites: "Hapus dari Favorit"
-    
+    add_favorite: "Tambah ke Favorit"
+    remove_favorite: "Hapus dari Favorit"
+    closed_now: "Tutup Sekarang"
+    people: "orang"
+    about: "Tentang"
+    opening_hours: "Jam Buka"
+    closed: "Tutup"
+    no_menu_available: "Tidak ada menu tersedia"
+    facilities_amenities: "Fasilitas & Amenitas"
+    dietary_options: "Pilihan Diet"
+    amenities: "Amenitas"
+    accessibility: "Aksesibilitas"
+    services: "Layanan"
+    view_restaurant: "Lihat Restoran"
+    location_directions: "Lokasi & Petunjuk Arah"
+    get_directions: "Dapatkan Petunjuk Arah"
+    view_on_maps: "Lihat di Google Maps"
+    copy_address: "Salin Alamat"
+    location: "Lokasi"
+    copied: "Tersalin!"
+    map_placeholder: "Peta interaktif akan dimuat di sini"
+    location_tips: "Tips Lokasi"
+    location_tip_1: "Klik 'Dapatkan Petunjuk Arah' untuk navigasi langkah demi langkah"
+    location_tip_2: "Gunakan 'Lihat di Google Maps' untuk melihat landmark terdekat"
+    location_tip_3: "Salin alamat untuk dibagikan dengan teman"
+    view_mode: "Tampilan:"
+    list_view: "Daftar"
+    map_view: "Peta"
+    near_me: "Dekat Saya"
+    map_loading: "Tampilan peta segera hadir"
+    map_results: "Restoran di Peta"
+    no_results_description: "Coba sesuaikan pencarian atau filter Anda untuk menemukan lebih banyak restoran."
+
   reservations:
     created_successfully: "Reservasi berhasil dibuat! Kode konfirmasi Anda adalah %{confirmation_code}"
     cancelled_successfully: "Reservasi berhasil dibatalkan"
     cannot_cancel: "Reservasi ini tidak dapat dibatalkan"
+    creation_failed: "Gagal membuat reservasi"
+    cancellation_failed: "Gagal membatalkan reservasi"
     upcoming: "Reservasi Mendatang"
     past: "Reservasi Sebelumnya"
     party_size: "Jumlah Orang"
@@ -71,11 +116,29 @@ id:
     special_requests: "Permintaan Khusus"
     confirmation_code: "Kode Konfirmasi"
     status: "Status"
+    make_reservation: "Buat Reservasi"
+    reservation_details: "Detail Reservasi"
+    reservation_information: "Informasi Reservasi"
+    cancel_reservation: "Batalkan Reservasi"
+    cancel_confirmation: "Apakah Anda yakin ingin membatalkan reservasi ini?"
+    important_information: "Informasi Penting"
+    arrive_on_time: "Harap datang tepat waktu untuk reservasi Anda"
+    contact_restaurant: "Hubungi restoran langsung untuk perubahan"
+    bring_confirmation: "Bawa kode konfirmasi Anda saat datang"
+    my_reservations: "Reservasi Saya"
+    manage_reservations: "Kelola reservasi mendatang dan sebelumnya"
+    status:
+      pending: "Menunggu"
+      confirmed: "Dikonfirmasi"
+      cancelled: "Dibatalkan"
+      completed: "Selesai"
     
   reviews:
     created_successfully: "Ulasan berhasil dikirim"
     deleted_successfully: "Ulasan berhasil dihapus"
     access_denied: "Anda hanya dapat menghapus ulasan Anda sendiri"
+    creation_failed: "Gagal membuat ulasan"
+    deletion_failed: "Gagal menghapus ulasan"
     write_review: "Tulis Ulasan"
     rating: "Rating"
     title: "Judul"
@@ -105,3 +168,287 @@ id:
     clear_filters: "Hapus Filter"
     show_more: "Tampilkan Lebih Banyak"
     show_less: "Tampilkan Lebih Sedikit"
+    
+  date:
+    day_names: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+    
+  footer:
+    description: "Temukan dan pesan restoran luar biasa dengan platform komprehensif kami. Temukan pengalaman bersantap sempurna dengan ulasan detail, menu, dan reservasi real-time."
+    quick_links: "Tautan Cepat"
+    support: "Dukungan"
+    about: "Tentang Kami"
+    contact: "Kontak"
+    help: "Pusat Bantuan"
+    privacy: "Kebijakan Privasi"
+    terms: "Syarat Layanan"
+    rights: "Hak cipta dilindungi."
+    
+  authorization:
+    not_authorized: "Anda tidak memiliki izin untuk mengakses halaman ini."
+    
+  pages:
+    about:
+      title: "Tentang Kami"
+      subtitle: "Pelajari lebih lanjut tentang misi kami menghubungkan pecinta kuliner dengan restoran luar biasa"
+      mission:
+        title: "Misi Kami"
+        description: "Kami percaya bahwa makanan enak menyatukan orang. Platform kami menghubungkan penggemar kuliner dengan restoran luar biasa, memudahkan untuk menemukan, memesan, dan menikmati pengalaman bersantap yang berkesan."
+      features:
+        discover:
+          title: "Temukan"
+          description: "Temukan restoran yang sesuai dengan selera, preferensi diet, dan anggaran Anda dengan sistem pencarian dan filter canggih kami."
+        reserve:
+          title: "Reservasi"
+          description: "Pesan meja secara instan dengan ketersediaan real-time dan dapatkan konfirmasi instan untuk reservasi Anda."
+        review:
+          title: "Ulasan"
+          description: "Bagikan pengalaman Anda dan bantu orang lain menemukan restoran hebat melalui ulasan dan rating yang autentik."
+      team:
+        title: "Tim Kami"
+        ceo: "CEO & Pendiri"
+        cto: "CTO & Co-Pendiri"
+        head_of_product: "Kepala Produk"
+        head_of_marketing: "Kepala Pemasaran"
+      cta:
+        title: "Siap Menemukan Restoran Luar Biasa?"
+        description: "Bergabunglah dengan ribuan pecinta kuliner yang menggunakan platform kami untuk menemukan dan memesan pengalaman bersantap sempurna mereka."
+        button: "Jelajahi Restoran"
+    
+    contact:
+      title: "Hubungi Kami"
+      subtitle: "Kami ingin mendengar dari Anda. Hubungi tim kami."
+      form:
+        title: "Kirim pesan kepada kami"
+        first_name: "Nama Depan"
+        last_name: "Nama Belakang"
+        email: "Alamat Email"
+        subject: "Subjek"
+        select_subject: "Pilih subjek"
+        subjects:
+          general: "Pertanyaan Umum"
+          restaurant_partnership: "Kemitraan Restoran"
+          technical_support: "Dukungan Teknis"
+          feedback: "Masukan"
+          other: "Lainnya"
+        message: "Pesan"
+        message_placeholder: "Beritahu kami bagaimana kami bisa membantu Anda..."
+        send_message: "Kirim Pesan"
+      info:
+        office:
+          title: "Kantor Kami"
+          address: "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110, Indonesia"
+        phone:
+          title: "Telepon"
+          number: "+62 21 1234 5678"
+          hours: "Senin - Jumat, 09:00 - 18:00 WIB"
+        email:
+          title: "Email"
+          response_time: "Kami biasanya merespons dalam 24 jam"
+        social:
+          title: "Ikuti Kami"
+    
+    privacy:
+      title: "Kebijakan Privasi"
+      last_updated: "Terakhir diperbarui"
+      sections:
+        introduction:
+          title: "Pendahuluan"
+          content: "Kebijakan Privasi ini menjelaskan bagaimana FoodieFinder mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat menggunakan platform penemuan dan reservasi restoran kami."
+        information_collected:
+          title: "Informasi yang Kami Kumpulkan"
+          personal_info:
+            title: "Informasi Pribadi"
+            name: "Nama dan informasi kontak"
+            email: "Alamat email"
+            phone: "Nomor telepon"
+            preferences: "Preferensi makan dan pembatasan diet"
+          usage_data:
+            title: "Data Penggunaan"
+            ip_address: "Alamat IP dan informasi perangkat"
+            browser_info: "Jenis dan versi browser"
+            pages_visited: "Halaman yang dikunjungi dan waktu yang dihabiskan"
+            search_queries: "Query pencarian dan filter yang digunakan"
+        how_we_use:
+          title: "Bagaimana Kami Menggunakan Informasi Anda"
+          provide_services: "Untuk menyediakan dan memelihara layanan kami"
+          process_reservations: "Untuk memproses reservasi restoran"
+          send_notifications: "Untuk mengirim konfirmasi pemesanan dan pembaruan"
+          improve_services: "Untuk meningkatkan platform dan pengalaman pengguna kami"
+          customer_support: "Untuk menyediakan dukungan pelanggan"
+          legal_compliance: "Untuk mematuhi kewajiban hukum"
+        information_sharing:
+          title: "Berbagi Informasi"
+          intro: "Kami tidak menjual informasi pribadi Anda. Kami dapat membagikan informasi Anda dalam keadaan berikut:"
+          restaurants: "Dengan restoran saat Anda membuat reservasi"
+          service_providers: "Dengan penyedia layanan terpercaya yang membantu kami mengoperasikan platform"
+          legal_requirements: "Ketika diwajibkan oleh hukum atau untuk melindungi hak kami"
+          business_transfers: "Sehubungan dengan transfer atau akuisisi bisnis"
+        data_security:
+          title: "Keamanan Data"
+          content: "Kami menerapkan langkah-langkah keamanan yang tepat untuk melindungi informasi pribadi Anda dari akses, perubahan, pengungkapan, atau penghancuran yang tidak sah."
+        your_rights:
+          title: "Hak Anda"
+          access: "Mengakses informasi pribadi Anda"
+          correction: "Memperbaiki informasi yang tidak akurat"
+          deletion: "Meminta penghapusan informasi Anda"
+          portability: "Meminta portabilitas data"
+          opt_out: "Memilih keluar dari komunikasi pemasaran"
+        cookies:
+          title: "Cookie dan Pelacakan"
+          content: "Kami menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda, menganalisis penggunaan, dan menyediakan konten yang dipersonalisasi."
+        changes:
+          title: "Perubahan Kebijakan Ini"
+          content: "Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kami akan memberi tahu Anda tentang perubahan material dengan memposting kebijakan baru di halaman ini."
+        contact:
+          title: "Hubungi Kami"
+          content: "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami:"
+          address: "Alamat"
+    
+    terms:
+      title: "Syarat Layanan"
+      last_updated: "Terakhir diperbarui"
+      sections:
+        introduction:
+          title: "Pendahuluan"
+          content: "Syarat Layanan ini mengatur penggunaan Anda terhadap platform FoodieFinder. Dengan menggunakan layanan kami, Anda menyetujui syarat-syarat ini."
+        acceptance:
+          title: "Penerimaan Syarat"
+          content: "Dengan mengakses atau menggunakan platform kami, Anda setuju untuk terikat oleh Syarat Layanan ini dan Kebijakan Privasi kami."
+        use_of_service:
+          title: "Penggunaan Layanan"
+          permitted_uses:
+            title: "Penggunaan yang Diizinkan"
+            search_restaurants: "Mencari restoran dan melihat informasi"
+            make_reservations: "Membuat reservasi restoran"
+            write_reviews: "Menulis dan membaca ulasan restoran"
+            create_account: "Membuat dan mengelola akun pengguna Anda"
+          prohibited_uses:
+            title: "Penggunaan yang Dilarang"
+            illegal_activities: "Menggunakan layanan untuk aktivitas ilegal"
+            false_information: "Memberikan informasi palsu atau menyesatkan"
+            spam: "Mengirim spam atau komunikasi yang tidak diminta"
+            harmful_content: "Memposting konten yang berbahaya, menyinggung, atau tidak pantas"
+            system_interference: "Mengganggu operasi platform"
+        user_accounts:
+          title: "Akun Pengguna"
+          responsibility: "Anda bertanggung jawab untuk:"
+          accurate_info: "Memberikan informasi akun yang akurat"
+          secure_password: "Menjaga kata sandi yang aman"
+          notify_unauthorized: "Memberi tahu kami tentang akses yang tidak sah"
+          liable_for_activities: "Semua aktivitas di bawah akun Anda"
+        reservations:
+          title: "Reservasi"
+          booking_confirmation: "Reservasi tergantung pada ketersediaan dan konfirmasi restoran"
+          restaurant_policies: "Anda harus mematuhi kebijakan dan syarat restoran"
+          cancellation: "Kebijakan pembatalan bervariasi menurut restoran"
+          no_show: "Biaya tidak hadir dapat berlaku sesuai kebijakan restoran"
+          modifications: "Modifikasi tergantung pada ketersediaan"
+        reviews:
+          title: "Ulasan dan Konten"
+          guidelines: "Saat memposting ulasan, Anda harus:"
+          honest_opinions: "Memberikan pendapat yang jujur dan akurat"
+          no_offensive_content: "Menghindari bahasa yang menyinggung atau tidak pantas"
+          no_personal_info: "Tidak menyertakan informasi pribadi orang lain"
+          no_spam: "Tidak memposting spam atau konten promosi"
+          moderation_rights: "Kami berhak untuk memoderasi atau menghapus konten"
+        intellectual_property:
+          title: "Kekayaan Intelektual"
+          ownership: "Semua konten platform dan merek dagang dimiliki oleh FoodieFinder atau pemberi lisensi kami."
+          user_content: "Anda mempertahankan kepemilikan konten yang Anda posting tetapi memberikan kami lisensi untuk menggunakannya di platform kami."
+        disclaimers:
+          title: "Penafian"
+          service_availability: "Kami tidak menjamin ketersediaan layanan tanpa gangguan"
+          restaurant_responsibility: "Restoran bertanggung jawab atas layanan dan kebijakan mereka sendiri"
+          third_party_content: "Kami tidak bertanggung jawab atas konten atau layanan pihak ketiga"
+          no_warranties: "Layanan disediakan 'sebagaimana adanya' tanpa jaminan"
+        liability:
+          title: "Batasan Tanggung Jawab"
+          content: "Tanggung jawab kami dibatasi sejauh yang diizinkan oleh hukum. Kami tidak bertanggung jawab atas kerusakan tidak langsung, insidental, atau konsekuensial."
+        termination:
+          title: "Penghentian"
+          content: "Kami dapat menghentikan atau menangguhkan akun Anda atas kebijakan kami. Anda dapat menutup akun Anda kapan saja."
+        changes:
+          title: "Perubahan Syarat"
+          content: "Kami dapat memodifikasi syarat ini kapan saja. Penggunaan layanan yang berkelanjutan merupakan penerimaan terhadap syarat yang dimodifikasi."
+        governing_law:
+          title: "Hukum yang Berlaku"
+          content: "Syarat ini diatur oleh hukum Indonesia dan tunduk pada yurisdiksi pengadilan Indonesia."
+        contact:
+          title: "Informasi Kontak"
+          content: "Untuk pertanyaan tentang Syarat Layanan ini, hubungi kami:"
+          address: "Alamat"
+    
+    help:
+      title: "Pusat Bantuan"
+      subtitle: "Temukan jawaban untuk pertanyaan yang sering diajukan dan dapatkan bantuan yang Anda butuhkan"
+      categories:
+        title: "Kategori"
+        getting_started: "Memulai"
+        reservations: "Reservasi"
+        account: "Manajemen Akun"
+        reviews: "Ulasan & Rating"
+        technical: "Dukungan Teknis"
+      contact_support:
+        title: "Masih Butuh Bantuan?"
+        description: "Tidak dapat menemukan yang Anda cari? Tim dukungan kami siap membantu."
+        button: "Hubungi Dukungan"
+      faq:
+        getting_started:
+          how_to_search:
+            question: "Bagaimana cara mencari restoran?"
+            answer: "Gunakan bilah pencarian di beranda atau halaman restoran. Anda dapat mencari berdasarkan nama restoran, jenis masakan, atau lokasi. Gunakan filter kami untuk mempersempit hasil berdasarkan kisaran harga, rating, pilihan diet, dan lainnya."
+          filters:
+            question: "Filter apa saja yang tersedia?"
+            answer: "Anda dapat memfilter restoran berdasarkan jenis masakan, kisaran harga, rating, pilihan diet (halal, vegan, vegetarian, bebas gluten), fasilitas (WiFi, akses kursi roda, ramah anak), dan lainnya."
+          account_required:
+            question: "Apakah saya perlu akun untuk menjelajahi restoran?"
+            answer: "Tidak, Anda dapat menjelajahi restoran dan melihat informasi tanpa akun. Namun, Anda perlu membuat akun untuk membuat reservasi, menulis ulasan, atau menyimpan favorit."
+        reservations:
+          how_to_book:
+            question: "Bagaimana cara membuat reservasi?"
+            answer: "Temukan restoran yang ingin Anda kunjungi, klik 'Buat Reservasi', pilih tanggal dan waktu yang diinginkan, masukkan jumlah tamu dan permintaan khusus, lalu konfirmasi pemesanan Anda."
+          cancellation:
+            question: "Bisakah saya membatalkan reservasi saya?"
+            answer: "Ya, Anda dapat membatalkan reservasi dari dashboard akun Anda. Kebijakan pembatalan bervariasi menurut restoran, jadi silakan periksa syarat khusus saat memesan."
+          modification:
+            question: "Bisakah saya mengubah reservasi saya?"
+            answer: "Modifikasi tergantung pada ketersediaan restoran. Hubungi restoran secara langsung atau coba batalkan dan pesan ulang jika perubahannya signifikan."
+          confirmation:
+            question: "Bagaimana saya akan menerima konfirmasi?"
+            answer: "Anda akan menerima email konfirmasi dengan detail reservasi dan kode konfirmasi Anda. Anda juga dapat melihat semua reservasi di dashboard akun Anda."
+        account:
+          create_account:
+            question: "Bagaimana cara membuat akun?"
+            answer: "Klik 'Daftar' di navigasi atas, masukkan email, nama, dan kata sandi Anda, lalu verifikasi alamat email Anda untuk mengaktifkan akun."
+          forgot_password:
+            question: "Saya lupa kata sandi. Apa yang harus saya lakukan?"
+            answer: "Klik 'Lupa Kata Sandi' di halaman login, masukkan alamat email Anda, dan kami akan mengirimkan instruksi untuk mereset kata sandi Anda."
+          update_profile:
+            question: "Bagaimana cara memperbarui informasi profil saya?"
+            answer: "Pergi ke halaman profil Anda dari menu pengguna, klik 'Edit Profil', buat perubahan Anda, dan simpan. Anda dapat memperbarui nama, nomor telepon, dan preferensi Anda."
+          delete_account:
+            question: "Bagaimana cara menghapus akun saya?"
+            answer: "Hubungi tim dukungan kami untuk meminta penghapusan akun. Harap dicatat bahwa tindakan ini tidak dapat dibatalkan dan akan menghapus semua data Anda."
+        reviews:
+          write_review:
+            question: "Bagaimana cara menulis ulasan?"
+            answer: "Kunjungi halaman restoran dan gulir ke bagian ulasan. Klik 'Tulis Ulasan', beri rating pengalaman Anda, dan bagikan pemikiran Anda tentang makanan, layanan, dan suasana."
+          edit_review:
+            question: "Bisakah saya mengedit atau menghapus ulasan saya?"
+            answer: "Ya, Anda dapat mengedit atau menghapus ulasan Anda sendiri dari halaman profil atau bagian ulasan restoran. Cari opsi edit/hapus di sebelah ulasan Anda."
+          guidelines:
+            question: "Apa pedoman ulasan?"
+            answer: "Harap jaga ulasan tetap jujur, sopan, dan relevan. Hindari serangan pribadi, bahasa yang tidak pantas, atau spam. Fokus pada pengalaman bersantap Anda dan bersikap konstruktif."
+        technical:
+          supported_browsers:
+            question: "Browser mana yang didukung?"
+            answer: "Platform kami bekerja paling baik di browser modern termasuk Chrome, Firefox, Safari, dan Edge. Pastikan browser Anda terbaru untuk pengalaman terbaik."
+          mobile_app:
+            question: "Apakah ada aplikasi mobile?"
+            answer: "Saat ini, kami menawarkan website yang dioptimalkan untuk mobile. Aplikasi mobile khusus sedang dalam pengembangan dan akan segera tersedia."
+          cookies:
+            question: "Bagaimana Anda menggunakan cookie?"
+            answer: "Kami menggunakan cookie untuk meningkatkan pengalaman Anda, mengingat preferensi Anda, dan menganalisis penggunaan. Anda dapat mengelola pengaturan cookie di browser Anda."
+          notifications:
+            question: "Bagaimana cara mengelola notifikasi email?"
+            answer: "Pergi ke pengaturan profil Anda untuk menyesuaikan notifikasi email mana yang Anda terima. Anda dapat memilih keluar dari email pemasaran sambil tetap menerima pembaruan reservasi penting."

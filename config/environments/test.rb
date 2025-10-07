@@ -51,3 +51,34 @@ Rails.application.configure do
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
 end
+
+# Disable geocoding API calls in test environment
+Geocoder.configure(
+  lookup: :test,
+  ip_lookup: :test
+)
+
+# Set up test geocoding data
+Geocoder::Lookup::Test.add_stub(
+  "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta", [
+    {
+      "latitude" => -6.2088,
+      "longitude" => 106.8456,
+      "address" => "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta",
+      "state" => "DKI Jakarta",
+      "country" => "Indonesia"
+    }
+  ]
+)
+
+Geocoder::Lookup::Test.add_stub(
+  "123 Test Street, Test City", [
+    {
+      "latitude" => -6.2000,
+      "longitude" => 106.8000,
+      "address" => "123 Test Street, Test City",
+      "state" => "Test State",
+      "country" => "Test Country"
+    }
+  ]
+)

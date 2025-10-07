@@ -11,7 +11,7 @@ class ReviewsController < ApplicationController
       flash[:success] = t("reviews.created_successfully")
       redirect_to restaurant_path(@restaurant)
     else
-      @reviews = @restaurant.reviews.includes(:user).recent.page(params[:page]).per(10)
+      @pagy_reviews, @reviews = pagy(@restaurant.reviews.includes(:user).recent, items: 10)
       @menu_items = @restaurant.menu_items.includes(image_attachment: :blob)
       @menu_categories = @menu_items.distinct.pluck(:category).compact.sort
       @is_favorited = current_user.favorites.exists?(restaurant: @restaurant)

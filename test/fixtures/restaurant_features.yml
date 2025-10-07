@@ -1,17 +1,97 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  description: MyText
-  icon: MyString
-  color: MyString
-  category: MyString
-  active: false
+wifi:
+  name: WiFi
+  description: Free wireless internet access
+  icon: wifi
+  color: "#3B82F6"
+  category: amenity
+  active: true
 
-two:
-  name: MyString
-  description: MyText
-  icon: MyString
-  color: MyString
-  category: MyString
-  active: false
+smoking_area:
+  name: Smoking Area
+  description: Designated smoking area available
+  icon: smoking
+  color: "#6B7280"
+  category: amenity
+  active: true
+
+wheelchair_accessible:
+  name: Wheelchair Accessible
+  description: Accessible for wheelchair users
+  icon: wheelchair
+  color: "#8B5CF6"
+  category: accessibility
+  active: true
+
+kid_friendly:
+  name: Kid Friendly
+  description: Suitable for children and families
+  icon: child
+  color: "#F59E0B"
+  category: accessibility
+  active: true
+
+prayer_room:
+  name: Prayer Room
+  description: Prayer room or space available
+  icon: prayer
+  color: "#059669"
+  category: dietary
+  active: true
+
+halal_certified:
+  name: Halal Certified
+  description: Halal certified establishment
+  icon: halal
+  color: "#10B981"
+  category: dietary
+  active: true
+
+vegan_menu:
+  name: Vegan Menu
+  description: Dedicated vegan menu options
+  icon: vegan
+  color: "#059669"
+  category: dietary
+  active: true
+
+vegetarian_options:
+  name: Vegetarian Options
+  description: Vegetarian dishes available
+  icon: vegetarian
+  color: "#34D399"
+  category: dietary
+  active: true
+
+gluten_free_options:
+  name: Gluten-Free Options
+  description: Gluten-free dishes available
+  icon: gluten-free
+  color: "#F59E0B"
+  category: dietary
+  active: true
+
+delivery:
+  name: Delivery
+  description: Food delivery service available
+  icon: delivery
+  color: "#10B981"
+  category: service
+  active: true
+
+takeaway:
+  name: Takeaway
+  description: Takeaway orders available
+  icon: takeaway
+  color: "#F59E0B"
+  category: service
+  active: true
+
+reservations:
+  name: Reservations
+  description: Table reservations accepted
+  icon: reservation
+  color: "#3B82F6"
+  category: service
+  active: true

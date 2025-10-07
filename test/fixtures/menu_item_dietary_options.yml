@@ -1,9 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  menu_item: one
-  dietary_option: one
+rendang_halal:
+  menu_item: rendang
+  dietary_option: halal
 
-two:
-  menu_item: two
-  dietary_option: two
+rendang_spicy:
+  menu_item: rendang
+  dietary_option: spicy
+
+gulai_ayam_halal:
+  menu_item: gulai_ayam
+  dietary_option: halal
+
+sayur_lodeh_vegan:
+  menu_item: sayur_lodeh
+  dietary_option: vegan
+
+sayur_lodeh_vegetarian:
+  menu_item: sayur_lodeh
+  dietary_option: vegetarian

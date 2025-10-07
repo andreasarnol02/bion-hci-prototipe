@@ -1,13 +1,49 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  description: MyText
-  color: MyString
-  active: false
+halal:
+  name: Halal
+  description: Prepared according to Islamic dietary laws
+  color: "#10B981"
+  active: true
 
-two:
-  name: MyString
-  description: MyText
-  color: MyString
-  active: false
+vegan:
+  name: Vegan
+  description: Contains no animal products
+  color: "#059669"
+  active: true
+
+vegetarian:
+  name: Vegetarian
+  description: Contains no meat or fish
+  color: "#34D399"
+  active: true
+
+gluten_free:
+  name: Gluten-Free
+  description: Contains no gluten
+  color: "#F59E0B"
+  active: true
+
+dairy_free:
+  name: Dairy-Free
+  description: Contains no dairy products
+  color: "#3B82F6"
+  active: true
+
+nut_free:
+  name: Nut-Free
+  description: Contains no nuts
+  color: "#EF4444"
+  active: true
+
+keto_friendly:
+  name: Keto-Friendly
+  description: Low in carbohydrates
+  color: "#8B5CF6"
+  active: true
+
+spicy:
+  name: Spicy
+  description: Contains spicy ingredients
+  color: "#DC2626"
+  active: true

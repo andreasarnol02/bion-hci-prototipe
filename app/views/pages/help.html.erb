@@ -1,0 +1,283 @@
+<% content_for :title, t('pages.help.title') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">
+        <%= t('pages.help.title') %>
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        <%= t('pages.help.subtitle') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- FAQ Categories -->
+      <div class="lg:col-span-1">
+        <%= ui_card(padding: :lg) do %>
+          <h2 class="text-xl font-bold text-gray-900 mb-6">
+            <%= t('pages.help.categories.title') %>
+          </h2>
+          <nav class="space-y-2">
+            <a href="#getting-started" class="block px-3 py-2 text-sm font-medium text-primary-600 bg-primary-50 rounded-md">
+              <%= t('pages.help.categories.getting_started') %>
+            </a>
+            <a href="#reservations" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md">
+              <%= t('pages.help.categories.reservations') %>
+            </a>
+            <a href="#account" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md">
+              <%= t('pages.help.categories.account') %>
+            </a>
+            <a href="#reviews" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md">
+              <%= t('pages.help.categories.reviews') %>
+            </a>
+            <a href="#technical" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md">
+              <%= t('pages.help.categories.technical') %>
+            </a>
+          </nav>
+        <% end %>
+      </div>
+
+      <!-- FAQ Content -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Getting Started -->
+        <section id="getting-started">
+          <%= ui_card(padding: :lg) do %>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              <%= t('pages.help.categories.getting_started') %>
+            </h2>
+            
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.getting_started.how_to_search.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.getting_started.how_to_search.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.getting_started.filters.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.getting_started.filters.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.getting_started.account_required.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.getting_started.account_required.answer') %>
+                </p>
+              </div>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Reservations -->
+        <section id="reservations">
+          <%= ui_card(padding: :lg) do %>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              <%= t('pages.help.categories.reservations') %>
+            </h2>
+            
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reservations.how_to_book.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reservations.how_to_book.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reservations.cancellation.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reservations.cancellation.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reservations.modification.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reservations.modification.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reservations.confirmation.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reservations.confirmation.answer') %>
+                </p>
+              </div>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Account -->
+        <section id="account">
+          <%= ui_card(padding: :lg) do %>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              <%= t('pages.help.categories.account') %>
+            </h2>
+            
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.account.create_account.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.account.create_account.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.account.forgot_password.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.account.forgot_password.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.account.update_profile.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.account.update_profile.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.account.delete_account.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.account.delete_account.answer') %>
+                </p>
+              </div>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Reviews -->
+        <section id="reviews">
+          <%= ui_card(padding: :lg) do %>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              <%= t('pages.help.categories.reviews') %>
+            </h2>
+            
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reviews.write_review.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reviews.write_review.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reviews.edit_review.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reviews.edit_review.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.reviews.guidelines.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.reviews.guidelines.answer') %>
+                </p>
+              </div>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Technical -->
+        <section id="technical">
+          <%= ui_card(padding: :lg) do %>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              <%= t('pages.help.categories.technical') %>
+            </h2>
+            
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.technical.supported_browsers.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.technical.supported_browsers.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.technical.mobile_app.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.technical.mobile_app.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.technical.cookies.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.technical.cookies.answer') %>
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  <%= t('pages.help.faq.technical.notifications.question') %>
+                </h3>
+                <p class="text-gray-700">
+                  <%= t('pages.help.faq.technical.notifications.answer') %>
+                </p>
+              </div>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Contact Support -->
+        <section>
+          <%= ui_card(padding: :lg, variant: :primary) do %>
+            <div class="text-center">
+              <h2 class="text-2xl font-bold text-white mb-4">
+                <%= t('pages.help.contact_support.title') %>
+              </h2>
+              <p class="text-blue-100 mb-6">
+                <%= t('pages.help.contact_support.description') %>
+              </p>
+              <%= link_to contact_path, class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-primary-600 bg-white hover:bg-gray-50 transition-colors duration-200" do %>
+                <%= t('pages.help.contact_support.button') %>
+                <svg class="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              <% end %>
+            </div>
+          <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

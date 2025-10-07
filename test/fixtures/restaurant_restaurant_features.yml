@@ -1,9 +1,25 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  restaurant: one
-  restaurant_feature: one
+warung_padang_wifi:
+  restaurant: warung_padang
+  restaurant_feature: wifi
 
-two:
-  restaurant: two
-  restaurant_feature: two
+warung_padang_kid_friendly:
+  restaurant: warung_padang
+  restaurant_feature: kid_friendly
+
+warung_padang_halal:
+  restaurant: warung_padang
+  restaurant_feature: halal_certified
+
+warung_padang_prayer_room:
+  restaurant: warung_padang
+  restaurant_feature: prayer_room
+
+sushi_zen_wifi:
+  restaurant: sushi_zen
+  restaurant_feature: wifi
+
+sushi_zen_wheelchair:
+  restaurant: sushi_zen
+  restaurant_feature: wheelchair_accessible

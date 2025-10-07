@@ -11,6 +11,20 @@
 
     <%= yield :head %>
 
+    <%# Google Maps API %>
+    <script>
+      window.initMaps = function() {
+        // Trigger Stimulus controllers to initialize maps
+        document.querySelectorAll('[data-controller*="google-maps"]').forEach(element => {
+          const controller = window.Stimulus.getControllerForElementAndIdentifier(element, 'google-maps');
+          if (controller && controller.initializeMap) {
+            controller.initializeMap();
+          }
+        });
+      };
+    </script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=<%= Rails.application.credentials.google_maps_api_key  %>&libraries=places&callback=initMaps"></script>
+
     <%# Enable PWA manifest for installable apps %>
     <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
@@ -162,17 +176,17 @@
             <ul class="space-y-2">
               <li><%= link_to t('navigation.home'), root_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
               <li><%= link_to t('navigation.restaurants'), restaurants_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
-              <li><%= link_to t('footer.about', default: 'About Us'), '#', class: "text-gray-300 hover:text-white transition-colors" %></li>
-              <li><%= link_to t('footer.contact', default: 'Contact'), '#', class: "text-gray-300 hover:text-white transition-colors" %></li>
+              <li><%= link_to t('footer.about', default: 'About Us'), about_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
+              <li><%= link_to t('footer.contact', default: 'Contact'), contact_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
             </ul>
           </div>
           
           <div>
             <h3 class="text-lg font-semibold mb-4"><%= t('footer.support', default: 'Support') %></h3>
             <ul class="space-y-2">
-              <li><%= link_to t('footer.help', default: 'Help Center'), '#', class: "text-gray-300 hover:text-white transition-colors" %></li>
-              <li><%= link_to t('footer.privacy', default: 'Privacy Policy'), '#', class: "text-gray-300 hover:text-white transition-colors" %></li>
-              <li><%= link_to t('footer.terms', default: 'Terms of Service'), '#', class: "text-gray-300 hover:text-white transition-colors" %></li>
+              <li><%= link_to t('footer.help', default: 'Help Center'), help_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
+              <li><%= link_to t('footer.privacy', default: 'Privacy Policy'), privacy_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
+              <li><%= link_to t('footer.terms', default: 'Terms of Service'), terms_path, class: "text-gray-300 hover:text-white transition-colors" %></li>
             </ul>
           </div>
         </div>

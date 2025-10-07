@@ -4,17 +4,17 @@ class ReservationsController < ApplicationController
   before_action :set_reservation, only: [ :show, :cancel ]
 
   def index
-    @upcoming_reservations = current_user.reservations
-                                        .includes(:restaurant)
-                                        .upcoming
-                                        .order(:reservation_date, :reservation_time)
-                                        .page(params[:upcoming_page]).per(10)
+    @pagy_upcoming, @upcoming_reservations = pagy(current_user.reservations
+                                                       .includes(:restaurant)
+                                                       .upcoming
+                                                       .order(:reservation_date, :reservation_time),
+                                                   items: 10, page_param: :upcoming_page)
 
-    @past_reservations = current_user.reservations
-                                    .includes(:restaurant)
-                                    .past
-                                    .order(reservation_date: :desc, reservation_time: :desc)
-                                    .page(params[:past_page]).per(10)
+    @pagy_past, @past_reservations = pagy(current_user.reservations
+                                              .includes(:restaurant)
+                                              .past
+                                              .order(reservation_date: :desc, reservation_time: :desc),
+                                          items: 10, page_param: :past_page)
   end
 
   def show
@@ -22,7 +22,12 @@ class ReservationsController < ApplicationController
   end
 
   def new
-    @reservation = @restaurant.reservations.build
+    @reservation = @restaurant.reservations.build(
+      reservation_date: params[:date],
+      reservation_time: params[:time],
+      party_size: params[:party_size]
+    )
+    @available_dates = generate_available_dates
     @available_times = generate_available_times
   end
 
@@ -37,7 +42,9 @@ class ReservationsController < ApplicationController
                          confirmation_code: @reservation.confirmation_code)
       redirect_to reservation_path(@reservation)
     else
+      @available_dates = generate_available_dates
       @available_times = generate_available_times
+      flash.now[:error] = t("reservations.creation_failed")
       render :new, status: :unprocessable_entity
     end
   end
@@ -56,7 +63,7 @@ class ReservationsController < ApplicationController
   private
 
   def set_restaurant
-    @restaurant = Restaurant.find(params[:restaurant_id]) if params[:restaurant_id]
+    @restaurant = Restaurant.friendly.find(params[:restaurant_id]) if params[:restaurant_id]
   end
 
   def set_reservation
@@ -76,5 +83,18 @@ class ReservationsController < ApplicationController
       end
     end
     times
+  end
+
+  def generate_available_dates
+    dates = []
+    7.times do |i|
+      date = Date.current + i.days
+      dates << {
+        date: date,
+        formatted: date.strftime("%A, %B %d"),
+        available: true # This would be calculated based on restaurant capacity and existing reservations
+      }
+    end
+    dates
   end
 end

@@ -13,6 +13,7 @@ class Reservation < ApplicationRecord
 
   scope :upcoming, -> { where("reservation_date >= ?", Date.current) }
   scope :past, -> { where("reservation_date < ?", Date.current) }
+  scope :recent, -> { order(created_at: :desc) }
   scope :by_status, ->(status) { where(status: status) if status.present? }
 
   def datetime

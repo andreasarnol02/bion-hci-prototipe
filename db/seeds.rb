@@ -114,6 +114,7 @@ users = [
 created_users = users.map do |user_attrs|
   User.find_or_create_by(email: user_attrs[:email]) do |user|
     user.assign_attributes(user_attrs)
+    user.confirmed_at = Time.current # Confirm the user for Devise
   end
 end
 

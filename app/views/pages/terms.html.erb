@@ -1,0 +1,201 @@
+<% content_for :title, t('pages.terms.title') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <%= ui_card(padding: :xl) do %>
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">
+          <%= t('pages.terms.title') %>
+        </h1>
+        <p class="text-lg text-gray-600">
+          <%= t('pages.terms.last_updated') %>: <%= Date.current.strftime("%B %d, %Y") %>
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none">
+        <!-- Introduction -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.introduction.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.introduction.content') %>
+          </p>
+        </section>
+
+        <!-- Acceptance of Terms -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.acceptance.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.acceptance.content') %>
+          </p>
+        </section>
+
+        <!-- Use of Service -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.use_of_service.title') %>
+          </h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <%= t('pages.terms.sections.use_of_service.permitted_uses.title') %>
+          </h3>
+          <ul class="list-disc list-inside text-gray-700 mb-4 space-y-2">
+            <li><%= t('pages.terms.sections.use_of_service.permitted_uses.search_restaurants') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.permitted_uses.make_reservations') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.permitted_uses.write_reviews') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.permitted_uses.create_account') %></li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <%= t('pages.terms.sections.use_of_service.prohibited_uses.title') %>
+          </h3>
+          <ul class="list-disc list-inside text-gray-700 mb-4 space-y-2">
+            <li><%= t('pages.terms.sections.use_of_service.prohibited_uses.illegal_activities') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.prohibited_uses.false_information') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.prohibited_uses.spam') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.prohibited_uses.harmful_content') %></li>
+            <li><%= t('pages.terms.sections.use_of_service.prohibited_uses.system_interference') %></li>
+          </ul>
+        </section>
+
+        <!-- User Accounts -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.user_accounts.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.user_accounts.responsibility') %>
+          </p>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.terms.sections.user_accounts.accurate_info') %></li>
+            <li><%= t('pages.terms.sections.user_accounts.secure_password') %></li>
+            <li><%= t('pages.terms.sections.user_accounts.notify_unauthorized') %></li>
+            <li><%= t('pages.terms.sections.user_accounts.liable_for_activities') %></li>
+          </ul>
+        </section>
+
+        <!-- Reservations -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.reservations.title') %>
+          </h2>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.terms.sections.reservations.booking_confirmation') %></li>
+            <li><%= t('pages.terms.sections.reservations.restaurant_policies') %></li>
+            <li><%= t('pages.terms.sections.reservations.cancellation') %></li>
+            <li><%= t('pages.terms.sections.reservations.no_show') %></li>
+            <li><%= t('pages.terms.sections.reservations.modifications') %></li>
+          </ul>
+        </section>
+
+        <!-- Reviews and Content -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.reviews.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.reviews.guidelines') %>
+          </p>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.terms.sections.reviews.honest_opinions') %></li>
+            <li><%= t('pages.terms.sections.reviews.no_offensive_content') %></li>
+            <li><%= t('pages.terms.sections.reviews.no_personal_info') %></li>
+            <li><%= t('pages.terms.sections.reviews.no_spam') %></li>
+            <li><%= t('pages.terms.sections.reviews.moderation_rights') %></li>
+          </ul>
+        </section>
+
+        <!-- Intellectual Property -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.intellectual_property.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.intellectual_property.ownership') %>
+          </p>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.intellectual_property.user_content') %>
+          </p>
+        </section>
+
+        <!-- Disclaimers -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.disclaimers.title') %>
+          </h2>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.terms.sections.disclaimers.service_availability') %></li>
+            <li><%= t('pages.terms.sections.disclaimers.restaurant_responsibility') %></li>
+            <li><%= t('pages.terms.sections.disclaimers.third_party_content') %></li>
+            <li><%= t('pages.terms.sections.disclaimers.no_warranties') %></li>
+          </ul>
+        </section>
+
+        <!-- Limitation of Liability -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.liability.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.liability.content') %>
+          </p>
+        </section>
+
+        <!-- Termination -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.termination.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.termination.content') %>
+          </p>
+        </section>
+
+        <!-- Changes to Terms -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.changes.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.changes.content') %>
+          </p>
+        </section>
+
+        <!-- Governing Law -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.governing_law.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.governing_law.content') %>
+          </p>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.terms.sections.contact.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.terms.sections.contact.content') %>
+          </p>
+          <div class="bg-gray-100 p-4 rounded-lg">
+            <p class="text-gray-700">
+              <strong>Email:</strong> legal@foodiefinder.com<br>
+              <strong><%= t('pages.terms.sections.contact.address') %>:</strong><br>
+              FoodieFinder Legal Team<br>
+              Jl. Sudirman No. 123<br>
+              Jakarta Pusat, DKI Jakarta 10110<br>
+              Indonesia
+            </p>
+          </div>
+        </section>
+      </div>
+    <% end %>
+  </div>
+</div>

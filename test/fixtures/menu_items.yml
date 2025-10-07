@@ -7,12 +7,6 @@ rendang:
   description: "Slow-cooked beef in rich coconut curry with traditional spices"
   price: 35000
   category: "Main Course"
-  halal: true
-  vegan: false
-  vegetarian: false
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
 
 gulai_ayam:
   restaurant: warung_padang
@@ -20,12 +14,6 @@ gulai_ayam:
   description: "Traditional chicken curry with coconut milk and aromatic spices"
   price: 28000
   category: "Main Course"
-  halal: true
-  vegan: false
-  vegetarian: false
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
 
 sayur_lodeh:
   restaurant: warung_padang
@@ -33,12 +21,6 @@ sayur_lodeh:
   description: "Mixed vegetables in coconut milk curry"
   price: 18000
   category: "Vegetables"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
 
 # Sushi Zen Menu Items
 omakase:
@@ -47,12 +29,6 @@ omakase:
   description: "Premium selection of seasonal sushi and sashimi chosen by the chef"
   price: 280000
   category: "Set Menu"
-  halal: false
-  vegan: false
-  vegetarian: false
-  gluten_free: false
-  dairy_free: true
-  nut_free: true
 
 salmon_sashimi:
   restaurant: sushi_zen
@@ -60,12 +36,6 @@ salmon_sashimi:
   description: "Fresh Norwegian salmon, 6 pieces"
   price: 85000
   category: "Sashimi"
-  halal: false
-  vegan: false
-  vegetarian: false
-  gluten_free: true
-  dairy_free: true
-  nut_free: true
 
 vegetarian_roll:
   restaurant: sushi_zen
@@ -73,12 +43,6 @@ vegetarian_roll:
   description: "Cucumber, avocado, and pickled radish with sesame"
   price: 45000
   category: "Sushi Roll"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: false
-  dairy_free: true
-  nut_free: false
 
 # Pizza Corner Menu Items
 margherita:
@@ -87,12 +51,6 @@ margherita:
   description: "Classic pizza with tomato sauce, mozzarella, and fresh basil"
   price: 65000
   category: "Pizza"
-  halal: false
-  vegan: false
-  vegetarian: true
-  gluten_free: false
-  dairy_free: false
-  nut_free: true
 
 carbonara:
   restaurant: pizza_corner
@@ -100,12 +58,6 @@ carbonara:
   description: "Creamy pasta with bacon, eggs, and parmesan cheese"
   price: 58000
   category: "Pasta"
-  halal: false
-  vegan: false
-  vegetarian: false
-  gluten_free: false
-  dairy_free: false
-  nut_free: true
 
 vegan_pizza:
   restaurant: pizza_corner
@@ -113,12 +65,6 @@ vegan_pizza:
   description: "Plant-based cheese with mushrooms, bell peppers, and olives"
   price: 72000
   category: "Pizza"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: false
-  dairy_free: true
-  nut_free: true
 
 # Vegan Delight Menu Items
 jackfruit_rendang:
@@ -127,12 +73,6 @@ jackfruit_rendang:
   description: "Plant-based rendang using young jackfruit with traditional spices"
   price: 42000
   category: "Main Course"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
 
 quinoa_bowl:
   restaurant: vegan_delight
@@ -140,12 +80,6 @@ quinoa_bowl:
   description: "Nutritious bowl with quinoa, roasted vegetables, and tahini dressing"
   price: 38000
   category: "Healthy Bowl"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
 
 green_smoothie:
   restaurant: vegan_delight
@@ -153,9 +87,3 @@ green_smoothie:
   description: "Spinach, banana, mango, and coconut milk blend"
   price: 25000
   category: "Beverages"
-  halal: true
-  vegan: true
-  vegetarian: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: true

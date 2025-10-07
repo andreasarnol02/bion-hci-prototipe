@@ -20,17 +20,6 @@ warung_padang:
   hours_saturday: "08:00-23:00"
   hours_sunday: "08:00-23:00"
   capacity: 50
-  wifi: true
-  smoking_area: false
-  kid_friendly: true
-  wheelchair_accessible: true
-  prayer_room: true
-  halal: true
-  vegan_options: false
-  vegetarian_options: true
-  gluten_free: false
-  dairy_free: false
-  nut_free: false
   minimum_order: 25000
   deposit_required: false
   deposit_amount: 0
@@ -55,17 +44,6 @@ sushi_zen:
   hours_saturday: "17:00-24:00"
   hours_sunday: "17:00-22:00"
   capacity: 30
-  wifi: true
-  smoking_area: false
-  kid_friendly: false
-  wheelchair_accessible: true
-  prayer_room: false
-  halal: false
-  vegan_options: true
-  vegetarian_options: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: false
   minimum_order: 150000
   deposit_required: true
   deposit_amount: 100000
@@ -90,17 +68,6 @@ pizza_corner:
   hours_saturday: "11:00-23:00"
   hours_sunday: "11:00-22:00"
   capacity: 80
-  wifi: true
-  smoking_area: true
-  kid_friendly: true
-  wheelchair_accessible: true
-  prayer_room: false
-  halal: false
-  vegan_options: true
-  vegetarian_options: true
-  gluten_free: true
-  dairy_free: false
-  nut_free: false
   minimum_order: 50000
   deposit_required: false
   deposit_amount: 0
@@ -125,17 +92,6 @@ vegan_delight:
   hours_saturday: "09:00-22:00"
   hours_sunday: "09:00-21:00"
   capacity: 40
-  wifi: true
-  smoking_area: false
-  kid_friendly: true
-  wheelchair_accessible: true
-  prayer_room: false
-  halal: true
-  vegan_options: true
-  vegetarian_options: true
-  gluten_free: true
-  dairy_free: true
-  nut_free: true
   minimum_order: 35000
   deposit_required: false
   deposit_amount: 0

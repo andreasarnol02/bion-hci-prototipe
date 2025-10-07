@@ -74,6 +74,13 @@ Rails.application.routes.draw do
   # Language switching
   get "set_language/:locale", to: "application#set_language", as: :set_language
 
+  # Static pages
+  get "about", to: "pages#about"
+  get "contact", to: "pages#contact"
+  get "privacy", to: "pages#privacy"
+  get "terms", to: "pages#terms"
+  get "help", to: "pages#help"
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check

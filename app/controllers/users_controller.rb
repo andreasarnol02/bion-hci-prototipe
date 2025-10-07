@@ -22,9 +22,8 @@ class UsersController < ApplicationController
   end
 
   def favorites
-    @favorite_restaurants = @user.favorite_restaurants
-                                 .includes(:reviews, images_attachments: :blob)
-                                 .page(params[:page]).per(12)
+    @pagy_favorites, @favorite_restaurants = pagy(@user.favorite_restaurants
+                                                      .includes(:reviews, images_attachments: :blob), items: 12)
   end
 
   private

@@ -1,0 +1,152 @@
+<% content_for :title, t('pages.privacy.title') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <%= ui_card(padding: :xl) do %>
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">
+          <%= t('pages.privacy.title') %>
+        </h1>
+        <p class="text-lg text-gray-600">
+          <%= t('pages.privacy.last_updated') %>: <%= Date.current.strftime("%B %d, %Y") %>
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none">
+        <!-- Introduction -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.introduction.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.introduction.content') %>
+          </p>
+        </section>
+
+        <!-- Information We Collect -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.information_collected.title') %>
+          </h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <%= t('pages.privacy.sections.information_collected.personal_info.title') %>
+          </h3>
+          <ul class="list-disc list-inside text-gray-700 mb-4 space-y-2">
+            <li><%= t('pages.privacy.sections.information_collected.personal_info.name') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.personal_info.email') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.personal_info.phone') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.personal_info.preferences') %></li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <%= t('pages.privacy.sections.information_collected.usage_data.title') %>
+          </h3>
+          <ul class="list-disc list-inside text-gray-700 mb-4 space-y-2">
+            <li><%= t('pages.privacy.sections.information_collected.usage_data.ip_address') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.usage_data.browser_info') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.usage_data.pages_visited') %></li>
+            <li><%= t('pages.privacy.sections.information_collected.usage_data.search_queries') %></li>
+          </ul>
+        </section>
+
+        <!-- How We Use Information -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.how_we_use.title') %>
+          </h2>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.privacy.sections.how_we_use.provide_services') %></li>
+            <li><%= t('pages.privacy.sections.how_we_use.process_reservations') %></li>
+            <li><%= t('pages.privacy.sections.how_we_use.send_notifications') %></li>
+            <li><%= t('pages.privacy.sections.how_we_use.improve_services') %></li>
+            <li><%= t('pages.privacy.sections.how_we_use.customer_support') %></li>
+            <li><%= t('pages.privacy.sections.how_we_use.legal_compliance') %></li>
+          </ul>
+        </section>
+
+        <!-- Information Sharing -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.information_sharing.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.information_sharing.intro') %>
+          </p>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.privacy.sections.information_sharing.restaurants') %></li>
+            <li><%= t('pages.privacy.sections.information_sharing.service_providers') %></li>
+            <li><%= t('pages.privacy.sections.information_sharing.legal_requirements') %></li>
+            <li><%= t('pages.privacy.sections.information_sharing.business_transfers') %></li>
+          </ul>
+        </section>
+
+        <!-- Data Security -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.data_security.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.data_security.content') %>
+          </p>
+        </section>
+
+        <!-- Your Rights -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.your_rights.title') %>
+          </h2>
+          <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li><%= t('pages.privacy.sections.your_rights.access') %></li>
+            <li><%= t('pages.privacy.sections.your_rights.correction') %></li>
+            <li><%= t('pages.privacy.sections.your_rights.deletion') %></li>
+            <li><%= t('pages.privacy.sections.your_rights.portability') %></li>
+            <li><%= t('pages.privacy.sections.your_rights.opt_out') %></li>
+          </ul>
+        </section>
+
+        <!-- Cookies -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.cookies.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.cookies.content') %>
+          </p>
+        </section>
+
+        <!-- Changes to Policy -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.changes.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.changes.content') %>
+          </p>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+            <%= t('pages.privacy.sections.contact.title') %>
+          </h2>
+          <p class="text-gray-700 mb-4">
+            <%= t('pages.privacy.sections.contact.content') %>
+          </p>
+          <div class="bg-gray-100 p-4 rounded-lg">
+            <p class="text-gray-700">
+              <strong>Email:</strong> privacy@foodiefinder.com<br>
+              <strong><%= t('pages.privacy.sections.contact.address') %>:</strong><br>
+              FoodieFinder Privacy Team<br>
+              Jl. Sudirman No. 123<br>
+              Jakarta Pusat, DKI Jakarta 10110<br>
+              Indonesia
+            </p>
+          </div>
+        </section>
+      </div>
+    <% end %>
+  </div>
+</div>
