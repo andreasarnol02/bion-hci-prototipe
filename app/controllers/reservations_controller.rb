@@ -53,18 +53,10 @@ class ReservationsController < ApplicationController
         end
 
         format.turbo_stream do
-          render turbo_stream: [
-            turbo_stream.update("reservation-modal", ""),
-            turbo_stream.prepend("flash-messages",
-                                partial: "shared/flash_message",
-                                locals: {
-                                  type: :success,
-                                  message: t("reservations.created_successfully",
-                                           confirmation_code: @reservation.confirmation_code)
-                                }),
-            turbo_stream.append("body",
-                               content: "<script>document.querySelector('[data-controller=\"modal\"]').dispatchEvent(new CustomEvent('modal:success'))</script>")
-          ]
+          # For modal submissions, show the reservation confirmation in the modal
+          render turbo_stream: turbo_stream.update("reservation-form-container",
+                                                   partial: "reservations/confirmation_modal",
+                                                   locals: { reservation: @reservation })
         end
       else
         @available_dates = generate_available_dates

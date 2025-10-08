@@ -1,0 +1,280 @@
+<!-- Modern Write Review Hero Section -->
+<section class="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Breadcrumb -->
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <%= link_to t('navigation.home'), root_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to t('navigation.restaurants'), restaurants_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to @restaurant.name, restaurant_path(@restaurant), class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li class="text-white font-medium">Write Review</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="mx-auto w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center mb-6 shadow-2xl">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+        </svg>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+        Write a
+        <span class="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+          Review
+        </span>
+      </h1>
+      <p class="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Share your dining experience at <span class="font-semibold text-white"><%= @restaurant.name %></span>
+      </p>
+    </div>
+
+    <!-- Restaurant Info Card -->
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 shadow-xl">
+        <div class="flex items-center space-x-4">
+          <% if @restaurant.images.attached? %>
+            <%= image_tag @restaurant.images.first, 
+                alt: @restaurant.name,
+                class: "w-16 h-16 rounded-xl object-cover shadow-md" %>
+          <% else %>
+            <div class="w-16 h-16 bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl flex items-center justify-center shadow-md">
+              <svg class="w-8 h-8 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+          <% end %>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold text-white"><%= @restaurant.name %></h3>
+            <p class="text-slate-300 text-sm"><%= @restaurant.cuisine_type %> • <%= @restaurant.address %></p>
+            <div class="flex items-center space-x-2 mt-1">
+              <div class="flex items-center">
+                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                </svg>
+                <span class="text-white text-sm font-medium ml-1"><%= @restaurant.average_rating %></span>
+                <span class="text-slate-300 text-sm ml-1">(<%= @restaurant.total_reviews %> reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modern Review Form Section -->
+<section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Review Form Card -->
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+      <!-- Form Header -->
+      <div class="bg-gradient-to-r from-yellow-500 to-orange-500 px-8 py-6">
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-white">Share Your Experience</h2>
+            <p class="text-white/80">Help other diners discover great restaurants</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <div class="p-8">
+        <%= form_with model: [@restaurant, @review], local: true, class: "space-y-8", data: { controller: "review-form" } do |f| %>
+          <!-- Error Messages -->
+          <% if @review.errors.any? %>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-6">
+              <div class="flex items-center mb-4">
+                <svg class="w-6 h-6 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                <h3 class="text-lg font-semibold text-red-800"><%= t('common.errors_occurred') %></h3>
+              </div>
+              <ul class="list-disc list-inside space-y-1 text-red-700">
+                <% @review.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <!-- Rating Section -->
+          <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl p-8 border border-yellow-200">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+              How was your experience? 
+              <span class="text-red-500 text-lg">*</span>
+            </h3>
+            
+            <!-- Star Rating -->
+            <div class="flex justify-center mb-6">
+              <div class="flex items-center space-x-2" data-controller="star-rating" data-star-rating-rating-value="<%= @review.rating || 0 %>">
+                <% 5.times do |i| %>
+                  <button type="button" 
+                          class="star-button w-12 h-12 text-gray-300 hover:text-yellow-400 transition-all duration-200 focus:outline-none focus:text-yellow-400 transform hover:scale-110"
+                          data-star-rating-target="star"
+                          data-rating="<%= i + 1 %>"
+                          data-action="click->star-rating#selectRating mouseover->star-rating#hoverRating mouseout->star-rating#resetHover">
+                    <svg class="w-full h-full" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                  </button>
+                <% end %>
+              </div>
+            </div>
+            
+            <!-- Rating Description -->
+            <div class="text-center">
+              <p class="text-lg font-semibold text-gray-700" data-star-rating-target="description">
+                Click the stars to rate your experience
+              </p>
+            </div>
+            
+            <!-- Hidden Rating Field -->
+            <%= f.hidden_field :rating, value: @review.rating || "", data: { star_rating_target: "hiddenField" } %>
+          </div>
+
+          <!-- Review Details -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Review Title -->
+            <div>
+              <%= f.label :title, class: "block text-lg font-semibold text-gray-900 mb-3" do %>
+                <svg class="w-5 h-5 inline mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                <%= t('reviews.title') %>
+                <span class="text-gray-500 text-sm font-normal ml-2">(<%= t('common.optional') %>)</span>
+              <% end %>
+              <%= render Ui::InputComponent.new(
+                type: :text,
+                name: "review[title]",
+                value: @review.title,
+                placeholder: "e.g., Amazing food and great service!",
+                class: "text-lg"
+              ) %>
+            </div>
+
+            <!-- Visit Date -->
+            <div>
+              <%= f.label :visit_date, class: "block text-lg font-semibold text-gray-900 mb-3" do %>
+                <svg class="w-5 h-5 inline mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+                </svg>
+                <%= t('reviews.visit_date') %>
+                <span class="text-gray-500 text-sm font-normal ml-2">(<%= t('common.optional') %>)</span>
+              <% end %>
+              <%= f.date_field :visit_date, 
+                  value: @review.visit_date,
+                  max: Date.current,
+                  class: "w-full px-4 py-3 bg-white border border-gray-300 rounded-xl text-gray-900 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200 text-lg" %>
+            </div>
+          </div>
+
+          <!-- Review Content -->
+          <div>
+            <%= f.label :content, class: "block text-lg font-semibold text-gray-900 mb-3" do %>
+              <svg class="w-5 h-5 inline mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+              </svg>
+              <%= t('reviews.content') %> *
+            <% end %>
+            <%= render Ui::InputComponent.new(
+              type: :textarea,
+              name: "review[content]",
+              value: @review.content,
+              placeholder: "Tell us about your experience... What did you love? What could be improved? Share details about the food, service, atmosphere, and overall experience.",
+              rows: 6,
+              class: "resize-none text-lg"
+            ) %>
+            <p class="text-sm text-gray-500 mt-2">
+              <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+              </svg>
+              Be honest and helpful. Your review will help other diners make informed decisions.
+            </p>
+          </div>
+
+          <!-- Review Guidelines -->
+          <div class="bg-blue-50 rounded-2xl p-6 border border-blue-200">
+            <h4 class="text-lg font-semibold text-blue-900 mb-4 flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+              </svg>
+              Review Guidelines
+            </h4>
+            <ul class="space-y-2 text-blue-800 text-sm">
+              <li class="flex items-start space-x-2">
+                <svg class="w-4 h-4 mt-0.5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Share your honest experience about the food, service, and atmosphere</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <svg class="w-4 h-4 mt-0.5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Be respectful and constructive in your feedback</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <svg class="w-4 h-4 mt-0.5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Focus on your personal experience rather than general opinions</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <svg class="w-4 h-4 mt-0.5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Avoid inappropriate language or personal attacks</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-200">
+            <%= render Ui::ButtonComponent.new(
+              href: restaurant_path(@restaurant),
+              variant: :secondary,
+              size: :lg,
+              class: "sm:w-auto"
+            ) do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m0 7h18"></path>
+              </svg>
+              <%= t('common.cancel') %>
+            <% end %>
+            
+            <%= render Ui::ButtonComponent.new(
+              type: "submit",
+              variant: :primary,
+              size: :lg,
+              class: "sm:w-auto bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
+            ) do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+              </svg>
+              <%= t('reviews.submit_review') %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
+

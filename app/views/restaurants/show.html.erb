@@ -1,14 +1,32 @@
-<!-- Restaurant Header -->
-<div class="bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
+<!-- Modern Restaurant Hero Section -->
+<section class="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb -->
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <%= link_to t('navigation.home'), root_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to t('navigation.restaurants'), restaurants_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li class="text-white font-medium truncate"><%= @restaurant.name %></li>
+      </ol>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-start">
       <!-- Restaurant Images Carousel -->
-      <div class="relative rounded-lg overflow-hidden" data-controller="carousel">
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl" data-controller="carousel">
         <% if @restaurant.images.attached? %>
           <!-- Main Image Display -->
-          <div class="aspect-w-16 aspect-h-9">
+          <div class="aspect-w-16 aspect-h-10">
             <% @restaurant.images.each_with_index do |image, index| %>
-              <div class="<%= index == 0 ? 'block' : 'hidden' %> w-full h-96" data-carousel-target="slide" data-index="<%= index %>">
+              <div class="<%= index == 0 ? 'block' : 'hidden' %> w-full h-80 lg:h-96" data-carousel-target="slide" data-index="<%= index %>">
                 <%= image_tag image, 
                     alt: "#{@restaurant.name} - Image #{index + 1}",
                     class: "w-full h-full object-cover" %>
@@ -18,13 +36,13 @@
 
           <% if @restaurant.images.count > 1 %>
             <!-- Navigation Arrows -->
-            <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-all"
+            <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-200 hover:scale-110"
                     data-action="click->carousel#previous">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
               </svg>
             </button>
-            <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-all"
+            <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-200 hover:scale-110"
                     data-action="click->carousel#next">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -34,7 +52,7 @@
             <!-- Dots Indicator -->
             <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
               <% @restaurant.images.each_with_index do |image, index| %>
-                <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75 transition-all <%= index == 0 ? 'bg-opacity-100' : '' %>"
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white/75 transition-all duration-200 <%= index == 0 ? 'bg-white' : '' %>"
                         data-action="click->carousel#goToSlide"
                         data-carousel-target="dot"
                         data-index="<%= index %>">
@@ -43,137 +61,251 @@
             </div>
 
             <!-- Image Counter -->
-            <div class="absolute top-4 right-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm">
+            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium">
               <span data-carousel-target="counter">1</span> / <%= @restaurant.images.count %>
             </div>
           <% end %>
         <% else %>
-          <div class="w-full h-96 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-            <svg class="w-16 h-16 text-gray-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
-            </svg>
+          <div class="w-full h-80 lg:h-96 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center rounded-2xl">
+            <div class="text-center">
+              <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+              </svg>
+              <p class="text-gray-500 font-medium">No images available</p>
+            </div>
           </div>
         <% end %>
       </div>
 
       <!-- Restaurant Info -->
       <div class="mt-8 lg:mt-0">
-        <div class="flex items-start justify-between">
-          <div class="flex-1">
-            <h1 class="text-3xl font-bold text-gray-900"><%= @restaurant.name %></h1>
-            <p class="mt-2 text-lg text-gray-600"><%= @restaurant.cuisine_type %></p>
+        <!-- Header Section -->
+        <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 shadow-xl">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex-1 min-w-0">
+              <h1 class="text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">
+                <%= @restaurant.name %>
+              </h1>
+              <div class="flex items-center space-x-3 mb-3">
+                <span class="inline-flex items-center px-3 py-1 bg-orange-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-full">
+                  <%= @restaurant.cuisine_type %>
+                </span>
+                <span class="text-2xl font-bold text-orange-400">
+                  <%= @restaurant.price_range_symbol %>
+                </span>
+              </div>
+            </div>
+            
+            <!-- Favorite Button -->
+            <div class="ml-4 flex-shrink-0">
+              <%= render 'restaurants/favorite_button', restaurant: @restaurant, current_user: current_user %>
+            </div>
           </div>
-          
-          <!-- Favorite Button -->
-          <div class="ml-4">
-            <%= render 'restaurants/favorite_button', restaurant: @restaurant, current_user: current_user %>
-          </div>
-        </div>
 
-        <!-- Rating and Reviews -->
-        <div class="mt-4 flex items-center">
-          <div class="flex items-center">
-            <% 5.times do |i| %>
-              <svg class="w-5 h-5 <%= i < @restaurant.average_rating.floor ? 'text-yellow-400' : 'text-gray-300' %>" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-              </svg>
-            <% end %>
-            <span class="ml-2 text-sm font-medium text-gray-900"><%= @restaurant.average_rating %></span>
-            <span class="ml-1 text-sm text-gray-500">(<%= pluralize(@restaurant.total_reviews, 'review') %>)</span>
-          </div>
-          <span class="ml-4 text-lg font-semibold text-gray-900"><%= @restaurant.price_range_symbol %></span>
-        </div>
-
-        <!-- Status and Info -->
-        <div class="mt-4 space-y-2">
-          <%= ui_badge(variant: @restaurant.open_now? ? :success : :danger) do %>
-            <span class="w-2 h-2 bg-current rounded-full mr-1"></span>
-            <%= @restaurant.open_now? ? t('restaurants.open_now') : t('restaurants.closed_now') %>
-          <% end %>
-          
-          <div class="text-sm text-gray-600">
-            <p><%= t('restaurants.capacity') %>: <%= @restaurant.capacity %> <%= t('restaurants.people') %></p>
-            <% if @restaurant.minimum_order.present? %>
-              <p><%= t('restaurants.minimum_order') %>: <%= number_to_currency(@restaurant.minimum_order, unit: 'Rp ', precision: 0) %></p>
-            <% end %>
-            <% if @restaurant.deposit_required? %>
-              <p class="text-orange-600"><%= t('restaurants.deposit_required') %>: <%= number_to_currency(@restaurant.deposit_amount, unit: 'Rp ', precision: 0) %></p>
-            <% end %>
-          </div>
-        </div>
-
-        <!-- Description -->
-        <div class="mt-6">
-          <h3 class="text-lg font-medium text-gray-900"><%= t('restaurants.about') %></h3>
-          <p class="mt-2 text-gray-600"><%= @restaurant.description %></p>
-        </div>
-
-        <!-- Contact Info -->
-        <div class="mt-6">
-          <h3 class="text-lg font-medium text-gray-900"><%= t('restaurants.contact') %></h3>
-          <div class="mt-2 space-y-1 text-sm text-gray-600">
-            <p class="flex items-center">
-              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
-              </svg>
-              <%= @restaurant.address %>
-            </p>
-            <p class="flex items-center">
-              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
-              </svg>
-              <%= @restaurant.phone %>
-            </p>
-            <% if @restaurant.email.present? %>
-              <p class="flex items-center">
-                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+          <!-- Rating and Status -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center space-x-4">
+              <!-- Rating -->
+              <div class="flex items-center bg-white/20 backdrop-blur-sm px-3 py-2 rounded-full">
+                <svg class="w-5 h-5 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
                 </svg>
-                <%= @restaurant.email %>
-              </p>
+                <span class="text-white font-semibold"><%= @restaurant.average_rating %></span>
+                <span class="text-white/70 ml-1 text-sm">(<%= @restaurant.total_reviews %>)</span>
+              </div>
+
+              <!-- Status -->
+              <div class="flex items-center px-3 py-2 rounded-full <%= @restaurant.open_now? ? 'bg-green-500/80' : 'bg-red-500/80' %> backdrop-blur-sm">
+                <div class="w-2 h-2 bg-white rounded-full mr-2 <%= @restaurant.open_now? ? 'animate-pulse' : '' %>"></div>
+                <span class="text-white text-sm font-medium">
+                  <%= @restaurant.open_now? ? t('restaurants.open_now') : t('restaurants.closed_now') %>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">
+            <div class="flex items-center text-white/90">
+              <svg class="w-4 h-4 mr-2 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+              </svg>
+              <span><%= t('restaurants.capacity') %>: <%= @restaurant.capacity %> <%= t('common.people') %></span>
+            </div>
+            
+            <% if @restaurant.minimum_order.present? %>
+              <div class="flex items-center text-white/90">
+                <svg class="w-4 h-4 mr-2 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"></path>
+                </svg>
+                <span><%= t('restaurants.minimum_order') %>: <%= number_to_currency(@restaurant.minimum_order, unit: 'Rp ', precision: 0) %></span>
+              </div>
+            <% end %>
+            
+            <% if @restaurant.deposit_required? %>
+              <div class="flex items-center text-orange-300">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                <span><%= t('restaurants.deposit_required') %>: <%= number_to_currency(@restaurant.deposit_amount, unit: 'Rp ', precision: 0) %></span>
+              </div>
             <% end %>
           </div>
-        </div>
 
+          <!-- Description -->
+          <div class="mb-6">
+            <p class="text-white/90 leading-relaxed">
+              <%= @restaurant.description %>
+            </p>
+          </div>
 
-        <!-- Reservation Button -->
-        <div class="mt-8">
-          <% if user_signed_in? %>
-            <button type="button"
-                    class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-200 shadow-lg"
-                    data-controller="reservation-modal"
-                    data-reservation-modal-url-value="<%= new_restaurant_reservation_path(@restaurant) %>"
-                    data-action="click->reservation-modal#openModal">
-              <svg class="w-6 h-6 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
-              </svg>
-              <%= t('reservations.make_reservation') %>
-            </button>
-          <% else %>
-            <%= ui_button(
-              href: new_user_session_path,
-              variant: :primary,
-              size: :lg,
-              full_width: true
-            ) do %>
-              <%= t('authentication.login_to_reserve') %>
+          <!-- Reservation Button -->
+          <div class="space-y-3">
+            <% if user_signed_in? %>
+              <button type="button"
+                      class="w-full bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white px-8 py-4 rounded-xl text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-transparent transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+                      data-controller="reservation-modal"
+                      data-reservation-modal-url-value="<%= new_restaurant_reservation_path(@restaurant) %>"
+                      data-action="click->reservation-modal#openModal">
+                <svg class="w-6 h-6 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+                </svg>
+                <%= t('reservations.make_reservation') %>
+              </button>
+            <% else %>
+              <%= render Ui::ButtonComponent.new(
+                href: new_user_session_path,
+                variant: :primary,
+                size: :lg,
+                class: "w-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600"
+              ) do %>
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                </svg>
+                <%= t('authentication.login_to_reserve') %>
+              <% end %>
             <% end %>
-          <% end %>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 gap-3">
+              <% if @restaurant.phone.present? %>
+                <%= link_to "tel:#{@restaurant.phone}", 
+                    class: "flex items-center justify-center px-4 py-3 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-xl transition-all duration-200 hover:scale-105" do %>
+                  <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                  </svg>
+                  <span class="text-sm font-medium"><%= t('restaurants.call') %></span>
+                <% end %>
+              <% end %>
+
+              <% if @restaurant.website.present? %>
+                <%= link_to @restaurant.website, target: "_blank", rel: "noopener noreferrer",
+                    class: "flex items-center justify-center px-4 py-3 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-xl transition-all duration-200 hover:scale-105" do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                  <span class="text-sm font-medium"><%= t('restaurants.website') %></span>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Restaurant Details Tabs -->
-<div class="bg-gray-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="bg-white rounded-lg shadow" data-controller="tabs" data-tabs-default-tab-value="hours">
-      <!-- Tab Navigation -->
-      <div class="border-b border-gray-200">
-        <nav class="-mb-px flex space-x-8 px-6" aria-label="Tabs" role="tablist">
-          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" 
+<!-- Image Thumbnail Carousel Section -->
+<% if @restaurant.images.attached? && @restaurant.images.count > 1 %>
+<section class="py-8 bg-white border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+        <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <%= t('restaurants.photo_gallery') %>
+      </h2>
+      <div class="text-sm text-gray-500">
+        <%= t('restaurants.photos_count', count: @restaurant.images.count) %>
+      </div>
+    </div>
+    
+    <!-- Thumbnail Grid -->
+    <div class="relative" data-controller="thumbnail-carousel">
+      <!-- Scroll Container -->
+      <div class="flex space-x-4 overflow-x-auto scrollbar-hide pb-4" data-thumbnail-carousel-target="container">
+        <% @restaurant.images.each_with_index do |image, index| %>
+          <button class="flex-shrink-0 relative group cursor-pointer rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  data-action="click->thumbnail-carousel#selectImage"
+                  data-thumbnail-carousel-target="thumbnail"
+                  data-index="<%= index %>">
+            <div class="w-32 h-24 sm:w-40 sm:h-28 lg:w-48 lg:h-32">
+              <%= image_tag image, 
+                  alt: "#{@restaurant.name} - Photo #{index + 1}",
+                  class: "w-full h-full object-cover transition-all duration-300 group-hover:brightness-110" %>
+            </div>
+            
+            <!-- Overlay for selected state -->
+            <div class="absolute inset-0 bg-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="bg-white/90 backdrop-blur-sm rounded-full p-2">
+                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Selected indicator -->
+            <div class="absolute top-2 right-2 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold opacity-0 transition-opacity duration-300"
+                 data-thumbnail-carousel-target="indicator">
+              <%= index + 1 %>
+            </div>
+          </button>
+        <% end %>
+      </div>
+      
+      <!-- Navigation Arrows -->
+      <button class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white shadow-lg rounded-full p-3 text-gray-600 hover:text-orange-600 hover:shadow-xl transition-all duration-200 z-10"
+              data-action="click->thumbnail-carousel#scrollLeft"
+              data-thumbnail-carousel-target="leftArrow">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      
+      <button class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white shadow-lg rounded-full p-3 text-gray-600 hover:text-orange-600 hover:shadow-xl transition-all duration-200 z-10"
+              data-action="click->thumbnail-carousel#scrollRight"
+              data-thumbnail-carousel-target="rightArrow">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- View All Photos Button -->
+    <div class="mt-6 text-center">
+      <button class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white rounded-xl font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              data-action="click->thumbnail-carousel#openLightbox">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <%= t('restaurants.view_all_photos') %>
+      </button>
+    </div>
+  </div>
+</section>
+<% end %>
+
+<!-- Modern Restaurant Details Section -->
+<section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Enhanced Tabs -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden" data-controller="tabs" data-tabs-default-tab-value="hours">
+      <!-- Modern Tab Navigation -->
+      <div class="bg-gradient-to-r from-slate-50 to-gray-50 border-b border-gray-200">
+        <nav class="flex overflow-x-auto scrollbar-hide" aria-label="Tabs" role="tablist">
+          <button class="flex-shrink-0 px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition-all duration-200 whitespace-nowrap focus:outline-none focus:text-orange-600 focus:border-orange-500" 
                   data-tab="hours" 
                   data-tabs-target="button" 
                   data-action="click->tabs#switch keydown->tabs#keydown"
@@ -181,9 +313,12 @@
                   aria-selected="true"
                   aria-controls="hours-tab"
                   tabindex="0">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
             <%= t('restaurants.hours') %>
           </button>
-          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" 
+          <button class="flex-shrink-0 px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition-all duration-200 whitespace-nowrap focus:outline-none focus:text-orange-600 focus:border-orange-500" 
                   data-tab="menu" 
                   data-tabs-target="button" 
                   data-action="click->tabs#switch keydown->tabs#keydown"
@@ -191,9 +326,12 @@
                   aria-selected="false"
                   aria-controls="menu-tab"
                   tabindex="-1">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
             <%= t('restaurants.menu') %>
           </button>
-          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" 
+          <button class="flex-shrink-0 px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition-all duration-200 whitespace-nowrap focus:outline-none focus:text-orange-600 focus:border-orange-500" 
                   data-tab="reviews" 
                   data-tabs-target="button" 
                   data-action="click->tabs#switch keydown->tabs#keydown"
@@ -201,9 +339,12 @@
                   aria-selected="false"
                   aria-controls="reviews-tab"
                   tabindex="-1">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+            </svg>
             <%= t('restaurants.reviews') %>
           </button>
-          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" 
+          <button class="flex-shrink-0 px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition-all duration-200 whitespace-nowrap focus:outline-none focus:text-orange-600 focus:border-orange-500" 
                   data-tab="facilities" 
                   data-tabs-target="button" 
                   data-action="click->tabs#switch keydown->tabs#keydown"
@@ -211,9 +352,12 @@
                   aria-selected="false"
                   aria-controls="facilities-tab"
                   tabindex="-1">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
             <%= t('restaurants.facilities') %>
           </button>
-          <button class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" 
+          <button class="flex-shrink-0 px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition-all duration-200 whitespace-nowrap focus:outline-none focus:text-orange-600 focus:border-orange-500" 
                   data-tab="location" 
                   data-tabs-target="button" 
                   data-action="click->tabs#switch keydown->tabs#keydown"
@@ -221,367 +365,311 @@
                   aria-selected="false"
                   aria-controls="location-tab"
                   tabindex="-1">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
             <%= t('restaurants.location', default: 'Location') %>
           </button>
         </nav>
       </div>
 
-      <!-- Tab Content -->
-      <div class="p-6">
+      <!-- Enhanced Tab Content -->
+      <div class="p-8">
         <!-- Hours Tab -->
         <div id="hours-tab" data-tabs-target="content" role="tabpanel" aria-labelledby="hours-tab" aria-hidden="false">
-          <h3 class="text-lg font-medium text-gray-900 mb-4"><%= t('restaurants.opening_hours') %></h3>
-          <div class="space-y-2">
-            <% @restaurant.weekly_hours.each do |day_info| %>
-              <div class="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
-                <span class="font-medium text-gray-900"><%= t("date.day_names")[Date::DAYNAMES.index(day_info[:day])] %></span>
-                <span class="text-gray-600">
-                  <%= day_info[:hours].present? ? day_info[:hours] : t('restaurants.closed') %>
-                </span>
+          <div class="max-w-2xl">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+              <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <%= t('restaurants.opening_hours') %>
+            </h3>
+            <div class="bg-gradient-to-r from-gray-50 to-white rounded-xl p-6 border border-gray-100">
+              <div class="space-y-4">
+                <% @restaurant.weekly_hours.each do |day_info| %>
+                  <div class="flex justify-between items-center py-3 border-b border-gray-100 last:border-b-0">
+                    <span class="font-semibold text-gray-900 text-lg">
+                      <%= t("date.day_names")[Date::DAYNAMES.index(day_info[:day])] %>
+                    </span>
+                    <span class="<%= day_info[:hours].present? ? 'text-gray-700 font-medium' : 'text-red-500 font-semibold' %>">
+                      <%= day_info[:hours].present? ? day_info[:hours] : t('restaurants.closed') %>
+                    </span>
+                  </div>
+                <% end %>
               </div>
-            <% end %>
+            </div>
           </div>
         </div>
 
         <!-- Menu Tab -->
         <div id="menu-tab" data-tabs-target="content" role="tabpanel" aria-labelledby="menu-tab" aria-hidden="true" class="hidden">
-          <h3 class="text-lg font-medium text-gray-900 mb-4"><%= t('restaurants.menu') %></h3>
+          <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <%= t('restaurants.menu') %>
+          </h3>
           <% if @menu_items.any? %>
-            <% @menu_categories.each do |category| %>
-              <div class="mb-8">
-                <h4 class="text-md font-semibold text-gray-800 mb-4 border-b pb-2"><%= category %></h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <% @menu_items.select { |item| item.category == category }.each do |item| %>
-                    <%= ui_card(padding: :sm, class: "hover:shadow-md transition-shadow") do %>
-                      <div class="flex justify-between items-start">
-                        <div class="flex-1">
-                          <h5 class="font-medium text-gray-900"><%= item.name %></h5>
-                          <% if item.description.present? %>
-                            <p class="text-sm text-gray-600 mt-1"><%= item.description %></p>
-                          <% end %>
-                          <div class="mt-2 flex flex-wrap gap-1">
-                            <% item.dietary_tags_with_colors.each do |tag| %>
-                              <span class="px-2 py-1 text-xs rounded-full text-white" style="background-color: <%= tag[:color] %>">
-                                <%= tag[:name] %>
-                              </span>
-                            <% end %>
-                          </div>
-                        </div>
-                        <div class="ml-4 text-right">
-                          <span class="text-lg font-semibold text-gray-900">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <% @menu_items.group_by(&:category).each do |category, items| %>
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl p-6 border border-gray-100 shadow-sm">
+                  <h4 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-orange-200">
+                    <%= category %>
+                  </h4>
+                  <div class="space-y-4">
+                    <% items.each do |item| %>
+                      <div class="group hover:bg-orange-50 rounded-lg p-4 transition-all duration-200">
+                        <div class="flex justify-between items-start mb-2">
+                          <h5 class="font-semibold text-gray-900 group-hover:text-orange-700 transition-colors">
+                            <%= item.name %>
+                          </h5>
+                          <span class="text-lg font-bold text-orange-600 ml-4 flex-shrink-0">
                             <%= number_to_currency(item.price, unit: 'Rp ', precision: 0) %>
                           </span>
                         </div>
+                        <% if item.description.present? %>
+                          <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                            <%= item.description %>
+                          </p>
+                        <% end %>
+                        <% if item.menu_item_dietary_options.any? %>
+                          <div class="flex flex-wrap gap-1">
+                            <% item.menu_item_dietary_options.includes(:dietary_option).each do |option| %>
+                              <span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
+                                <%= option.dietary_option.name %>
+                              </span>
+                            <% end %>
+                          </div>
+                        <% end %>
                       </div>
                     <% end %>
-                  <% end %>
+                  </div>
                 </div>
-              </div>
-            <% end %>
+              <% end %>
+            </div>
           <% else %>
-            <p class="text-gray-500 text-center py-8"><%= t('restaurants.no_menu_available') %></p>
+            <div class="text-center py-12">
+              <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+              <h4 class="text-lg font-semibold text-gray-900 mb-2">Menu Coming Soon</h4>
+              <p class="text-gray-600">The restaurant menu will be available soon.</p>
+            </div>
           <% end %>
         </div>
 
         <!-- Reviews Tab -->
         <div id="reviews-tab" data-tabs-target="content" role="tabpanel" aria-labelledby="reviews-tab" aria-hidden="true" class="hidden">
-          <div class="flex justify-between items-center mb-6">
-            <h3 class="text-lg font-medium text-gray-900"><%= t('restaurants.reviews') %></h3>
-            <% if user_signed_in? %>
-              <%= ui_button(variant: :secondary, size: :sm, data: { action: "click->review#showForm" }) do %>
-                <%= t('reviews.write_review') %>
-              <% end %>
-            <% end %>
-          </div>
-
-          <!-- Review Form -->
-          <% if user_signed_in? %>
-            <div id="review-form" class="hidden mb-8">
-              <%= ui_card(padding: :default) do %>
-                <%= form_with model: [@restaurant, @new_review], local: true, class: "space-y-4" do |f| %>
-                  <div>
-                    <%= f.label :rating, t('reviews.rating'), class: "block text-sm font-medium text-gray-700" %>
-                    <div class="mt-1 flex items-center space-x-1">
-                      <% 5.times do |i| %>
-                        <button type="button" class="star-rating w-6 h-6 text-gray-300 hover:text-yellow-400" data-rating="<%= i + 1 %>">
-                          <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                          </svg>
-                        </button>
-                      <% end %>
-                      <%= f.hidden_field :rating %>
-                    </div>
-                  </div>
-
-                  <%= ui_input(
-                    label: t('reviews.title'),
-                    name: "review[title]",
-                    placeholder: t('reviews.title_placeholder'),
-                    required: true
-                  ) %>
-
-                  <div>
-                    <%= f.label :content, t('reviews.content'), class: "block text-sm font-medium text-gray-700" %>
-                    <%= f.text_area :content, 
-                        placeholder: t('reviews.content_placeholder'),
-                        rows: 4,
-                        class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
-                  </div>
-
-                  <%= ui_input(
-                    type: :date,
-                    label: t('reviews.visit_date'),
-                    name: "review[visit_date]",
-                    required: true
-                  ) %>
-
-                  <div class="flex justify-end space-x-3">
-                    <%= ui_button(variant: :secondary, type: "button", data: { action: "click->review#hideForm" }) do %>
-                      <%= t('common.cancel') %>
-                    <% end %>
-                    <%= ui_button(variant: :primary, type: "submit") do %>
-                      <%= t('reviews.submit_review') %>
-                    <% end %>
-                  </div>
-                <% end %>
-              <% end %>
-            </div>
-          <% end %>
-
-          <!-- Reviews List -->
+          <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+            </svg>
+            <%= t('restaurants.reviews') %>
+            <span class="ml-3 text-lg text-gray-500">(<%= @restaurant.total_reviews %>)</span>
+          </h3>
+          
           <% if @reviews.any? %>
             <div class="space-y-6">
               <% @reviews.each do |review| %>
-                <%= ui_card(padding: :default, class: "border-l-4 border-blue-500") do %>
-                  <div class="flex justify-between items-start mb-3">
-                    <div>
-                      <h4 class="font-semibold text-gray-900"><%= review.title %></h4>
-                      <p class="text-sm text-gray-600">
-                        <%= t('reviews.by') %> <%= review.user.name %> • 
-                        <%= l(review.visit_date, format: :long) %>
-                      </p>
+                <div class="bg-gradient-to-r from-white to-gray-50 rounded-xl p-6 border border-gray-100 shadow-sm">
+                  <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                      <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
+                        <%= review.user.name.first.upcase %>
+                      </div>
+                      <div>
+                        <h4 class="font-semibold text-gray-900"><%= review.user.name %></h4>
+                        <p class="text-sm text-gray-500"><%= review.created_at.strftime("%B %d, %Y") %></p>
+                      </div>
                     </div>
-                    <div class="flex items-center">
-                      <% review.rating.times do %>
-                        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                        </svg>
-                      <% end %>
-                      <% (5 - review.rating).times do %>
-                        <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                    <div class="flex items-center space-x-1">
+                      <% 5.times do |i| %>
+                        <svg class="w-4 h-4 <%= i < review.rating ? 'text-yellow-400' : 'text-gray-300' %>" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
                         </svg>
                       <% end %>
                     </div>
                   </div>
-                  <p class="text-gray-700"><%= review.content %></p>
-                  <% if user_signed_in? && review.user == current_user %>
-                    <div class="mt-4 pt-4 border-t border-gray-200">
-                      <%= ui_button(
-                        href: restaurant_review_path(@restaurant, review),
-                        method: :delete,
-                        variant: :danger,
-                        size: :sm,
-                        confirm: t('reviews.delete_confirm')
-                      ) do %>
-                        <%= t('common.delete') %>
-                      <% end %>
-                    </div>
+                  <% if review.title.present? %>
+                    <h5 class="font-semibold text-gray-900 mb-2"><%= review.title %></h5>
                   <% end %>
+                  <p class="text-gray-700 leading-relaxed"><%= review.content %></p>
+                </div>
+              <% end %>
+            </div>
+            
+            <% if user_signed_in? %>
+              <div class="mt-8 pt-8 border-t border-gray-200">
+                <%= render Ui::ButtonComponent.new(
+                  href: new_restaurant_review_path(@restaurant),
+                  variant: :primary,
+                  size: :lg
+                ) do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  <%= t('restaurants.write_review') %>
+                <% end %>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="text-center py-12">
+              <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+              </svg>
+              <h4 class="text-lg font-semibold text-gray-900 mb-2">No Reviews Yet</h4>
+              <p class="text-gray-600 mb-6">Be the first to share your experience!</p>
+              <% if user_signed_in? %>
+                <%= render Ui::ButtonComponent.new(
+                  href: new_restaurant_review_path(@restaurant),
+                  variant: :primary
+                ) do %>
+                  <%= t('restaurants.write_review') %>
                 <% end %>
               <% end %>
             </div>
-
-            <!-- Pagination -->
-            <div class="mt-8 flex justify-center">
-              <%= pagy_tailwind_nav(@pagy_reviews) if @pagy_reviews.pages > 1 %>
-            </div>
-          <% else %>
-            <p class="text-gray-500 text-center py-8"><%= t('reviews.no_reviews_yet') %></p>
           <% end %>
         </div>
 
         <!-- Facilities Tab -->
         <div id="facilities-tab" data-tabs-target="content" role="tabpanel" aria-labelledby="facilities-tab" aria-hidden="true" class="hidden">
-          <h3 class="text-lg font-medium text-gray-900 mb-4"><%= t('restaurants.facilities_amenities') %></h3>
-          <!-- Dynamic Restaurant Features -->
-          <% features_by_category = @restaurant.features_by_category %>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            
-            <% if features_by_category["dietary"]&.any? %>
-            <div>
-              <h4 class="font-medium text-gray-800 mb-2"><%= t('restaurants.dietary_options') %></h4>
-              <div class="space-y-2">
-                <% features_by_category["dietary"].each do |feature| %>
-                  <div class="flex items-center text-green-600">
-                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+            <%= t('restaurants.facilities') %>
+          </h3>
+          
+          <% if @restaurant.restaurant_restaurant_features.any? %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <% @restaurant.restaurant_restaurant_features.includes(:restaurant_feature).each do |feature| %>
+                <div class="flex items-center p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-100">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                     </svg>
-                    <%= feature.name %>
                   </div>
-                <% end %>
-              </div>
+                  <span class="font-semibold text-gray-900"><%= feature.restaurant_feature.name %></span>
+                </div>
+              <% end %>
             </div>
-            <% end %>
-
-            <% if features_by_category["amenity"]&.any? %>
-            <div>
-              <h4 class="font-medium text-gray-800 mb-2"><%= t('restaurants.amenities') %></h4>
-              <div class="space-y-2">
-                <% features_by_category["amenity"].each do |feature| %>
-                  <div class="flex items-center text-blue-600">
-                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                    </svg>
-                    <%= feature.name %>
-                  </div>
-                <% end %>
-              </div>
+          <% else %>
+            <div class="text-center py-12">
+              <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+              <h4 class="text-lg font-semibold text-gray-900 mb-2">No Facilities Listed</h4>
+              <p class="text-gray-600">Facility information will be updated soon.</p>
             </div>
-            <% end %>
-
-            <% if features_by_category["accessibility"]&.any? %>
-            <div>
-              <h4 class="font-medium text-gray-800 mb-2"><%= t('restaurants.accessibility') %></h4>
-              <div class="space-y-2">
-                <% features_by_category["accessibility"].each do |feature| %>
-                  <div class="flex items-center text-purple-600">
-                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                    </svg>
-                    <%= feature.name %>
-                  </div>
-                <% end %>
-              </div>
-            </div>
-            <% end %>
-
-            <% if features_by_category["service"]&.any? %>
-            <div>
-              <h4 class="font-medium text-gray-800 mb-2"><%= t('restaurants.services') %></h4>
-              <div class="space-y-2">
-                <% features_by_category["service"].each do |feature| %>
-                  <div class="flex items-center text-indigo-600">
-                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                    </svg>
-                    <%= feature.name %>
-                  </div>
-                <% end %>
-              </div>
-            </div>
-            <% end %>
-          </div>
+          <% end %>
         </div>
 
         <!-- Location Tab -->
         <div id="location-tab" data-tabs-target="content" role="tabpanel" aria-labelledby="location-tab" aria-hidden="true" class="hidden">
-          <h3 class="text-lg font-medium text-gray-900 mb-4"><%= t('restaurants.location_directions', default: 'Location & Directions') %></h3>
+          <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <%= t('restaurants.location') %>
+          </h3>
           
-          <!-- Address Information -->
-          <div class="mb-6 p-4 bg-gray-50 rounded-lg">
-            <div class="flex items-start space-x-3">
-              <svg class="w-5 h-5 text-gray-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
-              </svg>
-              <div>
-                <h4 class="font-medium text-gray-900"><%= @restaurant.name %></h4>
-                <p class="text-gray-600 mt-1"><%= @restaurant.address %></p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Address & Contact -->
+            <div class="space-y-6">
+              <div class="bg-gradient-to-r from-white to-gray-50 rounded-xl p-6 border border-gray-100">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Contact Information</h4>
+                <div class="space-y-3">
+                  <div class="flex items-start space-x-3">
+                    <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <div>
+                      <p class="font-medium text-gray-900">Address</p>
+                      <p class="text-gray-600 leading-relaxed"><%= @restaurant.address %></p>
+                    </div>
+                  </div>
+                  
+                  <% if @restaurant.phone.present? %>
+                    <div class="flex items-center space-x-3">
+                      <svg class="w-5 h-5 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                      </svg>
+                      <div>
+                        <p class="font-medium text-gray-900">Phone</p>
+                        <a href="tel:<%= @restaurant.phone %>" class="text-orange-600 hover:text-orange-700 font-medium">
+                          <%= @restaurant.phone %>
+                        </a>
+                      </div>
+                    </div>
+                  <% end %>
+                  
+                  <% if @restaurant.email.present? %>
+                    <div class="flex items-center space-x-3">
+                      <svg class="w-5 h-5 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                      </svg>
+                      <div>
+                        <p class="font-medium text-gray-900">Email</p>
+                        <a href="mailto:<%= @restaurant.email %>" class="text-orange-600 hover:text-orange-700 font-medium">
+                          <%= @restaurant.email %>
+                        </a>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="grid grid-cols-2 gap-4">
+                <% if @restaurant.latitude.present? && @restaurant.longitude.present? %>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=<%= @restaurant.latitude %>,<%= @restaurant.longitude %>" 
+                     target="_blank" rel="noopener noreferrer"
+                     class="flex items-center justify-center p-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl transition-all duration-200 hover:scale-105 shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                    </svg>
+                    <span class="font-semibold">Get Directions</span>
+                  </a>
+                <% end %>
+                
                 <% if @restaurant.phone.present? %>
-                  <p class="text-gray-600 mt-1">
-                    <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                  <a href="tel:<%= @restaurant.phone %>" 
+                     class="flex items-center justify-center p-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl transition-all duration-200 hover:scale-105 shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
                     </svg>
-                    <%= @restaurant.phone %>
-                  </p>
+                    <span class="font-semibold">Call Now</span>
+                  </a>
                 <% end %>
               </div>
             </div>
-          </div>
 
-          <!-- Map Container -->
-          <div class="mb-6">
-            <div class="w-full h-80 bg-gray-200 rounded-lg overflow-hidden" 
-                 id="restaurant-map"
-                 data-controller="google-maps"
-                 data-google-maps-lat-value="<%= @restaurant.latitude %>"
-                 data-google-maps-lng-value="<%= @restaurant.longitude %>"
-                 data-google-maps-name-value="<%= @restaurant.name %>"
-                 data-google-maps-address-value="<%= @restaurant.address %>"
-                 data-google-maps-target="map">
-              <!-- Google Maps will load here -->
+            <!-- Map -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg">
+              <% if @restaurant.latitude.present? && @restaurant.longitude.present? %>
+                <div id="restaurant-map" 
+                     data-controller="google-maps" 
+                     data-google-maps-restaurants-value="[{\"id\":<%= @restaurant.id %>,\"name\":\"<%= @restaurant.name.gsub('"', '\"') %>\",\"latitude\":<%= @restaurant.latitude %>,\"longitude\":<%= @restaurant.longitude %>,\"average_rating\":<%= @restaurant.average_rating %>,\"total_reviews\":<%= @restaurant.total_reviews %>,\"cuisine_type\":\"<%= @restaurant.cuisine_type %>\",\"price_range_symbol\":\"<%= @restaurant.price_range_symbol %>\"}]"
+                     class="w-full h-80">
+                </div>
+              <% else %>
+                <div class="w-full h-80 bg-gray-100 flex items-center justify-center">
+                  <div class="text-center">
+                    <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <p class="text-gray-500 font-medium">Map not available</p>
+                  </div>
+                </div>
+              <% end %>
             </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <!-- Get Directions Button -->
-            <a href="https://www.google.com/maps/dir/?api=1&destination=<%= CGI.escape(@restaurant.address) %>" 
-               target="_blank" 
-               class="inline-flex items-center justify-center px-4 py-3 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m-6 3l6-3"/>
-              </svg>
-              <%= t('restaurants.get_directions', default: 'Get Directions') %>
-            </a>
-
-            <!-- View on Google Maps -->
-            <a href="https://www.google.com/maps/search/?api=1&query=<%= CGI.escape("#{@restaurant.name} #{@restaurant.address}") %>" 
-               target="_blank"
-               class="inline-flex items-center justify-center px-4 py-3 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-              </svg>
-              <%= t('restaurants.view_on_maps', default: 'View on Google Maps') %>
-            </a>
-          </div>
-
-          <!-- Additional Location Info -->
-          <div class="mt-6 p-4 bg-blue-50 rounded-lg">
-            <h4 class="font-medium text-blue-900 mb-2">
-              <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              <%= t('restaurants.location_tips', default: 'Location Tips') %>
-            </h4>
-            <ul class="text-blue-800 text-sm space-y-1">
-              <li>• <%= t('restaurants.location_tip_1', default: 'Click "Get Directions" for turn-by-turn navigation') %></li>
-              <li>• <%= t('restaurants.location_tip_2', default: 'Use "View on Google Maps" to see nearby landmarks') %></li>
-              <li>• <%= t('restaurants.location_tip_3', default: 'Copy the address to share with friends') %></li>
-            </ul>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-
-<!-- JavaScript for tabs -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const tabButtons = document.querySelectorAll('.tab-button');
-  const tabContents = document.querySelectorAll('.tab-content');
-
-  tabButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const tabName = button.dataset.tab;
-      
-      // Remove active class from all buttons
-      tabButtons.forEach(btn => {
-        btn.classList.remove('active', 'border-blue-500', 'text-blue-600');
-        btn.classList.add('border-transparent', 'text-gray-500');
-      });
-      
-      // Add active class to clicked button
-      button.classList.add('active', 'border-blue-500', 'text-blue-600');
-      button.classList.remove('border-transparent', 'text-gray-500');
-      
-      // Hide all tab contents
-      tabContents.forEach(content => content.classList.add('hidden'));
-      
-      // Show selected tab content
-      document.getElementById(`${tabName}-tab`).classList.remove('hidden');
-    });
-  });
-});
-</script>
+</section>

@@ -1,18 +1,18 @@
 module PagyHelper
+  include Pagy::Frontend
+
   # Custom Pagy nav helper with Tailwind CSS styling
   def pagy_tailwind_nav(pagy, pagy_id: nil, link_extra: "", **vars)
     pagy_id = %( id="#{pagy_id}") if pagy_id
-    link = pagy_link_proc(pagy, link_extra: link_extra)
 
     html = +%(<nav#{pagy_id} class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">)
-    html << pagy_tailwind_prev_next(pagy, link)
-    html << pagy_tailwind_nav_js(pagy, link, **vars) if defined?(JAVASCRIPT_PAGY_HELPERS)
+    html << pagy_tailwind_prev_next(pagy, link_extra)
     html << %(</nav>)
   end
 
   private
 
-  def pagy_tailwind_prev_next(pagy, link)
+  def pagy_tailwind_prev_next(pagy, link_extra)
     html = +%(<div class="flex flex-1 justify-between sm:hidden">)
 
     if pagy.prev

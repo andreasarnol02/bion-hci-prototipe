@@ -17,8 +17,16 @@ class Reservation < ApplicationRecord
   scope :by_status, ->(status) { where(status: status) if status.present? }
 
   def datetime
+    return nil unless reservation_date.present? && reservation_time.present?
+
+    time_parts = if reservation_time.is_a?(String)
+      Time.parse(reservation_time)
+    else
+      reservation_time
+    end
+
     DateTime.new(reservation_date.year, reservation_date.month, reservation_date.day,
-                 reservation_time.hour, reservation_time.min)
+                 time_parts.hour, time_parts.min)
   end
 
   def formatted_datetime
@@ -33,7 +41,8 @@ class Reservation < ApplicationRecord
     if reservation_date < Date.current
       errors.add(:reservation_date, "cannot be in the past")
     elsif reservation_date == Date.current && reservation_time.present?
-      reservation_datetime = Time.zone.parse("#{reservation_date} #{reservation_time}")
+      time_str = reservation_time.is_a?(String) ? reservation_time : reservation_time.strftime("%H:%M")
+      reservation_datetime = Time.zone.parse("#{reservation_date} #{time_str}")
       if reservation_datetime < Time.current
         errors.add(:reservation_time, "cannot be in the past")
       end

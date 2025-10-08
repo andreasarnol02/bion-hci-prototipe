@@ -1,44 +1,196 @@
 <% content_for :title, t('navigation.favorites') %>
 
-<div class="min-h-screen bg-gray-50 py-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Modern Favorites Hero Section -->
+<section class="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Breadcrumb -->
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <%= link_to t('navigation.home'), root_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to t('navigation.profile'), user_path(@user), class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li class="text-white font-medium"><%= t('navigation.favorites') %></li>
+      </ol>
+    </nav>
+
     <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-900"><%= t('navigation.favorites') %></h1>
-      <p class="mt-2 text-gray-600">
-        <%= t('users.favorites.subtitle', default: 'Your favorite restaurants') %>
+    <div class="text-center mb-12">
+      <div class="mx-auto w-20 h-20 bg-gradient-to-br from-pink-400 to-red-400 rounded-full flex items-center justify-center mb-6 shadow-2xl">
+        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+        My
+        <span class="bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent">
+          Favorites
+        </span>
+      </h1>
+      <p class="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        <%= t('users.favorites.subtitle', default: 'Your curated collection of amazing restaurants') %>
       </p>
     </div>
 
+    <!-- Stats -->
+    <div class="max-w-md mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 shadow-xl text-center">
+        <div class="text-3xl font-bold text-white mb-2"><%= @favorite_restaurants.count %></div>
+        <div class="text-slate-300 text-sm font-medium">
+          <%= pluralize(@favorite_restaurants.count, 'Favorite Restaurant') %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modern Favorites Content -->
+<section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <% if @favorite_restaurants.any? %>
+      <!-- Filter and Sort Options -->
+      <div class="mb-8 bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+          <div class="flex items-center space-x-4">
+            <h2 class="text-lg font-semibold text-gray-900">
+              <%= pluralize(@favorite_restaurants.count, 'restaurant') %> in your favorites
+            </h2>
+          </div>
+          
+          <!-- Sort Options -->
+          <div class="flex items-center space-x-3">
+            <label class="text-sm font-medium text-gray-700">Sort by:</label>
+            <select class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200">
+              <option>Recently Added</option>
+              <option>Name (A-Z)</option>
+              <option>Rating (High to Low)</option>
+              <option>Cuisine Type</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <!-- Restaurant Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
         <% @favorite_restaurants.each do |restaurant| %>
-          <%= restaurant_card(restaurant) %>
+          <div class="group relative">
+            <%= render RestaurantCardComponent.new(restaurant: restaurant, show_favorite: true, current_user: @user) %>
+            
+            <!-- Favorite Badge -->
+            <div class="absolute -top-2 -right-2 z-10">
+              <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center shadow-lg">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
         <% end %>
       </div>
 
       <!-- Pagination -->
-      <div class="flex justify-center">
-        <%== pagy_tailwind_nav(@pagy_favorites) if @pagy_favorites.pages > 1 %>
+      <% if @pagy_favorites.pages > 1 %>
+        <div class="flex justify-center">
+          <%= pagy_tailwind_nav(@pagy_favorites) %>
+        </div>
+      <% end %>
+
+      <!-- Additional Actions -->
+      <div class="mt-12 bg-gradient-to-r from-orange-50 to-pink-50 rounded-2xl p-8 border border-orange-100">
+        <div class="text-center">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Discover More Amazing Restaurants</h3>
+          <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+            Keep exploring our curated collection of restaurants to find your next favorite dining spot.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <%= render Ui::ButtonComponent.new(
+              href: restaurants_path,
+              variant: :primary,
+              size: :lg
+            ) do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Explore Restaurants
+            <% end %>
+            
+            <%= render Ui::ButtonComponent.new(
+              href: reservations_path,
+              variant: :secondary,
+              size: :lg
+            ) do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+              </svg>
+              My Reservations
+            <% end %>
+          </div>
+        </div>
       </div>
     <% else %>
-      <!-- Empty State -->
-      <div class="text-center py-12">
-        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-        </svg>
-        <h3 class="mt-2 text-sm font-medium text-gray-900">
+      <!-- Enhanced Empty State -->
+      <div class="text-center py-20">
+        <div class="mx-auto w-32 h-32 bg-gradient-to-br from-pink-100 to-red-100 rounded-full flex items-center justify-center mb-8 shadow-lg">
+          <svg class="w-16 h-16 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">
           <%= t('users.favorites.no_favorites', default: 'No favorite restaurants yet') %>
         </h3>
-        <p class="mt-1 text-sm text-gray-500">
-          <%= t('users.favorites.no_favorites_description', default: 'Start exploring and add restaurants to your favorites!') %>
+        <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <%= t('users.favorites.no_favorites_description', default: 'Start exploring amazing restaurants and save the ones you love. Your favorites will appear here for easy access!') %>
         </p>
-        <div class="mt-6">
-          <%= link_to t('navigation.restaurants'), restaurants_path, 
-              class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+        
+        <!-- Call to Action -->
+        <div class="space-y-4">
+          <%= render Ui::ButtonComponent.new(
+            href: restaurants_path,
+            variant: :primary,
+            size: :lg,
+            class: "px-8 py-4"
+          ) do %>
+            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            Discover Amazing Restaurants
+          <% end %>
+          
+          <div class="text-center">
+            <p class="text-sm text-gray-500 mb-4">or explore by cuisine</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <%= link_to restaurants_path(cuisine: 'Indonesian'), class: "no-underline" do %>
+                <div class="px-4 py-2 bg-white border border-gray-200 hover:border-orange-300 hover:bg-orange-50 text-gray-700 hover:text-orange-700 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 shadow-sm">
+                  🇮🇩 Indonesian
+                </div>
+              <% end %>
+              <%= link_to restaurants_path(cuisine: 'Japanese'), class: "no-underline" do %>
+                <div class="px-4 py-2 bg-white border border-gray-200 hover:border-orange-300 hover:bg-orange-50 text-gray-700 hover:text-orange-700 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 shadow-sm">
+                  🇯🇵 Japanese
+                </div>
+              <% end %>
+              <%= link_to restaurants_path(cuisine: 'Italian'), class: "no-underline" do %>
+                <div class="px-4 py-2 bg-white border border-gray-200 hover:border-orange-300 hover:bg-orange-50 text-gray-700 hover:text-orange-700 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 shadow-sm">
+                  🇮🇹 Italian
+                </div>
+              <% end %>
+              <%= link_to restaurants_path(cuisine: 'Chinese'), class: "no-underline" do %>
+                <div class="px-4 py-2 bg-white border border-gray-200 hover:border-orange-300 hover:bg-orange-50 text-gray-700 hover:text-orange-700 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 shadow-sm">
+                  🇨🇳 Chinese
+                </div>
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
     <% end %>
   </div>
-</div>
+</section>

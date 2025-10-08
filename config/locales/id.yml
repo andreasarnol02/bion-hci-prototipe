@@ -23,6 +23,84 @@ id:
     login_required: "Silakan masuk untuk melanjutkan"
     login_to_reserve: "Silakan masuk untuk membuat reservasi"
     
+  # Terjemahan Devise
+  devise:
+    confirmations:
+      confirmed: "Alamat email Anda telah berhasil dikonfirmasi."
+      send_instructions: "Anda akan menerima email dengan instruksi untuk mengkonfirmasi alamat email Anda dalam beberapa menit."
+      send_paranoid_instructions: "Jika alamat email Anda ada dalam database kami, Anda akan menerima email dengan instruksi untuk mengkonfirmasi alamat email Anda dalam beberapa menit."
+    failure:
+      already_authenticated: "Anda sudah masuk."
+      inactive: "Akun Anda belum diaktifkan."
+      invalid: "%{authentication_keys} atau kata sandi tidak valid."
+      locked: "Akun Anda terkunci."
+      last_attempt: "Anda memiliki satu percobaan lagi sebelum akun Anda terkunci."
+      not_found_in_database: "%{authentication_keys} atau kata sandi tidak valid."
+      timeout: "Sesi Anda telah berakhir. Silakan masuk lagi untuk melanjutkan."
+      unauthenticated: "Anda perlu masuk atau mendaftar sebelum melanjutkan."
+      unconfirmed: "Anda harus mengkonfirmasi alamat email Anda sebelum melanjutkan."
+    mailer:
+      confirmation_instructions:
+        subject: "Instruksi konfirmasi"
+      reset_password_instructions:
+        subject: "Instruksi reset kata sandi"
+      unlock_instructions:
+        subject: "Instruksi buka kunci"
+      email_changed:
+        subject: "Email Diubah"
+      password_change:
+        subject: "Kata Sandi Diubah"
+    omniauth_callbacks:
+      failure: "Tidak dapat mengautentikasi Anda dari %{kind} karena \"%{reason}\"."
+      success: "Berhasil diautentikasi dari akun %{kind}."
+    passwords:
+      no_token: "Anda tidak dapat mengakses halaman ini tanpa datang dari email reset kata sandi. Jika Anda datang dari email reset kata sandi, pastikan Anda menggunakan URL lengkap yang disediakan."
+      send_instructions: "Anda akan menerima email dengan instruksi tentang cara mereset kata sandi Anda dalam beberapa menit."
+      send_paranoid_instructions: "Jika alamat email Anda ada dalam database kami, Anda akan menerima tautan pemulihan kata sandi di alamat email Anda dalam beberapa menit."
+      updated: "Kata sandi Anda telah berhasil diubah. Anda sekarang sudah masuk."
+      updated_not_active: "Kata sandi Anda telah berhasil diubah."
+    registrations:
+      destroyed: "Selamat tinggal! Akun Anda telah berhasil dibatalkan. Kami berharap dapat melihat Anda lagi segera."
+      signed_up: "Selamat datang! Anda telah berhasil mendaftar."
+      signed_up_but_inactive: "Anda telah berhasil mendaftar. Namun, kami tidak dapat memasukkan Anda karena akun Anda belum diaktifkan."
+      signed_up_but_locked: "Anda telah berhasil mendaftar. Namun, kami tidak dapat memasukkan Anda karena akun Anda terkunci."
+      signed_up_but_unconfirmed: "Pesan dengan tautan konfirmasi telah dikirim ke alamat email Anda. Silakan ikuti tautan untuk mengaktifkan akun Anda."
+      update_needs_confirmation: "Anda berhasil memperbarui akun Anda, tetapi kami perlu memverifikasi alamat email baru Anda. Silakan periksa email Anda dan ikuti tautan konfirmasi untuk mengkonfirmasi alamat email baru Anda."
+      updated: "Akun Anda telah berhasil diperbarui."
+      updated_but_not_signed_in: "Akun Anda telah berhasil diperbarui, tetapi karena kata sandi Anda diubah, Anda perlu masuk lagi."
+    sessions:
+      signed_in: "Berhasil masuk."
+      signed_out: "Berhasil keluar."
+      already_signed_out: "Berhasil keluar."
+    unlocks:
+      send_instructions: "Anda akan menerima email dengan instruksi tentang cara membuka kunci akun Anda dalam beberapa menit."
+      send_paranoid_instructions: "Jika akun Anda ada, Anda akan menerima email dengan instruksi tentang cara membuka kuncinya dalam beberapa menit."
+      unlocked: "Akun Anda telah berhasil dibuka kuncinya. Silakan masuk untuk melanjutkan."
+  
+  # Label dan helper formulir
+  activerecord:
+    attributes:
+      user:
+        email: "Alamat Email"
+        password: "Kata Sandi"
+        password_confirmation: "Konfirmasi Kata Sandi"
+        remember_me: "Ingat saya"
+        first_name: "Nama Depan"
+        last_name: "Nama Belakang"
+        phone: "Nomor Telepon"
+        current_password: "Kata Sandi Saat Ini"
+        new_password: "Kata Sandi Baru"
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "Alamat email ini sudah terdaftar"
+              invalid: "Silakan masukkan alamat email yang valid"
+            password:
+              too_short: "Kata sandi harus minimal %{count} karakter"
+              confirmation: "Konfirmasi kata sandi tidak cocok"
+    
   sessions:
     welcome_back: "Selamat datang kembali, %{name}!"
     invalid_credentials: "Email atau kata sandi tidak valid"
@@ -34,6 +112,23 @@ id:
       profile_updated: "Profil berhasil diperbarui"
       profile_update_failed: "Gagal memperbarui profil"
       access_denied: "Akses ditolak"
+      edit_profile: "Edit Profil"
+      edit_profile_subtitle: "Perbarui informasi pribadi dan preferensi Anda"
+      update_profile_info: "Perbarui Informasi Profil"
+      profile_info_subtitle: "Jaga informasi profil Anda tetap terkini dan akurat"
+      personal_information: "Informasi Pribadi"
+      full_name: "Nama Lengkap"
+      name_placeholder: "Masukkan nama lengkap Anda"
+      phone_number: "Nomor Telepon"
+      phone_placeholder: "+62 812 3456 7890"
+      preferences: "Preferensi"
+      preferred_language: "Bahasa Pilihan"
+      select_language: "Pilih bahasa pilihan Anda"
+      language_help: "Ini akan digunakan sebagai bahasa default untuk antarmuka"
+      account_security: "Keamanan Akun"
+      security_notice: "Untuk mengubah alamat email atau kata sandi, silakan gunakan pengaturan keamanan akun."
+      change_email_password: "Ubah Email & Kata Sandi"
+      update_profile: "Perbarui Profil"
       favorites:
         subtitle: "Restoran favorit Anda"
         no_favorites: "Belum ada restoran favorit"
@@ -100,7 +195,23 @@ id:
     near_me: "Dekat Saya"
     map_loading: "Tampilan peta segera hadir"
     map_results: "Restoran di Peta"
+    about: "Tentang"
+    contact: "Kontak"
+    call: "Telepon"
+    website: "Website"
+    hours: "Jam Buka"
+    menu: "Menu"
+    reviews: "Ulasan"
+    facilities: "Fasilitas"
+    location: "Lokasi"
+    people: "orang"
+    closed: "Tutup"
     no_results_description: "Coba sesuaikan pencarian atau filter Anda untuk menemukan lebih banyak restoran."
+    photo_gallery: "Galeri Foto"
+    photos_count:
+      one: "%{count} foto"
+      other: "%{count} foto"
+    view_all_photos: "Lihat Semua Foto"
 
   reservations:
     created_successfully: "Reservasi berhasil dibuat! Kode konfirmasi Anda adalah %{confirmation_code}"
@@ -139,6 +250,15 @@ id:
       confirmed: "Dikonfirmasi"
       cancelled: "Dibatalkan"
       completed: "Selesai"
+    booking_confirmed: "Pemesanan Dikonfirmasi!"
+    confirmation_message: "Meja Anda telah dipesan. Kami telah mengirim email konfirmasi ke alamat terdaftar Anda."
+    next_steps: "Langkah Selanjutnya?"
+    next_step_1: "Anda akan menerima email konfirmasi segera"
+    next_step_2: "Tiba 15 menit sebelum waktu reservasi Anda"
+    next_step_3: "Tunjukkan kode konfirmasi Anda di restoran"
+    view_full_details: "Lihat Detail Lengkap"
+    date_time: "Tanggal & Waktu"
+    restaurant: "Restoran"
     
   reviews:
     created_successfully: "Ulasan berhasil dikirim"
@@ -151,13 +271,55 @@ id:
     title: "Judul"
     content: "Ulasan"
     visit_date: "Tanggal Kunjungan"
+    submit_review: "Kirim Ulasan"
+    review_guidelines: "Panduan Ulasan"
+    share_experience: "Bagikan Pengalaman Anda"
+    honest_feedback: "Bagikan pengalaman jujur Anda tentang makanan, pelayanan, dan suasana"
+    be_respectful: "Bersikaplah hormat dan konstruktif dalam umpan balik Anda"
+    personal_experience: "Fokus pada pengalaman pribadi Anda daripada opini umum"
+    appropriate_language: "Hindari bahasa yang tidak pantas atau serangan pribadi"
     
   home:
     hero_title: "Temukan Restoran Menakjubkan"
     hero_subtitle: "Cari dan pesan pengalaman bersantap yang sempurna"
+    search_placeholder: "Cari restoran, masakan, atau hidangan..."
+    search_button: "Cari"
     featured: "Restoran Unggulan"
+    featured_badge: "Unggulan"
+    top_rated_restaurants: "Restoran Berperingkat Tinggi"
+    featured_subtitle: "Temukan pengalaman bersantap luar biasa yang dipilih oleh komunitas pecinta kuliner kami"
+    view_details_book: "Lihat Detail & Pesan"
+    explore_all_restaurants: "Jelajahi Semua Restoran"
+    how_it_works: "Cara Kerja"
+    book_perfect_dining: "Pesan Pengalaman Bersantap Sempurna Anda"
+    how_it_works_subtitle: "Dari penemuan hingga bersantap, kami membuat pemesanan restoran menjadi mudah dan menyenangkan"
+    search_discover: "Cari & Temukan"
+    search_discover_desc: "Gunakan pencarian cerdas kami untuk menemukan restoran berdasarkan masakan, lokasi, harga, preferensi diet, dan fitur khusus"
+    explore_compare: "Jelajahi & Bandingkan"
+    explore_compare_desc: "Lihat profil restoran detail, foto, menu, ulasan, dan rating untuk membuat pilihan yang tepat"
+    book_enjoy: "Pesan & Nikmati"
+    book_enjoy_desc: "Buat reservasi instan dengan ketersediaan real-time dan terima konfirmasi langsung untuk pengalaman bersantap Anda"
+    why_choose_us: "Mengapa Memilih Kami"
+    everything_perfect_dining: "Semua yang Anda Butuhkan untuk Bersantap Sempurna"
+    smart_search: "Pencarian Cerdas"
+    smart_search_desc: "Filter lanjutan berdasarkan masakan, lokasi, harga, kebutuhan diet, dan fitur khusus"
+    real_time_booking: "Pemesanan Real-Time"
+    real_time_booking_desc: "Reservasi instan dengan ketersediaan langsung dan konfirmasi segera"
+    verified_reviews: "Ulasan Terverifikasi"
+    verified_reviews_desc: "Ulasan autentik dari pengunjung asli untuk membantu Anda membuat keputusan yang tepat"
+    location_based: "Berbasis Lokasi"
+    location_based_desc: "Temukan restoran di dekat Anda dengan peta terintegrasi dan petunjuk arah"
+    ready_culinary_journey: "Siap Memulai Perjalanan Kuliner Anda?"
+    cta_subtitle: "Bergabunglah dengan lebih dari 50.000 pecinta kuliner yang mempercayai RestaurantHub untuk pengalaman bersantap mereka. Temukan, pesan, dan nikmati restoran menakjubkan hari ini."
+    explore_restaurants_now: "Jelajahi Restoran Sekarang"
+    create_free_account: "Buat Akun Gratis"
     popular: "Populer Minggu Ini"
     recent: "Restoran Baru"
+    trust_indicators:
+      restaurants: "Restoran Mitra"
+      customers: "Pelanggan Senang"
+      reservations: "Pemesanan Berhasil"
+      rating: "Rating Rata-rata"
     
   common:
     submit: "Kirim"
@@ -178,6 +340,12 @@ id:
     person: "Orang"
     people: "Orang"
     show_less: "Tampilkan Lebih Sedikit"
+    confirm_logout: "Apakah Anda yakin ingin keluar?"
+    errors_occurred: "Silakan perbaiki kesalahan berikut:"
+
+  languages:
+    english: "English"
+    indonesian: "Bahasa Indonesia"
     
   date:
     day_names: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]

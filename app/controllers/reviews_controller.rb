@@ -1,7 +1,16 @@
 class ReviewsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_restaurant, only: [ :create ]
-  before_action :set_review, only: [ :destroy ]
+  before_action :set_restaurant, only: [ :new, :create ]
+  before_action :set_review, only: [ :show, :destroy ]
+
+  def new
+    @review = @restaurant.reviews.build
+    @available_dates = generate_available_dates
+  end
+
+  def show
+    @restaurant = @review.restaurant
+  end
 
   def create
     @review = @restaurant.reviews.build(review_params)
@@ -11,14 +20,8 @@ class ReviewsController < ApplicationController
       flash[:success] = t("reviews.created_successfully")
       redirect_to restaurant_path(@restaurant)
     else
-      @pagy_reviews, @reviews = pagy(@restaurant.reviews.includes(:user).recent, items: 10)
-      @menu_items = @restaurant.menu_items.includes(image_attachment: :blob)
-      @menu_categories = @menu_items.distinct.pluck(:category).compact.sort
-      @is_favorited = current_user.favorites.exists?(restaurant: @restaurant)
       @available_dates = generate_available_dates
-      @new_review = @review
-
-      render "restaurants/show", status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -38,7 +41,7 @@ class ReviewsController < ApplicationController
   private
 
   def set_restaurant
-    @restaurant = Restaurant.find(params[:restaurant_id])
+    @restaurant = Restaurant.friendly.find(params[:restaurant_id])
   end
 
   def set_review

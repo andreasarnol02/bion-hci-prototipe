@@ -73,21 +73,43 @@
                 
                 <div data-dropdown-target="menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
                   <%= link_to t('navigation.profile'), user_path(current_user), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                  <%= link_to t('navigation.logout'), destroy_user_session_path, method: :delete, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                  <%= button_to t('navigation.logout'), destroy_user_session_path, method: :delete, data: { turbo_confirm: t('common.confirm_logout', default: 'Are you sure you want to log out?') }, class: "block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-0 bg-transparent" %>
                 </div>
               </div>
             <% else %>
-              <%= link_to t('navigation.login'), new_user_session_path, class: "text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" %>
-              <%= link_to t('navigation.signup'), new_user_registration_path, class: "bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded-md text-sm font-medium transition-colors" %>
+              <%= render Ui::ButtonComponent.new(
+                href: new_user_session_path,
+                variant: :ghost,
+                size: :sm
+              ) do %>
+                <%= t('navigation.login') %>
+              <% end %>
+              <%= render Ui::ButtonComponent.new(
+                href: new_user_registration_path,
+                variant: :primary,
+                size: :sm
+              ) do %>
+                <%= t('navigation.signup') %>
+              <% end %>
             <% end %>
             
             <!-- Language Switcher -->
             <div class="flex items-center space-x-2 border-l pl-4">
-              <%= link_to set_language_path('en'), class: "text-xs px-2 py-1 rounded transition-colors #{'bg-blue-100 text-blue-800' if I18n.locale == :en} #{'text-gray-600 hover:bg-gray-100' if I18n.locale != :en}", title: t('language.english', default: 'English') do %>
-                EN
+              <%= link_to set_language_path('en'), class: "no-underline", title: t('language.english', default: 'English') do %>
+                <%= render Ui::BadgeComponent.new(
+                  variant: I18n.locale == :en ? :primary : :default,
+                  size: :sm
+                ) do %>
+                  EN
+                <% end %>
               <% end %>
-              <%= link_to set_language_path('id'), class: "text-xs px-2 py-1 rounded transition-colors #{'bg-blue-100 text-blue-800' if I18n.locale == :id} #{'text-gray-600 hover:bg-gray-100' if I18n.locale != :id}", title: t('language.indonesian', default: 'Indonesian') do %>
-                ID
+              <%= link_to set_language_path('id'), class: "no-underline", title: t('language.indonesian', default: 'Indonesian') do %>
+                <%= render Ui::BadgeComponent.new(
+                  variant: I18n.locale == :id ? :primary : :default,
+                  size: :sm
+                ) do %>
+                  ID
+                <% end %>
               <% end %>
             </div>
           </div>
@@ -123,7 +145,7 @@
             <%= link_to t('navigation.reservations'), reservations_path, class: "block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md" %>
             <%= link_to t('navigation.favorites'), favorites_user_path(current_user), class: "block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md" %>
             <%= link_to t('navigation.profile'), user_path(current_user), class: "block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md" %>
-            <%= link_to t('navigation.logout'), destroy_user_session_path, method: :delete, class: "block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md" %>
+            <%= button_to t('navigation.logout'), destroy_user_session_path, method: :delete, data: { turbo_confirm: t('common.confirm_logout', default: 'Are you sure you want to log out?') }, class: "block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md border-0 bg-transparent" %>
           <% else %>
             <%= link_to t('navigation.login'), new_user_session_path, class: "block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md" %>
             <%= link_to t('navigation.signup'), new_user_registration_path, class: "block px-3 py-2 text-base font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-md" %>

@@ -30,6 +30,13 @@ export default class extends Controller {
     // Prevent body scroll
     document.body.style.overflow = "hidden"
     
+    // Add mobile viewport meta tag adjustment for better mobile experience
+    const viewport = document.querySelector('meta[name="viewport"]')
+    if (viewport) {
+      this.originalViewport = viewport.content
+      viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+    }
+    
     // Show modal
     this.modalTarget.classList.remove("hidden")
     
@@ -70,6 +77,15 @@ export default class extends Controller {
       this.modalTarget.classList.add("hidden")
       document.body.style.overflow = ""
       document.removeEventListener("keydown", this.boundEscapeHandler)
+      
+      // Restore original viewport if it was changed
+      if (this.originalViewport) {
+        const viewport = document.querySelector('meta[name="viewport"]')
+        if (viewport) {
+          viewport.content = this.originalViewport
+        }
+        this.originalViewport = null
+      }
       
       // Dispatch custom event
       this.dispatch("closed")

@@ -27,7 +27,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :reservations, only: [ :index, :show, :update ] do
+    resources :reservations, only: [ :index, :show, :edit, :update ] do
       member do
         patch :confirm
         patch :cancel

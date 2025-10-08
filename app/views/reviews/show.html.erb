@@ -1,0 +1,276 @@
+<!-- Modern Review Detail Hero Section -->
+<section class="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Breadcrumb -->
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <%= link_to t('navigation.home'), root_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to t('navigation.restaurants'), restaurants_path, class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li>
+          <%= link_to @restaurant.name, restaurant_path(@restaurant), class: "text-slate-300 hover:text-white transition-colors" %>
+        </li>
+        <li class="text-slate-400">/</li>
+        <li class="text-white font-medium">Review Details</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="mx-auto w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center mb-6 shadow-2xl">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+        </svg>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+        Review
+        <span class="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+          Details
+        </span>
+      </h1>
+      <p class="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Review by <span class="font-semibold text-white"><%= @review.user.name %></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Modern Review Content -->
+<section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Review Card -->
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+      <!-- Review Header -->
+      <div class="bg-gradient-to-r from-yellow-500 to-orange-500 px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <!-- User Avatar -->
+            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <span class="text-2xl font-black text-white">
+                <%= @review.user.name.split.map(&:first).join.upcase %>
+              </span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-white"><%= @review.user.name %></h2>
+              <p class="text-white/80"><%= @review.created_at.strftime("Reviewed on %B %d, %Y") %></p>
+            </div>
+          </div>
+          
+          <!-- Rating Display -->
+          <div class="text-right">
+            <div class="flex items-center justify-end space-x-1 mb-2">
+              <% 5.times do |i| %>
+                <svg class="w-6 h-6 <%= i < @review.rating ? 'text-white' : 'text-white/30' %>" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                </svg>
+              <% end %>
+            </div>
+            <p class="text-white/90 text-lg font-semibold">
+              <%= @review.rating %> out of 5 stars
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurant Information -->
+      <div class="p-8 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+          </svg>
+          Restaurant Reviewed
+        </h3>
+        
+        <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+          <% if @restaurant.images.attached? %>
+            <%= image_tag @restaurant.images.first, 
+                alt: @restaurant.name,
+                class: "w-20 h-20 rounded-xl object-cover shadow-md" %>
+          <% else %>
+            <div class="w-20 h-20 bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl flex items-center justify-center shadow-md">
+              <svg class="w-10 h-10 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+          <% end %>
+          <div class="flex-1">
+            <h4 class="text-xl font-bold text-gray-900">
+              <%= link_to @restaurant.name, restaurant_path(@restaurant), class: "hover:text-orange-600 transition-colors" %>
+            </h4>
+            <p class="text-gray-600 text-sm"><%= @restaurant.cuisine_type %> • <%= @restaurant.address %></p>
+            <div class="flex items-center space-x-2 mt-2">
+              <div class="flex items-center">
+                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                </svg>
+                <span class="text-sm font-medium text-gray-700 ml-1"><%= @restaurant.average_rating %></span>
+                <span class="text-sm text-gray-500 ml-1">(<%= @restaurant.total_reviews %> reviews)</span>
+              </div>
+              <span class="text-lg font-bold text-gray-900">
+                <%= @restaurant.price_range_symbol %>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Content -->
+      <div class="p-8">
+        <!-- Review Title -->
+        <% if @review.title.present? %>
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold text-gray-900 leading-tight">
+              <%= @review.title %>
+            </h3>
+          </div>
+        <% end %>
+
+        <!-- Review Text -->
+        <div class="mb-8">
+          <div class="prose prose-lg max-w-none">
+            <p class="text-gray-700 leading-relaxed text-lg">
+              <%= simple_format(@review.content) %>
+            </p>
+          </div>
+        </div>
+
+        <!-- Review Metadata -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-gray-200">
+          <!-- Visit Date -->
+          <% if @review.visit_date.present? %>
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-500">Visit Date</p>
+                <p class="text-lg font-semibold text-gray-900"><%= @review.visit_date.strftime("%B %d, %Y") %></p>
+              </div>
+            </div>
+          <% end %>
+
+          <!-- Review Date -->
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-500">Review Posted</p>
+              <p class="text-lg font-semibold text-gray-900"><%= @review.created_at.strftime("%B %d, %Y") %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="bg-gray-50 px-8 py-6 flex flex-col sm:flex-row gap-4 justify-between">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <%= render Ui::ButtonComponent.new(
+            href: restaurant_path(@restaurant),
+            variant: :primary,
+            size: :lg
+          ) do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+            View Restaurant
+          <% end %>
+          
+          <%= render Ui::ButtonComponent.new(
+            href: new_restaurant_reservation_path(@restaurant),
+            variant: :secondary,
+            size: :lg
+          ) do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10m6-10v10m-6 0h6"></path>
+            </svg>
+            Make Reservation
+          <% end %>
+        </div>
+
+        <!-- Delete Review (if owner) -->
+        <% if current_user == @review.user %>
+          <div class="flex justify-end">
+            <%= button_to review_path(@review), method: :delete,
+                data: { 
+                  turbo_confirm: "Are you sure you want to delete this review? This action cannot be undone.",
+                  turbo_method: :delete
+                },
+                class: "inline-flex items-center px-4 py-2 border border-red-300 text-sm font-medium rounded-lg text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200" do %>
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              Delete Review
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Related Reviews -->
+    <div class="mt-12">
+      <h3 class="text-2xl font-bold text-gray-900 mb-8">More Reviews for <%= @restaurant.name %></h3>
+      
+      <% other_reviews = @restaurant.reviews.where.not(id: @review.id).includes(:user).recent.limit(3) %>
+      <% if other_reviews.any? %>
+        <div class="space-y-6">
+          <% other_reviews.each do |review| %>
+            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
+                    <%= review.user.name.first.upcase %>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900"><%= review.user.name %></h4>
+                    <p class="text-sm text-gray-500"><%= review.created_at.strftime("%B %d, %Y") %></p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-1">
+                  <% 5.times do |i| %>
+                    <svg class="w-4 h-4 <%= i < review.rating ? 'text-yellow-400' : 'text-gray-300' %>" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                  <% end %>
+                </div>
+              </div>
+              <% if review.title.present? %>
+                <h5 class="font-semibold text-gray-900 mb-2"><%= review.title %></h5>
+              <% end %>
+              <p class="text-gray-700 leading-relaxed line-clamp-3"><%= review.content %></p>
+              <div class="mt-4">
+                <%= link_to "Read Full Review", review_path(review), class: "text-orange-600 hover:text-orange-700 font-medium text-sm" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        
+        <div class="mt-8 text-center">
+          <%= render Ui::ButtonComponent.new(
+            href: restaurant_path(@restaurant, anchor: 'reviews'),
+            variant: :secondary
+          ) do %>
+            View All Reviews
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500">No other reviews available for this restaurant.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

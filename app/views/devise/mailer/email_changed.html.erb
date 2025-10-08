@@ -1,7 +1,43 @@
-<p>Hello <%= @email %>!</p>
+<h1 class="email-title">Email Address Changed ✉️</h1>
+
+<p class="email-text">
+  Hi <%= @resource.name.present? ? @resource.name : 'there' %>!
+</p>
 
 <% if @resource.try(:unconfirmed_email?) %>
-  <p>We're contacting you to notify you that your email is being changed to <%= @resource.unconfirmed_email %>.</p>
+  <p class="email-text">
+    We're writing to let you know that your email address is being changed to <strong><%= @resource.unconfirmed_email %></strong>.
+  </p>
+  
+  <div style="background-color: #e6fffa; border: 1px solid #38b2ac; border-radius: 8px; padding: 20px; margin: 20px 0;">
+    <p style="margin: 0; color: #234e52; font-size: 14px;">
+      <strong>📧 Confirmation Required:</strong><br>
+      You'll need to confirm your new email address before the change takes effect. Check your new email inbox for a confirmation message.
+    </p>
+  </div>
 <% else %>
-  <p>We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
+  <p class="email-text">
+    We're writing to confirm that your email address has been successfully changed to <strong><%= @resource.email %></strong>.
+  </p>
+  
+  <div style="background-color: #f0fff4; border: 1px solid #48bb78; border-radius: 8px; padding: 20px; margin: 20px 0;">
+    <p style="margin: 0; color: #22543d; font-size: 14px;">
+      <strong>✅ Change Confirmed:</strong><br>
+      Your email address has been successfully updated. You can now use your new email to sign in to RestaurantHub.
+    </p>
+  </div>
 <% end %>
+
+<hr class="email-divider">
+
+<p class="email-text" style="font-size: 14px; color: #718096;">
+  <strong>Didn't make this change?</strong> If you didn't request this email change, please contact our support team immediately at <a href="mailto:support@restauranthub.com" style="color: #f6ad55;">support@restauranthub.com</a> or visit our help center.
+</p>
+
+<div style="text-align: center; margin: 30px 0;">
+  <a href="<%= root_url %>" class="email-button">Visit RestaurantHub</a>
+</div>
+
+<p class="email-text" style="font-size: 14px; color: #718096;">
+  For your security, we recommend reviewing your account settings regularly and using a strong, unique password.
+</p>

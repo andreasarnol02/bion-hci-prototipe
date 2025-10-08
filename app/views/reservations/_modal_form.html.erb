@@ -31,9 +31,9 @@
       </div>
     <% end %>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
       <!-- Left Column: Form Fields -->
-      <div class="lg:col-span-2 space-y-6">
+      <div class="lg:col-span-2 space-y-4 lg:space-y-6">
         
         <!-- Date Selection -->
         <div>
@@ -43,7 +43,7 @@
             </svg>
             <%= t('reservations.select_date') %>
           </label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             <% @available_dates.each do |date_info| %>
               <label class="relative group cursor-pointer">
                 <%= f.radio_button :reservation_date, date_info[:date], 
@@ -52,7 +52,7 @@
                       action: "change->reservation#updateTimes change->reservation#updateSubmitButton",
                       reservation_target: "dateInput"
                     } %>
-                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-blue-300 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all duration-200 group-hover:shadow-md">
+                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-orange-300 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all duration-200 group-hover:shadow-md">
                   <div class="text-sm font-semibold text-gray-900 peer-checked:text-blue-700">
                     <%= date_info[:date].strftime('%a') %>
                   </div>
@@ -73,14 +73,14 @@
             </svg>
             <%= t('reservations.select_time') %>
           </label>
-          <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" 
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2" 
                data-reservation-target="timeSlots">
             <% @available_times.each do |time| %>
               <label class="relative group cursor-pointer">
                 <%= f.radio_button :reservation_time, time, 
                     class: "sr-only peer",
                     data: { action: "change->reservation#updateSubmitButton" } %>
-                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-blue-300 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all duration-200 group-hover:shadow-md">
+                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-orange-300 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all duration-200 group-hover:shadow-md">
                   <div class="text-sm font-semibold text-gray-900 peer-checked:text-blue-700">
                     <%= Time.parse(time).strftime('%I:%M %p') %>
                   </div>
@@ -98,7 +98,7 @@
             </svg>
             <%= t('reservations.party_size') %>
           </label>
-          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
             <% (1..[@restaurant.capacity, 12].min).each do |size| %>
               <label class="relative group cursor-pointer">
                 <%= f.radio_button :party_size, size, 
@@ -107,7 +107,7 @@
                       action: "change->reservation#updateSubmitButton",
                       reservation_target: "partySizeInput"
                     } %>
-                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-blue-300 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all duration-200 group-hover:shadow-md">
+                <div class="p-3 text-center border-2 border-gray-200 rounded-xl hover:border-orange-300 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all duration-200 group-hover:shadow-md">
                   <div class="text-lg font-bold text-gray-900 peer-checked:text-blue-700">
                     <%= size %>
                   </div>
@@ -132,10 +132,13 @@
             <%= t('reservations.special_requests') %> 
             <span class="text-gray-500 font-normal">(<%= t('common.optional') %>)</span>
           </label>
-          <%= f.text_area :special_requests, 
-              rows: 3,
-              placeholder: t('reservations.special_requests_placeholder'),
-              class: "block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 resize-none" %>
+          <%= render Ui::InputComponent.new(
+            type: :textarea,
+            name: "reservation[special_requests]",
+            placeholder: t('reservations.special_requests_placeholder'),
+            class: "resize-none",
+            rows: 3
+          ) %>
         </div>
       </div>
 
@@ -219,21 +222,27 @@
 
     <!-- Submit Button -->
     <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-      <button type="button" 
-              class="px-6 py-3 border border-gray-300 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
-              data-action="click->modal#close">
+      <%= render Ui::ButtonComponent.new(
+        type: "button",
+        variant: :secondary,
+        size: :lg,
+        data: { action: "click->modal#close" }
+      ) do %>
         <%= t('common.cancel') %>
-      </button>
+      <% end %>
       
-      <button type="submit" 
-              class="px-8 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
-              data-reservation-target="submitButton"
-              disabled>
+      <%= render Ui::ButtonComponent.new(
+        type: "submit",
+        variant: :primary,
+        size: :lg,
+        disabled: true,
+        data: { reservation_target: "submitButton" }
+      ) do %>
         <svg class="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
         </svg>
         <%= t('reservations.confirm_reservation') %>
-      </button>
+      <% end %>
     </div>
   <% end %>
 </div>

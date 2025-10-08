@@ -26,12 +26,12 @@ export default class extends Controller {
       }
       
       // Remove active classes
-      button.classList.remove('active', 'border-blue-500', 'text-blue-600')
+      button.classList.remove('active', 'border-orange-500', 'text-orange-600', 'bg-orange-50')
       button.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300')
       
       // Add active classes if this is the active tab
       if (isActive) {
-        button.classList.add('active', 'border-blue-500', 'text-blue-600')
+        button.classList.add('active', 'border-orange-500', 'text-orange-600', 'bg-orange-50')
         button.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300')
         button.setAttribute('aria-selected', 'true')
         button.setAttribute('tabindex', '0')
@@ -41,7 +41,7 @@ export default class extends Controller {
       }
     })
 
-    // Update content visibility with fade animations
+    // Update content visibility with smooth fade animations
     this.contentTargets.forEach(content => {
       const isActive = content.id === `${tabName}-tab`
       
@@ -51,19 +51,26 @@ export default class extends Controller {
       }
       
       if (isActive) {
-        // Show the active content with fade in
-        content.classList.remove('hidden', 'opacity-0', 'translate-y-2')
-        content.classList.add('opacity-100', 'translate-y-0')
+        // Show the active content with smooth fade in
+        content.style.opacity = '0'
+        content.style.transform = 'translateY(8px)'
+        content.classList.remove('hidden')
         content.setAttribute('aria-hidden', 'false')
+        
+        // Trigger fade in animation
+        setTimeout(() => {
+          content.style.opacity = '1'
+          content.style.transform = 'translateY(0)'
+        }, 50)
       } else {
         // Hide inactive content with fade out
-        content.classList.remove('opacity-100', 'translate-y-0')
-        content.classList.add('opacity-0', 'translate-y-2')
+        content.style.opacity = '0'
+        content.style.transform = 'translateY(8px)'
         content.setAttribute('aria-hidden', 'true')
         
         // Hide after animation completes
         setTimeout(() => {
-          if (!content.classList.contains('opacity-100')) {
+          if (content.style.opacity === '0') {
             content.classList.add('hidden')
           }
         }, 300)

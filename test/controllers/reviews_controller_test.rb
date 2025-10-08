@@ -3,7 +3,7 @@ require "test_helper"
 class ReviewsControllerTest < ActionDispatch::IntegrationTest
   def setup
     @user = users(:john)
-    @restaurant = restaurants(:warung_padang)
+    @restaurant = restaurants(:sushi_zen)  # Use a restaurant john hasn't reviewed
     @review = reviews(:positive_review)
     sign_in @user
   end

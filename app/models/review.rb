@@ -3,9 +3,8 @@ class Review < ApplicationRecord
   belongs_to :restaurant
 
   validates :rating, presence: true, inclusion: { in: 1..5 }
-  validates :title, presence: true, length: { minimum: 5, maximum: 100 }
+  validates :title, length: { minimum: 5, maximum: 100 }, allow_blank: true
   validates :content, presence: true, length: { minimum: 10, maximum: 1000 }
-  validates :visit_date, presence: true
   validate :visit_date_cannot_be_in_the_future
   validate :one_review_per_user_per_restaurant
 
