@@ -20,9 +20,6 @@ gem "jbuilder"
 # Authentication with Devise
 gem "devise"
 
-# Email delivery with Brevo (formerly Sendinblue)
-# Note: Brevo uses standard SMTP, so no special gem needed
-
 # Geocoding for location-based features
 gem "geocoder"
 
