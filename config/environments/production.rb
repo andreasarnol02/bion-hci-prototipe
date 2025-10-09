@@ -60,14 +60,15 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "hci.andreasarnol.com" }
 
-  # Configure SendGrid for production email delivery
+  # Configure Brevo (formerly Sendinblue) for production email delivery
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.perform_deliveries = true
+  config.action_mailer.raise_delivery_errors = true
   config.action_mailer.smtp_settings = {
-    user_name: "apikey",
-    password: Rails.application.credentials.dig(:sendgrid, :api_key),
+    user_name: Rails.application.credentials.dig(:brevo, :smtp_login),
+    password: Rails.application.credentials.dig(:brevo, :smtp_password),
     domain: "hci.andreasarnol.com",
-    address: "smtp.sendgrid.net",
+    address: "smtp-relay.brevo.com",
     port: 587,
     authentication: :plain,
     enable_starttls_auto: true

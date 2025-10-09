@@ -204,65 +204,90 @@
         <!-- Feature Toggles -->
         <div class="pt-3 border-t border-gray-100">
           <div class="flex flex-wrap gap-2">
-            <label class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm">
-              <%= f.check_box :wifi, { checked: params[:wifi] == "1", class: "sr-only" }, "1", "" %>
+            <div class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm"
+                 data-controller="filter-checkbox"
+                 data-action="click->filter-checkbox#toggle">
+              <%= f.check_box :wifi, { checked: params[:wifi] == "1", class: "sr-only", data: { filter_checkbox_target: "checkbox" } }, "1", "" %>
               <div class="flex items-center">
-                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center">
-                  <svg class="w-2.5 h-2.5 text-orange-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center transition-all duration-200"
+                     data-filter-checkbox-target="visual">
+                  <svg class="w-2.5 h-2.5 text-orange-600 <%= 'hidden' unless params[:wifi] == '1' %>"
+                       data-filter-checkbox-target="checkmark"
+                       fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </div>
                 <span class="font-medium text-gray-700">📶 WiFi</span>
               </div>
-            </label>
+            </div>
             
-            <label class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm">
-              <%= f.check_box :kid_friendly, { checked: params[:kid_friendly] == "1", class: "sr-only" }, "1", "" %>
+            <div class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm"
+                 data-controller="filter-checkbox"
+                 data-action="click->filter-checkbox#toggle">
+              <%= f.check_box :kid_friendly, { checked: params[:kid_friendly] == "1", class: "sr-only", data: { filter_checkbox_target: "checkbox" } }, "1", "" %>
               <div class="flex items-center">
-                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center">
-                  <svg class="w-2.5 h-2.5 text-orange-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center transition-all duration-200"
+                     data-filter-checkbox-target="visual">
+                  <svg class="w-2.5 h-2.5 text-orange-600 <%= 'hidden' unless params[:kid_friendly] == '1' %>"
+                       data-filter-checkbox-target="checkmark"
+                       fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </div>
                 <span class="font-medium text-gray-700">👶 <%= t('restaurants.kid_friendly') %></span>
               </div>
-            </label>
+            </div>
             
-            <label class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm">
-              <%= f.check_box :wheelchair_accessible, { checked: params[:wheelchair_accessible] == "1", class: "sr-only" }, "1", "" %>
+            <div class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm"
+                 data-controller="filter-checkbox"
+                 data-action="click->filter-checkbox#toggle">
+              <%= f.check_box :wheelchair_accessible, { checked: params[:wheelchair_accessible] == "1", class: "sr-only", data: { filter_checkbox_target: "checkbox" } }, "1", "" %>
               <div class="flex items-center">
-                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center">
-                  <svg class="w-2.5 h-2.5 text-orange-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center transition-all duration-200"
+                     data-filter-checkbox-target="visual">
+                  <svg class="w-2.5 h-2.5 text-orange-600 <%= 'hidden' unless params[:wheelchair_accessible] == '1' %>"
+                       data-filter-checkbox-target="checkmark"
+                       fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </div>
                 <span class="font-medium text-gray-700">♿ <%= t('restaurants.wheelchair_accessible') %></span>
               </div>
-            </label>
+            </div>
             
-            <label class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm">
-              <%= f.check_box :prayer_room, { checked: params[:prayer_room] == "1", class: "sr-only" }, "1", "" %>
+            <div class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm"
+                 data-controller="filter-checkbox"
+                 data-action="click->filter-checkbox#toggle">
+              <%= f.check_box :prayer_room, { checked: params[:prayer_room] == "1", class: "sr-only", data: { filter_checkbox_target: "checkbox" } }, "1", "" %>
               <div class="flex items-center">
-                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center">
-                  <svg class="w-2.5 h-2.5 text-orange-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center transition-all duration-200"
+                     data-filter-checkbox-target="visual">
+                  <svg class="w-2.5 h-2.5 text-orange-600 <%= 'hidden' unless params[:prayer_room] == '1' %>"
+                       data-filter-checkbox-target="checkmark"
+                       fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </div>
                 <span class="font-medium text-gray-700">🕌 <%= t('restaurants.prayer_room') %></span>
               </div>
-            </label>
+            </div>
             
-            <label class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm">
-              <%= f.check_box :open_now, { checked: params[:open_now] == "1", class: "sr-only" }, "1", "" %>
+            <div class="inline-flex items-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 text-sm"
+                 data-controller="filter-checkbox"
+                 data-action="click->filter-checkbox#toggle">
+              <%= f.check_box :open_now, { checked: params[:open_now] == "1", class: "sr-only", data: { filter_checkbox_target: "checkbox" } }, "1", "" %>
               <div class="flex items-center">
-                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center">
-                  <svg class="w-2.5 h-2.5 text-orange-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <div class="w-4 h-4 border-2 border-gray-300 rounded mr-2 flex items-center justify-center transition-all duration-200"
+                     data-filter-checkbox-target="visual">
+                  <svg class="w-2.5 h-2.5 text-orange-600 <%= 'hidden' unless params[:open_now] == '1' %>"
+                       data-filter-checkbox-target="checkmark"
+                       fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </div>
                 <span class="font-medium text-gray-700">🕐 <%= t('restaurants.open_now') %></span>
               </div>
-            </label>
+            </div>
           </div>
         </div>
       <% end %>

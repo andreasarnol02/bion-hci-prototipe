@@ -29,15 +29,17 @@ export default class extends Controller {
   selectRating(event) {
     const rating = parseInt(event.currentTarget.dataset.rating)
     this.selectedRating = rating
-    
+
     if (this.hasHiddenFieldTarget) {
       this.hiddenFieldTarget.value = rating
-      console.log('Rating set to:', rating) // Debug log
+      // Trigger change event to ensure form validation knows about the change
+      this.hiddenFieldTarget.dispatchEvent(new Event('change', { bubbles: true }))
+      console.log('Rating set to:', rating, 'Hidden field value:', this.hiddenFieldTarget.value) // Debug log
     }
-    
+
     this.updateStars(rating)
     this.updateDescription(rating)
-    
+
     // Add visual feedback
     event.currentTarget.classList.add('scale-110')
     setTimeout(() => {
