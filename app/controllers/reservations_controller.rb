@@ -47,16 +47,28 @@ class ReservationsController < ApplicationController
     respond_to do |format|
       if @reservation.save
         format.html do
-          flash[:success] = t("reservations.created_successfully",
-                             confirmation_code: @reservation.confirmation_code)
-          redirect_to reservation_path(@reservation)
+          if @reservation.requires_payment?
+            flash[:info] = t("reservations.payment_required",
+                           amount: @reservation.down_payment_amount)
+            redirect_to new_restaurant_reservation_payment_path(@restaurant, @reservation)
+          else
+            flash[:success] = t("reservations.created_successfully",
+                               confirmation_code: @reservation.confirmation_code)
+            redirect_to reservation_path(@reservation)
+          end
         end
 
         format.turbo_stream do
           # For modal submissions, show the reservation confirmation in the modal
-          render turbo_stream: turbo_stream.update("reservation-form-container",
-                                                   partial: "reservations/confirmation_modal",
-                                                   locals: { reservation: @reservation })
+          if @reservation.requires_payment?
+            render turbo_stream: turbo_stream.update("reservation-form-container",
+                                                     partial: "reservations/payment_required_modal",
+                                                     locals: { reservation: @reservation })
+          else
+            render turbo_stream: turbo_stream.update("reservation-form-container",
+                                                     partial: "reservations/confirmation_modal",
+                                                     locals: { reservation: @reservation })
+          end
         end
       else
         @available_dates = generate_available_dates

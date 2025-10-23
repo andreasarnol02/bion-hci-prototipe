@@ -1,6 +1,7 @@
 class Reservation < ApplicationRecord
   belongs_to :user
   belongs_to :restaurant
+  has_one :payment, dependent: :destroy
 
   validates :reservation_date, presence: true
   validates :reservation_time, presence: true
@@ -31,6 +32,37 @@ class Reservation < ApplicationRecord
 
   def formatted_datetime
     datetime.strftime("%B %d, %Y at %I:%M %p")
+  end
+
+  def requires_payment?
+    restaurant.down_payment_required?
+  end
+
+  def payment_required?
+    requires_payment? && payment.blank?
+  end
+
+  def payment_completed?
+    payment.present? && payment.completed?
+  end
+
+  def payment_pending?
+    payment.present? && payment.pending?
+  end
+
+  def payment_failed?
+    payment.present? && payment.failed?
+  end
+
+  def estimated_total
+    # Simple estimation based on party size and average spending
+    # This could be enhanced with actual menu pricing
+    party_size * 150000 # IDR 150,000 per person average
+  end
+
+  def down_payment_amount
+    return 0 unless requires_payment?
+    restaurant.calculate_down_payment_amount(estimated_total)
   end
 
   private

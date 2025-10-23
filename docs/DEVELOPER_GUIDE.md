@@ -12,6 +12,7 @@ This is a Ruby on Rails 8 application built with modern best practices, featurin
 - **Components**: ViewComponent
 - **Email**: Letter Opener (dev), Brevo (prod)
 - **Storage**: Local (dev), Cloudflare R2 (prod)
+- **Payments**: Mock gateway (dev), Indonesian gateways (prod)
 - **Testing**: Minitest with fixtures
 - **Deployment**: Kamal 2
 
@@ -391,6 +392,54 @@ config.action_mailer.smtp_settings = {
 # rails credentials:edit --environment production
 brevo:
   api_key: your_brevo_api_key_here
+```
+
+## 💳 Payment Gateway Configuration
+
+### Development (Mock Gateway)
+
+```ruby
+# config/environments/development.rb
+config.payment_gateway = {
+  provider: 'mock',
+  enabled: true,
+  test_mode: true
+}
+```
+
+### Production (Indonesian Gateways)
+
+```ruby
+# config/environments/production.rb
+config.payment_gateway = {
+  provider: 'midtrans', # or 'dana', 'ovo', 'gopay'
+  enabled: true,
+  test_mode: false,
+  server_key: Rails.application.credentials.dig(:midtrans, :server_key),
+  client_key: Rails.application.credentials.dig(:midtrans, :client_key)
+}
+```
+
+### Required Credentials
+
+```yaml
+# rails credentials:edit --environment production
+midtrans:
+  server_key: your_midtrans_server_key_here
+  client_key: your_midtrans_client_key_here
+
+# Alternative gateways
+dana:
+  api_key: your_dana_api_key_here
+  merchant_id: your_dana_merchant_id_here
+
+ovo:
+  app_id: your_ovo_app_id_here
+  secret_key: your_ovo_secret_key_here
+
+gopay:
+  client_id: your_gopay_client_id_here
+  client_secret: your_gopay_client_secret_here
 ```
 
 ## ☁️ File Storage

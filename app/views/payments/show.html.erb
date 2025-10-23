@@ -1,0 +1,178 @@
+<% content_for :title, t('payments.show.title', default: 'Payment Confirmation') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <% if @payment.completed? %>
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          <%= t('payments.completed.title', default: 'Payment Successful!') %>
+        </h1>
+        <p class="text-lg text-gray-600">
+          <%= t('payments.completed.subtitle', default: 'Your reservation has been confirmed') %>
+        </p>
+      <% elsif @payment.failed? %>
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          <%= t('payments.failed.title', default: 'Payment Failed') %>
+        </h1>
+        <p class="text-lg text-gray-600">
+          <%= t('payments.failed.subtitle', default: 'There was an issue processing your payment') %>
+        </p>
+      <% else %>
+        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          <%= t('payments.pending.title', default: 'Payment Processing') %>
+        </h1>
+        <p class="text-lg text-gray-600">
+          <%= t('payments.pending.subtitle', default: 'Your payment is being processed') %>
+        </p>
+      <% end %>
+    </div>
+
+    <!-- Payment Details -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+      <h3 class="text-lg font-semibold text-gray-900 mb-6">
+        <%= t('payments.details', default: 'Payment Details') %>
+      </h3>
+      
+      <div class="space-y-4">
+        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+          <span class="text-gray-600"><%= t('payments.transaction_id', default: 'Transaction ID') %></span>
+          <span class="font-mono text-sm text-gray-900"><%= @payment.transaction_id %></span>
+        </div>
+        
+        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+          <span class="text-gray-600"><%= t('payments.amount', default: 'Amount') %></span>
+          <span class="font-semibold text-gray-900"><%= @payment.formatted_amount %></span>
+        </div>
+        
+        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+          <span class="text-gray-600"><%= t('payments.method', default: 'Payment Method') %></span>
+          <span class="text-gray-900"><%= @payment.payment_method_display %></span>
+        </div>
+        
+        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+          <span class="text-gray-600"><%= t('payments.gateway', default: 'Payment Gateway') %></span>
+          <span class="text-gray-900"><%= @payment.gateway_name %></span>
+        </div>
+        
+        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+          <span class="text-gray-600"><%= t('payments.status', default: 'Status') %></span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
+            <%= case @payment.status
+                when 'completed' then 'bg-green-100 text-green-800'
+                when 'failed' then 'bg-red-100 text-red-800'
+                when 'pending' then 'bg-yellow-100 text-yellow-800'
+                else 'bg-gray-100 text-gray-800'
+                end %>">
+            <%= @payment.status.humanize %>
+          </span>
+        </div>
+        
+        <% if @payment.paid_at.present? %>
+          <div class="flex justify-between items-center py-3">
+            <span class="text-gray-600"><%= t('payments.paid_at', default: 'Paid At') %></span>
+            <span class="text-gray-900"><%= @payment.paid_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Reservation Details -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+      <h3 class="text-lg font-semibold text-gray-900 mb-6">
+        <%= t('payments.reservation_details', default: 'Reservation Details') %>
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-600 mb-1">
+            <%= t('payments.restaurant', default: 'Restaurant') %>
+          </p>
+          <p class="font-medium text-gray-900"><%= @reservation.restaurant.name %></p>
+        </div>
+        
+        <div>
+          <p class="text-sm text-gray-600 mb-1">
+            <%= t('payments.date_time', default: 'Date & Time') %>
+          </p>
+          <p class="font-medium text-gray-900"><%= @reservation.formatted_datetime %></p>
+        </div>
+        
+        <div>
+          <p class="text-sm text-gray-600 mb-1">
+            <%= t('payments.party_size', default: 'Party Size') %>
+          </p>
+          <p class="font-medium text-gray-900"><%= @reservation.party_size %> <%= t('payments.people', default: 'people') %></p>
+        </div>
+        
+        <div>
+          <p class="text-sm text-gray-600 mb-1">
+            <%= t('payments.confirmation_code', default: 'Confirmation Code') %>
+          </p>
+          <p class="font-mono font-medium text-gray-900"><%= @reservation.confirmation_code %></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <% if @payment.completed? %>
+        <%= link_to t('payments.view_reservation', default: 'View Reservation'), 
+            reservation_path(@reservation), 
+            class: "px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" %>
+        
+        <% if @payment.can_refund? %>
+          <%= link_to t('payments.request_refund', default: 'Request Refund'), 
+              payment_refund_path(@payment), 
+              method: :patch,
+              data: { confirm: t('payments.refund_confirmation', default: 'Are you sure you want to request a refund?') },
+              class: "px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" %>
+        <% end %>
+      <% elsif @payment.failed? %>
+        <%= link_to t('payments.try_again', default: 'Try Again'), 
+            new_reservation_payment_path(@reservation), 
+            class: "px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" %>
+      <% else %>
+        <div class="text-center">
+          <p class="text-gray-600 mb-4">
+            <%= t('payments.checking_status', default: 'We are checking your payment status. Please wait a moment.') %>
+          </p>
+          <div class="inline-flex items-center">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mr-3"></div>
+            <span class="text-gray-600">
+              <%= t('payments.processing', default: 'Processing...') %>
+            </span>
+          </div>
+        </div>
+      <% end %>
+      
+      <%= link_to t('common.back_to_home', default: 'Back to Home'), 
+          root_path, 
+          class: "px-6 py-3 text-gray-600 hover:text-gray-800 font-medium transition-colors" %>
+    </div>
+  </div>
+</div>
+
+<% if @payment.pending? %>
+<script>
+// Auto-refresh page every 5 seconds to check payment status
+setTimeout(function() {
+  window.location.reload();
+}, 5000);
+</script>
+<% end %>

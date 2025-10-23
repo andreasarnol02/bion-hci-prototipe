@@ -23,6 +23,9 @@ warung_padang:
   minimum_order: 25000
   deposit_required: false
   deposit_amount: 0
+  requires_down_payment: false
+  down_payment_amount: 0
+  down_payment_type: fixed
 
 sushi_zen:
   name: Sushi Zen
@@ -47,6 +50,9 @@ sushi_zen:
   minimum_order: 150000
   deposit_required: true
   deposit_amount: 100000
+  requires_down_payment: true
+  down_payment_amount: 200000
+  down_payment_type: fixed
 
 pizza_corner:
   name: Pizza Corner
@@ -71,6 +77,9 @@ pizza_corner:
   minimum_order: 50000
   deposit_required: false
   deposit_amount: 0
+  requires_down_payment: true
+  down_payment_amount: 15
+  down_payment_type: percentage
 
 vegan_delight:
   name: Vegan Delight
@@ -95,3 +104,61 @@ vegan_delight:
   minimum_order: 35000
   deposit_required: false
   deposit_amount: 0
+  requires_down_payment: false
+  down_payment_amount: 0
+  down_payment_type: fixed
+
+# Additional restaurants for testing different payment scenarios
+fine_dining_restaurant:
+  name: Le Bistro Francais
+  description: Upscale French restaurant with Michelin-starred chef. Fine dining experience with wine pairings and tasting menus.
+  address: Jl. Menteng Raya No. 25, Jakarta Pusat, DKI Jakarta
+  phone: "+62215551234"
+  email: reservations@lebistro.com
+  website: https://lebistro.com
+  latitude: -6.1944
+  longitude: 106.8229
+  cuisine_type: French
+  price_range: 5
+  rating: 4.9
+  hours_monday: "18:00-23:00"
+  hours_tuesday: "18:00-23:00"
+  hours_wednesday: "18:00-23:00"
+  hours_thursday: "18:00-23:00"
+  hours_friday: "18:00-24:00"
+  hours_saturday: "18:00-24:00"
+  hours_sunday: "18:00-22:00"
+  capacity: 20
+  minimum_order: 500000
+  deposit_required: true
+  deposit_amount: 250000
+  requires_down_payment: true
+  down_payment_amount: 500000
+  down_payment_type: fixed
+
+casual_cafe:
+  name: Coffee & Co
+  description: Cozy neighborhood cafe serving artisanal coffee, light meals, and pastries. Perfect for remote work and casual meetings.
+  address: Jl. Kemang Selatan No. 88, Jakarta Selatan, DKI Jakarta
+  phone: "+62218889999"
+  email: hello@coffeeandco.com
+  website: https://coffeeandco.com
+  latitude: -6.2615
+  longitude: 106.8106
+  cuisine_type: Cafe
+  price_range: 1
+  rating: 4.1
+  hours_monday: "07:00-22:00"
+  hours_tuesday: "07:00-22:00"
+  hours_wednesday: "07:00-22:00"
+  hours_thursday: "07:00-22:00"
+  hours_friday: "07:00-23:00"
+  hours_saturday: "08:00-23:00"
+  hours_sunday: "08:00-22:00"
+  capacity: 25
+  minimum_order: 15000
+  deposit_required: false
+  deposit_amount: 0
+  requires_down_payment: false
+  down_payment_amount: 0
+  down_payment_type: fixed

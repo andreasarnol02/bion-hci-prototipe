@@ -1,0 +1,98 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+completed_payment:
+  reservation: jane_sushi_date
+  user: jane
+  amount: 200000
+  currency: IDR
+  payment_method: credit_card
+  payment_gateway: mock
+  transaction_id: PAY_12345678
+  status: completed
+  gateway_response: '{"mock": true, "success": true}'
+  paid_at: <%= 1.day.ago %>
+
+pending_payment:
+  reservation: family_vegan_dinner
+  user: family_user
+  amount: 75000
+  currency: IDR
+  payment_method: dana
+  payment_gateway: mock
+  transaction_id: PAY_87654321
+  status: pending
+  gateway_response: '{"mock": true, "processing": true}'
+  paid_at: null
+
+failed_payment:
+  reservation: tourist_pizza_lunch
+  user: tourist
+  amount: 150000
+  currency: IDR
+  payment_method: bank_transfer
+  payment_gateway: mock
+  transaction_id: PAY_11223344
+  status: failed
+  gateway_response: '{"mock": true, "error": "Insufficient funds"}'
+  paid_at: null
+
+refunded_payment:
+  reservation: john_padang_dinner
+  user: john
+  amount: 100000
+  currency: IDR
+  payment_method: ovo
+  payment_gateway: mock
+  transaction_id: PAY_44332211
+  status: refunded
+  gateway_response: '{"mock": true, "refund": true}'
+  paid_at: <%= 3.days.ago %>
+
+processing_payment:
+  reservation: upcoming_reservation
+  user: john
+  amount: 300000
+  currency: IDR
+  payment_method: gopay
+  payment_gateway: mock
+  transaction_id: PAY_99887766
+  status: processing
+  gateway_response: '{"mock": true, "processing": true}'
+  paid_at: null
+
+# Additional payment scenarios for comprehensive testing
+midtrans_payment:
+  reservation: john_padang_dinner
+  user: john
+  amount: 150000
+  currency: IDR
+  payment_method: qris
+  payment_gateway: midtrans
+  transaction_id: PAY_MIDTRANS123
+  status: completed
+  gateway_response: '{"transaction_status": "settlement", "order_id": "ORDER123"}'
+  paid_at: <%= 2.hours.ago %>
+
+dana_payment:
+  reservation: family_vegan_dinner
+  user: family_user
+  amount: 100000
+  currency: IDR
+  payment_method: dana
+  payment_gateway: dana
+  transaction_id: PAY_DANA456
+  status: pending
+  gateway_response: '{"status": "pending", "payment_url": "https://dana.id/pay/123"}'
+  paid_at: null
+
+ovo_payment:
+  reservation: tourist_pizza_lunch
+  user: tourist
+  amount: 225000
+  currency: IDR
+  payment_method: ovo
+  payment_gateway: ovo
+  transaction_id: PAY_OVO789
+  status: failed
+  gateway_response: '{"status": "failed", "error": "Payment timeout"}'
+  paid_at: null

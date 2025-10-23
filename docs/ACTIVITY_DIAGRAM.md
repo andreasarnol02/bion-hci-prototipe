@@ -432,7 +432,140 @@ The Restaurant Discovery Platform includes several key workflows:
 
 ---
 
-## 4. Review and Rating System Workflow
+## 4. Down Payment Processing Workflow
+
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                              DOWN PAYMENT PROCESSING                                             │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+                    ┌─────────────┐
+                    │    Start    │
+                    └─────────────┘
+                           │
+                           ▼
+                    ┌─────────────┐
+                    │ Restaurant  │
+                    │ requires    │
+                    │ down        │
+                    │ payment?    │
+                    └─────────────┘
+                           │
+                    ┌──────┴──────┐
+                    │             │
+                    ▼             ▼
+            ┌─────────────┐ ┌─────────────┐
+            │    Yes      │ │     No      │
+            └─────────────┘ └─────────────┘
+                    │             │
+                    ▼             ▼
+            ┌─────────────┐ ┌─────────────┐
+            │ Display     │ │ Continue    │
+            │ down        │ │ with normal │
+            │ payment     │ │ reservation │
+            │ amount      │ │   process   │
+            └─────────────┘ └─────────────┘
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ User        │       │
+            │ selects     │       │
+            │ payment     │       │
+            │ method      │       │
+            │ (DANA/OVO/  │       │
+            │  GoPay/     │       │
+            │  Midtrans)  │       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ Initialize  │       │
+            │ payment     │       │
+            │ gateway     │       │
+            │ session     │       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ Redirect to │       │
+            │ payment     │       │
+            │ gateway     │       │
+            │ interface  │       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ User        │       │
+            │ completes   │       │
+            │ payment     │       │
+            │ on gateway  │       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ Gateway     │       │
+            │ sends       │       │
+            │ webhook     │       │
+            │ notification│       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ Verify      │       │
+            │ payment     │       │
+            │ status      │       │
+            └─────────────┘       │
+                    │             │
+                    ▼             │
+            ┌─────────────┐       │
+            │ Payment     │       │
+            │ successful? │       │
+            └─────────────┘       │
+                    │             │
+            ┌──────┴──────┐       │
+            │             │       │
+            ▼             ▼       │
+    ┌─────────────┐ ┌─────────────┐ │
+    │   Success   │ │   Failed    │ │
+    └─────────────┘ └─────────────┘ │
+            │             │       │
+            ▼             ▼       │
+    ┌─────────────┐ ┌─────────────┐ │
+    │ Create      │ │ Show error  │ │
+    │ payment     │ │ message    │ │
+    │ record      │ │ and retry   │ │
+    │ with        │ │ option     │ │
+    │ status      │ └─────────────┘ │
+    │ "completed" │                 │
+    └─────────────┘                 │
+            │                       │
+            ▼                       │
+    ┌─────────────┐                 │
+    │ Update      │                 │
+    │ reservation │                 │
+    │ status to   │                 │
+    │ "confirmed" │                 │
+    └─────────────┘                 │
+            │                       │
+            ▼                       │
+    ┌─────────────┐                 │
+    │ Send        │                 │
+    │ payment     │                 │
+    │ confirmation│                 │
+    │ email       │                 │
+    └─────────────┘                 │
+            │                       │
+            └───────────────────────┘
+                           │
+                           ▼
+                    ┌─────────────┐
+                    │    End      │
+                    └─────────────┘
+```
+
+---
+
+## 5. Review and Rating System Workflow
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐

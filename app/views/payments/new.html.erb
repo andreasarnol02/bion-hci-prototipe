@@ -1,0 +1,134 @@
+<% content_for :title, t('payments.new.title', default: 'Payment') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-4">
+        <%= t('payments.new.title', default: 'Complete Payment') %>
+      </h1>
+      <p class="text-lg text-gray-600">
+        <%= t('payments.new.subtitle', default: 'Secure payment for your reservation') %>
+      </p>
+    </div>
+
+    <!-- Payment Form -->
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <!-- Reservation Details -->
+      <div class="mb-8 p-6 bg-gray-50 rounded-xl">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+          <%= t('payments.reservation_details', default: 'Reservation Details') %>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-sm text-gray-600">
+              <%= t('payments.restaurant', default: 'Restaurant') %>
+            </p>
+            <p class="font-medium text-gray-900"><%= @reservation.restaurant.name %></p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">
+              <%= t('payments.date_time', default: 'Date & Time') %>
+            </p>
+            <p class="font-medium text-gray-900"><%= @reservation.formatted_datetime %></p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">
+              <%= t('payments.party_size', default: 'Party Size') %>
+            </p>
+            <p class="font-medium text-gray-900"><%= @reservation.party_size %> <%= t('payments.people', default: 'people') %></p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">
+              <%= t('payments.estimated_total', default: 'Estimated Total') %>
+            </p>
+            <p class="font-medium text-gray-900">IDR <%= number_with_delimiter(@reservation.estimated_total) %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Amount -->
+      <div class="mb-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
+        <h3 class="text-lg font-semibold text-blue-900 mb-2">
+          <%= t('payments.down_payment_amount', default: 'Down Payment Required') %>
+        </h3>
+        <p class="text-2xl font-bold text-blue-900">
+          IDR <%= number_with_delimiter(@reservation.down_payment_amount) %>
+        </p>
+        <p class="text-sm text-blue-700 mt-2">
+          <%= @reservation.restaurant.formatted_down_payment %>
+        </p>
+      </div>
+
+      <!-- Payment Form -->
+      <%= form_with model: [@reservation, @payment], local: true, class: "space-y-6" do |f| %>
+        <!-- Payment Method Selection -->
+        <div>
+          <%= f.label :payment_method, t('payments.payment_method', default: 'Payment Method'), class: "block text-sm font-medium text-gray-700 mb-3" %>
+          <div class="grid grid-cols-1 gap-3">
+            <% @payment_methods.each do |method| %>
+              <label class="relative flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                <%= f.radio_button :payment_method, method[:value], class: "sr-only" %>
+                <div class="flex items-center">
+                  <div class="w-4 h-4 border-2 border-gray-300 rounded-full mr-3 flex-shrink-0"></div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-900"><%= method[:label] %></p>
+                    <p class="text-xs text-gray-500"><%= method[:gateway].humanize %> Gateway</p>
+                  </div>
+                </div>
+              </label>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Hidden Gateway Field -->
+        <%= f.hidden_field :payment_gateway, value: @payment_methods.first[:gateway] %>
+
+        <!-- Security Notice -->
+        <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+          <div class="flex items-start">
+            <svg class="w-5 h-5 text-green-600 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+            <div>
+              <p class="text-sm font-medium text-green-800">
+                <%= t('payments.secure_notice', default: 'Secure Payment') %>
+              </p>
+              <p class="text-xs text-green-700 mt-1">
+                <%= t('payments.secure_description', default: 'Your payment information is encrypted and secure. We use industry-standard security measures to protect your data.') %>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-between items-center pt-6">
+          <%= link_to t('common.cancel', default: 'Cancel'), reservation_path(@reservation), 
+              class: "px-6 py-3 text-gray-600 hover:text-gray-800 font-medium transition-colors" %>
+          
+          <%= f.submit t('payments.process_payment', default: 'Process Payment'), 
+              class: "px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const paymentMethods = document.querySelectorAll('input[name="payment[payment_method]"]');
+  const gatewayField = document.querySelector('input[name="payment[payment_gateway]"]');
+  
+  paymentMethods.forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.checked) {
+        const method = <%= raw @payment_methods.to_json %>;
+        const selectedMethod = method.find(m => m.value === this.value);
+        if (selectedMethod) {
+          gatewayField.value = selectedMethod.gateway;
+        }
+      }
+    });
+  });
+});
+</script>

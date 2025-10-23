@@ -53,7 +53,13 @@ Rails.application.routes.draw do
 
   # Restaurant routes
   resources :restaurants, only: [ :index, :show ] do
-    resources :reservations, except: [ :edit, :update, :destroy ]
+    resources :reservations, except: [ :edit, :update, :destroy ] do
+      resources :payments, only: [ :new, :create, :show ] do
+        member do
+          patch :refund
+        end
+      end
+    end
     resources :reviews, except: [ :edit, :update, :destroy ]
     member do
       post :favorite
@@ -71,6 +77,12 @@ Rails.application.routes.draw do
 
   # Search and filter routes
   get "search", to: "restaurants#index"
+
+  # Payment webhooks
+  post "webhooks/midtrans", to: "webhooks#midtrans"
+  post "webhooks/dana", to: "webhooks#dana"
+  post "webhooks/ovo", to: "webhooks#ovo"
+  post "webhooks/gopay", to: "webhooks#gopay"
 
   # Language switching
   get "set_language/:locale", to: "application#set_language", as: :set_language

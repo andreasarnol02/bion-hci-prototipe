@@ -103,4 +103,35 @@ class Restaurant < ApplicationRecord
   def service_features
     restaurant_features.active.by_category("service")
   end
+
+  def down_payment_required?
+    requires_down_payment == true && down_payment_amount.present? && down_payment_amount > 0
+  end
+
+  def formatted_down_payment
+    return nil unless down_payment_required?
+
+    case down_payment_type
+    when "percentage"
+      "#{down_payment_amount}% of total bill"
+    when "fixed"
+      "IDR #{down_payment_amount.to_i.to_s.reverse.gsub(/(\d{3})(?=.)/, '\1,').reverse}"
+    else
+      "IDR #{down_payment_amount.to_i.to_s.reverse.gsub(/(\d{3})(?=.)/, '\1,').reverse}"
+    end
+  end
+
+  def calculate_down_payment_amount(estimated_total = nil)
+    return 0 unless down_payment_required?
+
+    case down_payment_type
+    when "percentage"
+      return 0 unless estimated_total.present?
+      (estimated_total * down_payment_amount / 100).round(2)
+    when "fixed"
+      down_payment_amount
+    else
+      down_payment_amount
+    end
+  end
 end

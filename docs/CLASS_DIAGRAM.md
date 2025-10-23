@@ -128,6 +128,9 @@ The Restaurant Discovery Platform follows a Model-View-Controller (MVC) architec
 │ # hours_sunday: string          │
 │ # capacity: integer             │
 │ # rating: decimal               │
+│ # requires_down_payment: boolean│
+│ # down_payment_amount: decimal  │
+│ # down_payment_type: string     │
 │ # created_at: datetime          │
 │ # updated_at: datetime          │
 │                                 │
@@ -163,6 +166,8 @@ The Restaurant Discovery Platform follows a Model-View-Controller (MVC) architec
 │ + dietary_features()            │
 │ + accessibility_features()      │
 │ + service_features()            │
+│ + down_payment_required?()      │
+│ + formatted_down_payment()      │
 └─────────────────────────────────┘
                     │
                     │ 1
@@ -347,6 +352,40 @@ The Restaurant Discovery Platform follows a Model-View-Controller (MVC) architec
 │ + belongs_to :restaurant        │
 │ + validates uniqueness          │
 └─────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    PAYMENT MODELS                                               │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────┐
+│          Payment                │
+│                                 │
+│ # id: integer                   │
+│ # reservation_id: integer       │
+│ # user_id: integer              │
+│ # amount: decimal               │
+│ # currency: string              │
+│ # payment_method: string        │
+│ # payment_gateway: string       │
+│ # transaction_id: string        │
+│ # status: string                │
+│ # gateway_response: text         │
+│ # paid_at: datetime             │
+│ # created_at: datetime          │
+│ # updated_at: datetime          │
+│                                 │
+│ + belongs_to :reservation       │
+│ + belongs_to :user              │
+│ + validates :amount             │
+│ + validates :payment_method     │
+│ + validates :status             │
+│ + pending?()                    │
+│ + completed?()                  │
+│ + failed?()                     │
+│ + refunded?()                   │
+│ + formatted_amount()            │
+│ + gateway_name()                │
+└─────────────────────────────────┘
 ```
 
 ## Relationships Summary
@@ -355,6 +394,7 @@ The Restaurant Discovery Platform follows a Model-View-Controller (MVC) architec
 - **User** → **Reservation** (1:N)
 - **User** → **Review** (1:N)
 - **User** → **Favorite** (1:N)
+- **User** → **Payment** (1:N)
 - **Restaurant** → **Reservation** (1:N)
 - **Restaurant** → **Review** (1:N)
 - **Restaurant** → **MenuItem** (1:N)
@@ -363,6 +403,7 @@ The Restaurant Discovery Platform follows a Model-View-Controller (MVC) architec
 - **RestaurantFeature** → **RestaurantRestaurantFeature** (1:N)
 - **MenuItem** → **MenuItemDietaryOption** (1:N)
 - **DietaryOption** → **MenuItemDietaryOption** (1:N)
+- **Reservation** → **Payment** (1:1)
 
 ### Many-to-Many Relationships
 - **Restaurant** ↔ **RestaurantFeature** (through RestaurantRestaurantFeature)

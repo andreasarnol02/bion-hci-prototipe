@@ -301,6 +301,22 @@ This document presents the Data Flow Diagram (DFD) for the Restaurant Discovery 
   - Available Status
   - Created/Updated Timestamps
 
+### D7: Payments
+- **Description**: Stores down payment transactions
+- **Data Elements**:
+  - Payment ID (Primary Key)
+  - Reservation ID (Foreign Key)
+  - User ID (Foreign Key)
+  - Amount
+  - Currency
+  - Payment Method
+  - Payment Gateway
+  - Transaction ID
+  - Status
+  - Gateway Response
+  - Paid At
+  - Created/Updated Timestamps
+
 ## External Entities
 
 ### 1. Users (Customers)
@@ -333,6 +349,12 @@ This document presents the Data Flow Diagram (DFD) for the Restaurant Discovery 
   - Input: Image files (restaurant photos, menu items)
   - Output: Image URLs for display
 
+### 6. Payment Gateway Services
+- **Role**: Process down payments for restaurant reservations
+- **Interactions**:
+  - Input: Payment requests, user payment details
+  - Output: Payment confirmations, transaction status updates
+
 ## Data Flow Rules
 
 ### Authentication Flow
@@ -361,6 +383,13 @@ This document presents the Data Flow Diagram (DFD) for the Restaurant Discovery 
 1. User favorites restaurant → Store in D5:Favorites
 2. User unfavorites → Remove from D5:Favorites
 3. Display favorite status in restaurant listings
+
+### Payment Flow
+1. User selects restaurant with down payment → Check payment requirements
+2. User initiates payment → Redirect to payment gateway
+3. Payment gateway processes payment → Send webhook notification
+4. System verifies payment → Update reservation status
+5. Send payment confirmation email → Complete reservation process
 
 ## Security Considerations
 

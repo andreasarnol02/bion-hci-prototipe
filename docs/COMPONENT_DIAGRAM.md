@@ -87,6 +87,11 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 │  │  │   Controller    │  │   Controller    │  │   Controller    │  │   Controller    │   │   │
 │  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
 │  │                                                                                         │   │
+│  │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐   │   │
+│  │  │   Payments      │  │   Webhooks      │  │   Notifications │  │   Admin         │   │   │
+│  │  │   Controller    │  │   Controller    │  │   Controller    │  │   Payments      │   │   │
+│  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
+│  │                                                                                         │   │
 │  │  ┌─────────────────────────────────────────────────────────────────────────────────┐   │   │
 │  │  │                              ADMIN CONTROLLERS                                │   │   │
 │  │  │                                                                                 │   │   │
@@ -115,6 +120,12 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 │  │  │   Restaurant   │  │   Dietary       │  │   MenuItem      │  │   Restaurant    │   │   │
 │  │  │   Feature      │  │   Option        │  │   Dietary       │  │   Restaurant    │   │   │
 │  │  │   Model        │  │   Model         │  │   Option        │  │   Feature       │   │   │
+│  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
+│  │                                                                                         │   │
+│  │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐   │   │
+│  │  │   Payment       │  │   Payment       │  │   Payment       │  │   Payment       │   │   │
+│  │  │   Model         │  │   Gateway       │  │   Status        │  │   Refund        │   │   │
+│  │  │                 │  │   Service       │  │   Tracker       │  │   Service       │   │   │
 │  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
 │  └─────────────────────────────────────────────────────────────────────────────────────────┘   │
 │                                                                                                 │
@@ -282,6 +293,7 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 - **Cloudflare R2**: File storage and CDN
 - **Google Maps**: Location services and mapping
 - **Geocoding**: Address to coordinates conversion
+- **Payment Gateways**: Indonesian payment processing (Midtrans, DANA, OVO, GoPay)
 
 ## Component Interfaces
 
