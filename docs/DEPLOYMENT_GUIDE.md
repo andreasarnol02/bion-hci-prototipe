@@ -76,8 +76,8 @@ KAMAL_REGISTRY_PASSWORD=your_github_token_here
 # Rails application secrets
 RAILS_MASTER_KEY=your_rails_master_key_here
 
-# Email service (SendGrid)
-SENDGRID_API_KEY=your_sendgrid_api_key_here
+# Email service (Brevo)
+BREVO_API_KEY=your_brevo_api_key_here
 
 # Cloud storage (Cloudflare R2)
 CLOUDFLARE_R2_ACCESS_KEY_ID=your_r2_access_key_here
@@ -147,7 +147,7 @@ Add these secrets to your GitHub repository (Settings → Secrets and variables 
 ```
 SSH_PRIVATE_KEY=your_private_ssh_key
 RAILS_MASTER_KEY=your_rails_master_key
-SENDGRID_API_KEY=your_sendgrid_api_key
+BREVO_API_KEY=your_brevo_api_key
 CLOUDFLARE_R2_ACCESS_KEY_ID=your_r2_access_key
 CLOUDFLARE_R2_SECRET_ACCESS_KEY=your_r2_secret_key
 CLOUDFLARE_R2_BUCKET=your_r2_bucket_name
@@ -178,7 +178,14 @@ Kamal automatically configures SSL certificates using Let's Encrypt:
 
 ### Cloudflare Integration
 
-If using Cloudflare:
+Cloudflare is used for:
+- **DNS Management**: Domain name resolution
+- **Reverse Proxy**: Traffic routing and SSL termination
+- **CDN**: Global content delivery
+- **DDoS Protection**: Security and performance
+- **R2 Storage**: File storage and management
+
+Configuration:
 1. Set SSL/TLS encryption mode to "Full"
 2. Enable "Always Use HTTPS"
 3. Configure appropriate security settings

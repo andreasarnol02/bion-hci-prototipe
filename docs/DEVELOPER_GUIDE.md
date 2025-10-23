@@ -6,11 +6,11 @@ This is a Ruby on Rails 8 application built with modern best practices, featurin
 
 ### Tech Stack
 - **Backend**: Ruby on Rails 8.0
-- **Database**: SQLite (development), PostgreSQL (production recommended)
+- **Database**: SQLite (development and production)
 - **Authentication**: Devise with email confirmation
 - **Styling**: Tailwind CSS
 - **Components**: ViewComponent
-- **Email**: Letter Opener (dev), SendGrid (prod)
+- **Email**: Letter Opener (dev), Brevo (prod)
 - **Storage**: Local (dev), Cloudflare R2 (prod)
 - **Testing**: Minitest with fixtures
 - **Deployment**: Kamal 2
@@ -369,16 +369,16 @@ config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
 Emails open automatically in browser during development.
 
-### Production Setup (SendGrid)
+### Production Setup (Brevo)
 
 ```ruby
 # config/environments/production.rb
 config.action_mailer.delivery_method = :smtp
 config.action_mailer.smtp_settings = {
   user_name: 'apikey',
-  password: Rails.application.credentials.dig(:sendgrid, :api_key),
+  password: Rails.application.credentials.dig(:brevo, :api_key),
   domain: 'hci.andreasarnol.com',
-  address: 'smtp.sendgrid.net',
+  address: 'smtp-relay.brevo.com',
   port: 587,
   authentication: :plain,
   enable_starttls_auto: true
@@ -389,8 +389,8 @@ config.action_mailer.smtp_settings = {
 
 ```yaml
 # rails credentials:edit --environment production
-sendgrid:
-  api_key: your_sendgrid_api_key_here
+brevo:
+  api_key: your_brevo_api_key_here
 ```
 
 ## ☁️ File Storage
@@ -556,8 +556,8 @@ EDITOR="code --wait" rails credentials:edit --environment production
 ### Required Production Credentials
 
 ```yaml
-sendgrid:
-  api_key: sg-xxx
+brevo:
+  api_key: your_brevo_api_key_here
 
 cloudflare_r2:
   access_key_id: xxx

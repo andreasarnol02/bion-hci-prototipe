@@ -195,7 +195,7 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 │  │                                    EMAIL SERVICE                                       │   │
 │  │                                                                                         │   │
 │  │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐   │   │
-│  │  │   SendGrid      │  │   Email         │  │   Notification  │  │   Confirmation  │   │   │
+│  │  │   Brevo        │  │   Email         │  │   Notification  │  │   Confirmation  │   │   │
 │  │  │   API           │  │   Templates     │  │   Service       │  │   Service       │   │   │
 │  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
 │  └─────────────────────────────────────────────────────────────────────────────────────────┘   │
@@ -206,6 +206,7 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 │  │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐   │   │
 │  │  │   Cloudflare    │  │   Image         │  │   File          │  │   CDN           │   │   │
 │  │  │   R2 Storage    │  │   Processing    │  │   Management   │  │   Service       │   │   │
+│  │  │   + Reverse     │  │   + DNS         │  │   + SSL         │  │   + Proxy       │   │   │
 │  │  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘   │   │
 │  └─────────────────────────────────────────────────────────────────────────────────────────┘   │
 │                                                                                                 │
@@ -277,7 +278,7 @@ The Restaurant Discovery Platform follows a modern web application architecture 
 - **Turbo Streams**: Dynamic content updates
 
 ### 5. External Service Integration
-- **SendGrid**: Email delivery service
+- **Brevo**: Email delivery service
 - **Cloudflare R2**: File storage and CDN
 - **Google Maps**: Location services and mapping
 - **Geocoding**: Address to coordinates conversion
@@ -406,14 +407,14 @@ Search Request → RestaurantsController → Restaurant Model → Database Query
 ```
 Reservation Request → ReservationsController → Validation → Database Storage
                         ↓
-                    Email Notification → SendGrid → User Email
+                    Email Notification → Brevo → User Email
 ```
 
 ## External Service Integration
 
-### 1. Email Service (SendGrid)
+### 1. Email Service (Brevo)
 - **Purpose**: Email delivery for confirmations and notifications
-- **Integration**: Rails ActionMailer with SendGrid API
+- **Integration**: Rails ActionMailer with Brevo API
 - **Templates**: HTML email templates with dynamic content
 - **Authentication**: API key-based authentication
 
@@ -423,7 +424,13 @@ Reservation Request → ReservationsController → Validation → Database Stora
 - **Features**: Image processing, CDN delivery, file management
 - **Authentication**: Access key and secret key
 
-### 3. Mapping Service (Google Maps)
+### 3. Infrastructure Service (Cloudflare)
+- **Purpose**: Reverse proxy, DNS management, and SSL termination
+- **Integration**: Cloudflare proxy configuration
+- **Features**: DDoS protection, caching, SSL certificates, DNS management
+- **Authentication**: Cloudflare API tokens
+
+### 4. Mapping Service (Google Maps)
 - **Purpose**: Location services, geocoding, and interactive maps
 - **Integration**: JavaScript API with server-side geocoding
 - **Features**: Restaurant location display, directions, "near me" functionality

@@ -61,7 +61,7 @@ This document presents the Data Flow Diagram (DFD) for the Restaurant Discovery 
        ▼
 ┌─────────────┐
 │ Email System│
-│ (SendGrid)  │
+│ (Brevo)     │
 └─────────────┘
 ```
 
@@ -315,7 +315,7 @@ This document presents the Data Flow Diagram (DFD) for the Restaurant Discovery 
   - Input: Restaurant data, menu updates, availability changes
   - Output: Reservation notifications, customer reviews
 
-### 3. Email Service (SendGrid)
+### 3. Email Service (Brevo)
 - **Role**: External service for sending email notifications
 - **Interactions**:
   - Input: Email templates and recipient data
